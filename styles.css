@@ -111,7 +111,7 @@ html, body {
 /* Search input styles */
 .action-button.search-active {
     position: relative;
-    width: auto;
+    width: 80vw;
     min-width: 100px;
     max-width: 1200px;
     padding: 0 50px;

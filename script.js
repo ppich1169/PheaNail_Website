@@ -736,20 +736,27 @@ function initializeScrollHandlers(viewSelector) {
     if (scrollContainers.length === 0) return;
     
     let isSyncing = false;
+    let syncTimeout = null;
     
     // Function to sync all columns at the same speed (for row alignment)
     const syncScroll = (baseScrollTop) => {
         if (isSyncing) return;
         isSyncing = true;
         
+        // Clear any pending sync
+        if (syncTimeout) {
+            clearTimeout(syncTimeout);
+        }
+        
         scrollContainers.forEach((container) => {
             // All columns scroll at the same speed to maintain row alignment
             container.scrollTop = baseScrollTop;
         });
         
-        requestAnimationFrame(() => {
+        // Reset sync flag quickly
+        syncTimeout = setTimeout(() => {
             isSyncing = false;
-        });
+        }, 5);
     };
     
     // Global wheel event to sync all columns with smooth scrolling
@@ -817,46 +824,35 @@ function initializeScrollHandlers(viewSelector) {
             });
         });
         
-        // Touch scrolling - preserve native momentum
-        // Use scroll events to sync, but only when user is actively scrolling
-        let isUserScrolling = false;
-        let scrollTimeout = null;
+        // Touch scrolling - lock all columns together
         let lastSyncScrollTop = container.scrollTop;
+        let syncTimeout = null;
         
-        // Detect when user starts scrolling
-        container.addEventListener('touchstart', () => {
-            isUserScrolling = true;
-            lastSyncScrollTop = container.scrollTop;
-        }, { passive: true });
-        
-        // Sync during active scroll
+        // Sync scroll immediately on any scroll event
         container.addEventListener('scroll', () => {
-            if (!isUserScrolling) return;
             if (isSyncing) return;
             
             const currentScrollTop = container.scrollTop;
-            const scrollDelta = currentScrollTop - lastSyncScrollTop;
             
-            // Clear any pending sync
-            if (scrollTimeout) clearTimeout(scrollTimeout);
+            // Clear any pending sync timeout
+            if (syncTimeout) {
+                clearTimeout(syncTimeout);
+            }
             
-            // Sync immediately during active scroll - all columns at same speed for row alignment
+            // Immediately sync all other columns to this one's scroll position
+            isSyncing = true;
             scrollContainers.forEach((c) => {
-                if (c === container) return;
-                c.scrollTop = lastSyncScrollTop + scrollDelta;
+                if (c !== container) {
+                    c.scrollTop = currentScrollTop;
+                }
             });
             
-            lastSyncScrollTop = currentScrollTop;
+            // Reset sync flag after a short delay
+            syncTimeout = setTimeout(() => {
+                isSyncing = false;
+            }, 10);
             
-            // Detect when scrolling stops (momentum ends)
-            scrollTimeout = setTimeout(() => {
-                isUserScrolling = false;
-            }, 150);
-        }, { passive: true });
-        
-        container.addEventListener('touchend', () => {
-            // Keep isUserScrolling true to allow momentum scrolling to sync
-            // It will be set to false after momentum ends (handled by scroll timeout)
+            lastSyncScrollTop = currentScrollTop;
         }, { passive: true });
         
         // Individual wheel on column - syncs all columns at same speed for row alignment
