@@ -12,10 +12,10 @@
     <header class="top-header">
         <div class="header-content">
             <img src="Website Graphics/Logo.png" alt="Phea Logo" class="header-logo">
-            <div class="header-subtitle">
+            <button class="header-subtitle salon-location-button" id="salon-location-button">
                 <span class="material-icons location-icon">location_on</span>
                 <span>Salon Location</span>
-            </div>
+            </button>
         </div>
     </header>
     
@@ -87,6 +87,25 @@
                         <!-- Liked colors will be populated dynamically -->
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Salon Search Modal -->
+    <div class="salon-modal" id="salon-modal" style="display: none;">
+        <div class="salon-modal-content">
+            <div class="salon-modal-header">
+                <h2>Find a Salon</h2>
+                <button class="salon-modal-close" id="salon-modal-close">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="salon-search-container">
+                <input type="text" class="salon-search-input" id="salon-search-input" placeholder="Search by name, city, state, or address...">
+                <span class="material-icons salon-search-icon">search</span>
+            </div>
+            <div class="salon-results" id="salon-results">
+                <!-- Salon results will be populated here -->
             </div>
         </div>
     </div>

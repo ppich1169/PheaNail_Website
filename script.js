@@ -58,9 +58,41 @@ async function loadColors() {
     }
 }
 
+// Load salons data
+async function loadSalons() {
+    let jsonPath = 'Salons.json';
+    
+    // If we're on GitHub Pages (not file://), use absolute path
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        const pathname = window.location.pathname;
+        const basePath = pathname.replace(/\/index\.html$/, '') || '/';
+        if (basePath !== '/') {
+            jsonPath = basePath + (basePath.endsWith('/') ? '' : '/') + 'Salons.json';
+        } else {
+            jsonPath = '/Salons.json';
+        }
+    }
+    
+    try {
+        const cacheBuster = `t=${Date.now()}`;
+        const urlWithCache = jsonPath + (jsonPath.includes('?') ? '&' : '?') + cacheBuster;
+        const response = await fetch(urlWithCache);
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        return data.salons || [];
+    } catch (error) {
+        console.error('Error loading salons:', error);
+        return [];
+    }
+}
+
 // Store liked colors
 let likedColors = [];
 let allColors = []; // Store all colors for search functionality
+let allSalons = []; // Store all salons for search functionality
+let selectedSalon = null; // Store the currently selected salon
 let showingInfoSquare = null;
 let autoScrollInterval = null;
 let autoScrollSpeed = 0.15; // Very slow pixels per frame
@@ -116,12 +148,14 @@ function fuzzySearch(searchTerm, text) {
 }
 
 // Search colors with fuzzy matching
-function searchColors(searchTerm) {
+function searchColors(searchTerm, colorsToSearch = null) {
+    const baseColors = colorsToSearch || allColors;
+    
     if (!searchTerm || searchTerm.trim().length === 0) {
-        return allColors;
+        return baseColors;
     }
     
-    const results = allColors.map(color => {
+    const results = baseColors.map(color => {
         const name = color.name || '';
         const brand = color.brand || '';
         const id = color.id || '';
@@ -1359,13 +1393,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             e.stopPropagation();
             searchInput.value = '';
             clearButton.style.display = 'none';
-            // Reset to show colors based on current filter, or all if no filter
-            if (currentFilter) {
-                const filteredColors = filterColors(allColors, currentFilter);
-                populateColumns(filteredColors);
-            } else {
-                populateColumns(allColors);
-            }
+            // Use centralized filtering function
+            refreshMainGrid();
         });
         
         // Replace search button content
@@ -1389,25 +1418,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             if (searchTerm.length > 0) {
                 clearButton.style.display = 'flex';
                 
-                // Use fuzzy search to filter and sort colors
-                let filteredColors = searchColors(searchTerm);
-                
-                // Apply current filter if one is active
-                if (currentFilter) {
-                    filteredColors = filterColors(filteredColors, currentFilter);
-                }
-                
-                // Re-populate columns with filtered colors (sorted by relevance)
-                populateColumns(filteredColors);
+                // Use centralized filtering function that considers salon, search, and filter
+                refreshMainGrid();
             } else {
                 clearButton.style.display = 'none';
-                // Show colors based on current filter, or all if no filter
-                if (currentFilter) {
-                    const filteredColors = filterColors(allColors, currentFilter);
-                    populateColumns(filteredColors);
-                } else {
-                    populateColumns(allColors);
-                }
+                // Use centralized filtering function
+                refreshMainGrid();
             }
         });
         
@@ -1700,6 +1716,177 @@ document.addEventListener('DOMContentLoaded', async () => {
             hasMoved = false;
             dragDistance = 0;
         });
+    }
+    
+    // Salon functionality
+    const salonLocationButton = document.getElementById('salon-location-button');
+    const salonModal = document.getElementById('salon-modal');
+    const salonModalClose = document.getElementById('salon-modal-close');
+    const salonSearchInput = document.getElementById('salon-search-input');
+    const salonResults = document.getElementById('salon-results');
+    
+    // Load salons
+    allSalons = await loadSalons();
+    
+    // Open salon modal
+    if (salonLocationButton) {
+        salonLocationButton.addEventListener('click', () => {
+            salonModal.style.display = 'flex';
+            displaySalons(allSalons);
+            if (salonSearchInput) {
+                salonSearchInput.focus();
+            }
+        });
+    }
+    
+    // Close salon modal
+    if (salonModalClose) {
+        salonModalClose.addEventListener('click', () => {
+            salonModal.style.display = 'none';
+        });
+    }
+    
+    // Close modal when clicking outside
+    if (salonModal) {
+        salonModal.addEventListener('click', (e) => {
+            if (e.target === salonModal) {
+                salonModal.style.display = 'none';
+            }
+        });
+    }
+    
+    // Salon search functionality
+    function searchSalons(searchTerm) {
+        if (!searchTerm || searchTerm.trim() === '') {
+            return allSalons;
+        }
+        
+        const search = searchTerm.toLowerCase().trim();
+        return allSalons.filter(salon => {
+            const name = (salon.name || '').toLowerCase();
+            const city = (salon.city || '').toLowerCase();
+            const state = (salon.state || '').toLowerCase();
+            const address = (salon.address || '').toLowerCase();
+            const brands = (salon.brands || []).join(' ').toLowerCase();
+            
+            return name.includes(search) || 
+                   city.includes(search) || 
+                   state.includes(search) || 
+                   address.includes(search) ||
+                   brands.includes(search);
+        });
+    }
+    
+    function displaySalons(salons) {
+        if (!salonResults) return;
+        
+        if (salons.length === 0) {
+            salonResults.innerHTML = '<div class="salon-no-results">No salons found</div>';
+            return;
+        }
+        
+        salonResults.innerHTML = salons.map((salon, index) => {
+            const brandsHtml = (salon.brands || []).map(brand => 
+                `<span class="salon-brand-tag">${brand}</span>`
+            ).join('');
+            
+            return `
+                <div class="salon-item" data-salon-index="${index}">
+                    <div class="salon-name">${salon.name}</div>
+                    <div class="salon-location">${salon.city}, ${salon.state}</div>
+                    <div class="salon-address">${salon.address}</div>
+                    <div class="salon-brands">${brandsHtml}</div>
+                </div>
+            `;
+        }).join('');
+        
+        // Add click handlers to salon items
+        salonResults.querySelectorAll('.salon-item').forEach((item, index) => {
+            item.addEventListener('click', () => {
+                const salon = salons[index];
+                selectSalon(salon);
+            });
+        });
+    }
+    
+    function filterColorsBySalon(colors) {
+        if (!selectedSalon || !selectedSalon.brands || selectedSalon.brands.length === 0) {
+            return colors; // No salon selected or no brands, show all colors
+        }
+        
+        // Filter colors to only include those from brands supported by the salon
+        return colors.filter(color => {
+            return selectedSalon.brands.includes(color.brand);
+        });
+    }
+    
+    function getFilteredColors() {
+        // Start with all colors
+        let colorsToShow = allColors;
+        
+        // First, filter by salon brands if a salon is selected
+        colorsToShow = filterColorsBySalon(colorsToShow);
+        
+        // Then, apply search filter if active
+        if (isSearchActive) {
+            const searchInput = document.querySelector('.search-input');
+            if (searchInput && searchInput.value.trim()) {
+                colorsToShow = searchColors(searchInput.value.trim(), colorsToShow);
+            }
+        }
+        
+        // Finally, apply the selected filter (glitter, creme, etc.)
+        if (currentFilter) {
+            colorsToShow = filterColors(colorsToShow, currentFilter);
+        }
+        
+        return colorsToShow;
+    }
+    
+    function refreshMainGrid() {
+        const filteredColors = getFilteredColors();
+        populateColumns(filteredColors);
+    }
+    
+    function selectSalon(salon) {
+        selectedSalon = salon;
+        updateHeaderSalonDisplay();
+        salonModal.style.display = 'none';
+        refreshMainGrid(); // Update the grid with filtered colors
+    }
+    
+    function updateHeaderSalonDisplay() {
+        const salonButton = document.getElementById('salon-location-button');
+        if (!salonButton) return;
+        
+        if (selectedSalon) {
+            salonButton.innerHTML = `
+                <span class="material-icons location-icon">location_on</span>
+                <div class="header-salon-info">
+                    <div class="header-salon-name">${selectedSalon.name}</div>
+                    <div class="header-salon-address">${selectedSalon.address}</div>
+                </div>
+            `;
+        } else {
+            salonButton.innerHTML = `
+                <span class="material-icons location-icon">location_on</span>
+                <span>Salon Location</span>
+            `;
+        }
+    }
+    
+    // Handle salon search input
+    if (salonSearchInput) {
+        salonSearchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value;
+            const filteredSalons = searchSalons(searchTerm);
+            displaySalons(filteredSalons);
+        });
+    }
+    
+    // Initial display of all salons
+    if (salonResults && allSalons.length > 0) {
+        displaySalons(allSalons);
     }
 });
 

@@ -1,0 +1,13 @@
+{
+  "total_salons": 1,
+  "salons": [
+    {
+      "name": "Le Nails",
+      "city": "Strongsville",
+      "state": "Ohio",
+      "address": "1144 Southpark Center, Strongsville, OH 44136",
+      "brands": ["DND", "DC", "DIVA"]
+    }
+  ]
+}
+
