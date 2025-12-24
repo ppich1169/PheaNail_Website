@@ -1,5 +1,76 @@
+// Load and populate color data
+async function loadColors() {
+    try {
+        const response = await fetch('Nail_Colors.json');
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        const data = await response.json();
+        console.log('Loaded colors:', data.colors?.length || 0);
+        return data.colors || [];
+    } catch (error) {
+        console.error('Error loading colors:', error);
+        return [];
+    }
+}
+
+// Create a color square element
+function createColorSquare(color) {
+    const square = document.createElement('div');
+    square.className = 'scroll-item';
+    
+    if (color.glitter) {
+        // For glitter colors, use the image with 60% zoom
+        square.style.backgroundImage = `url(${color.image_url})`;
+        square.style.backgroundSize = '166.67%'; // 100% / 0.6 = 166.67% to show 60% of image
+        square.style.backgroundPosition = 'center';
+        square.style.backgroundRepeat = 'no-repeat';
+        // Fallback to hexcode in case image fails to load
+        square.style.backgroundColor = color.hexcode;
+    } else {
+        // For non-glitter colors, use the hexcode
+        square.style.backgroundColor = color.hexcode;
+    }
+    
+    // Add title for hover tooltip
+    square.title = `${color.name} (${color.brand})`;
+    
+    return square;
+}
+
+// Populate columns with colors
+function populateColumns(colors) {
+    const columns = document.querySelectorAll('.scroll-column .scroll-content');
+    const numColumns = columns.length;
+    
+    console.log('Populating columns:', numColumns, 'columns with', colors.length, 'colors');
+    
+    if (columns.length === 0) {
+        console.error('No columns found!');
+        return;
+    }
+    
+    if (colors.length === 0) {
+        console.warn('No colors to display!');
+        return;
+    }
+    
+    // Distribute colors across columns
+    colors.forEach((color, index) => {
+        const columnIndex = index % numColumns;
+        const square = createColorSquare(color);
+        columns[columnIndex].appendChild(square);
+    });
+    
+    console.log('Finished populating columns');
+}
+
 // Smooth vertical scrolling with synchronized columns
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
+    // Load colors and populate columns
+    const colors = await loadColors();
+    populateColumns(colors);
+    
     const scrollContainers = document.querySelectorAll('[data-scroll-container]');
     let isSyncing = false;
     
