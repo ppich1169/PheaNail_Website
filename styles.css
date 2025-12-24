@@ -20,6 +20,47 @@ html, body {
     user-select: none;
 }
 
+/* Top Header Bar */
+.top-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    z-index: 1002;
+    padding: 1rem 1rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header-logo {
+    height: 60px;
+    width: auto;
+    object-fit: contain;
+}
+
+.header-subtitle {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    color: #333;
+    font-weight: 500;
+}
+
+.location-icon {
+    font-size: 1.2rem;
+    color: #666;
+}
+
 /* Main Screen Container */
 .main-screen {
     height: 100vh;
@@ -29,6 +70,7 @@ html, body {
     background-color: #fff;
     display: flex;
     flex-direction: column;
+    padding-top: 80px; /* Add padding to account for header (60px logo + 20px padding) */
 }
 
 /* View Container */
@@ -41,7 +83,7 @@ html, body {
 /* Back Button */
 .back-button {
     position: fixed;
-    top: 20px;
+    top: 80px; /* Adjusted to be below header (60px header + 20px spacing) */
     left: 20px;
     font-size: 2rem;
     color: #333;
@@ -65,7 +107,7 @@ html, body {
 /* Action Buttons Above Liked Bar */
 .action-buttons-container {
     position: fixed;
-    bottom: calc(40px + 150px + 2vh); /* Liked bar bottom + bar height + 2% screen height gap */
+    bottom: calc(40px + 150px + 10px); /* Liked bar bottom + bar height + 2% screen height gap */
     left: 50%;
     transform: translateX(-50%);
     display: flex;
@@ -165,7 +207,7 @@ html, body {
     border: none;
     outline: none;
     background: transparent;
-    font-size: 1.5rem;
+    font-size: 1rem;
     color: #333;
     width: 0;
     transition: width 0.3s ease, opacity 0.3s ease;
@@ -501,7 +543,7 @@ html, body {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.5rem;
-    height: 100vh;
+    height: calc(100vh - 80px); /* Account for header height */
     padding: 0.5rem;
     padding-bottom: 160px;
     box-sizing: border-box;
