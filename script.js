@@ -64,6 +64,7 @@ let autoScrollSpeed = 0.15; // Very slow pixels per frame
 let mainViewAutoScrollId = null;
 let likedViewAutoScrollId = null;
 let isSearchActive = false;
+let currentFilter = null; // Current active filter
 
 // Fuzzy search function
 function fuzzySearch(searchTerm, text) {
@@ -236,6 +237,34 @@ function handleResize() {
     }, 250);
 }
 
+// Helper function to get local image path for glitter colors
+function getLocalGlitterImagePath(color) {
+    // Construct filename: brand_id_name.ext
+    const sanitizedName = color.name.replace(/[^a-z0-9]/gi, '_');
+    const baseFilename = `${color.brand}_${color.id}_${sanitizedName}`;
+    
+    // Get extension from original image_url
+    let ext = 'jpg'; // default
+    try {
+        const urlPath = new URL(color.image_url).pathname;
+        ext = urlPath.split('.').pop().split('?')[0] || 'jpg';
+    } catch (e) {
+        // If URL parsing fails, try to extract extension from string
+        const match = color.image_url.match(/\.([a-z0-9]+)(?:\?|$)/i);
+        if (match) ext = match[1];
+    }
+    
+    // Determine base path (works for both local and GitHub Pages)
+    let basePath = '';
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        const pathname = window.location.pathname;
+        const base = pathname.replace(/\/index\.html$/, '') || '/';
+        basePath = base === '/' ? '/' : base + (base.endsWith('/') ? '' : '/');
+    }
+    
+    return `${basePath}glitter_images/${baseFilename}.${ext}`;
+}
+
 // Create a color square element
 function createColorSquare(color, isLikedView = false) {
     const square = document.createElement('div');
@@ -246,13 +275,21 @@ function createColorSquare(color, isLikedView = false) {
     square.colorData = color;
     
     if (color.glitter) {
-        // For glitter colors, use the image with 60% zoom
-        square.style.backgroundImage = `url(${color.image_url})`;
+        // For glitter colors, use the local downloaded image with 60% zoom
+        const localImagePath = getLocalGlitterImagePath(color);
+        square.style.backgroundImage = `url(${localImagePath})`;
         square.style.backgroundSize = '166.67%'; // 100% / 0.6 = 166.67% to show 60% of image
         square.style.backgroundPosition = 'center';
         square.style.backgroundRepeat = 'no-repeat';
         // Fallback to hexcode in case image fails to load
         square.style.backgroundColor = color.hexcode;
+        
+        // If local image fails to load, fall back to original URL
+        const img = new Image();
+        img.onerror = () => {
+            square.style.backgroundImage = `url(${color.image_url})`;
+        };
+        img.src = localImagePath;
     } else {
         // For non-glitter colors, use the hexcode
         square.style.backgroundColor = color.hexcode;
@@ -279,36 +316,77 @@ function createColorSquare(color, isLikedView = false) {
         square.classList.add('liked');
     }
     
-    // Single click to show info
-    let clickTimer = null;
-    square.addEventListener('click', (e) => {
-        // Don't trigger if clicking on heart icon in liked view
-        if (isLikedView && e.target.classList.contains('heart-icon')) {
-            return;
-        }
-        
-        // Clear any existing timer
-        if (clickTimer) {
-            clearTimeout(clickTimer);
-        }
-        
-        // Hide previous info
-        if (showingInfoSquare && showingInfoSquare !== square) {
-            showingInfoSquare.classList.remove('showing-info');
-        }
-        
-        // Toggle info for this square
-        square.classList.toggle('showing-info');
-        showingInfoSquare = square.classList.contains('showing-info') ? square : null;
-        
-        // Auto-hide after 3 seconds
-        clickTimer = setTimeout(() => {
-            square.classList.remove('showing-info');
-            if (showingInfoSquare === square) {
-                showingInfoSquare = null;
+    // Single click to expand square (only in main view)
+    if (!isLikedView) {
+        square.addEventListener('click', (e) => {
+            // Don't trigger if clicking on heart icon
+            if (e.target.classList.contains('heart-icon')) {
+                return;
             }
-        }, 3000);
-    });
+            
+            // Close any other expanded square
+            const allSquares = document.querySelectorAll('.scroll-item.expanded');
+            allSquares.forEach(sq => {
+                if (sq !== square) {
+                    sq.classList.remove('expanded');
+                    const expandedInfo = sq.querySelector('.expanded-info');
+                    if (expandedInfo) expandedInfo.remove();
+                }
+            });
+            
+            // Toggle expansion
+            square.classList.toggle('expanded');
+            
+            if (square.classList.contains('expanded')) {
+                // Create expanded info display
+                const expandedInfo = document.createElement('div');
+                expandedInfo.className = 'expanded-info';
+                expandedInfo.innerHTML = `
+                    <div class="expanded-info-content">
+                        <div class="expanded-name">${color.name}</div>
+                        <div class="expanded-brand">${color.brand}</div>
+                        <div class="expanded-id">ID: ${color.id}</div>
+                    </div>
+                `;
+                square.appendChild(expandedInfo);
+            } else {
+                // Remove expanded info
+                const expandedInfo = square.querySelector('.expanded-info');
+                if (expandedInfo) expandedInfo.remove();
+            }
+        });
+    } else {
+        // Liked view: single click to show info
+        let clickTimer = null;
+        square.addEventListener('click', (e) => {
+            // Don't trigger if clicking on heart icon in liked view
+            if (e.target.classList.contains('heart-icon')) {
+                return;
+            }
+            
+            // Clear any existing timer
+            if (clickTimer) {
+                clearTimeout(clickTimer);
+            }
+            
+            // Hide previous info
+            if (showingInfoSquare && showingInfoSquare !== square) {
+                showingInfoSquare.classList.remove('showing-info');
+            }
+            
+            // Toggle info for this square
+            square.classList.toggle('showing-info');
+            showingInfoSquare = square.classList.contains('showing-info') ? square : null;
+            
+            // Auto-hide after 3 seconds
+            clickTimer = setTimeout(() => {
+                square.classList.remove('showing-info');
+                if (showingInfoSquare === square) {
+                    showingInfoSquare = null;
+                }
+            }, 3000);
+        });
+    }
     
     // Double click to like (only in main view)
     if (!isLikedView) {
@@ -483,42 +561,59 @@ function populateColumns(colors, containerSelector = '#main-view') {
     const container = document.querySelector(containerSelector);
     if (!container) return;
     
-    const columns = container.querySelectorAll('.scroll-column .scroll-content');
-    const numColumns = columns.length;
-    
-    console.log('Populating columns:', numColumns, 'columns with', colors.length, 'colors');
-    
-    if (columns.length === 0) {
-        console.error('No columns found!');
-        return;
-    }
-    
-    // Clear existing content from all columns
-    columns.forEach(col => {
-        col.innerHTML = '';
-    });
-    
-    if (colors.length === 0) {
-        console.warn('No colors to display!');
-        return;
-    }
-    
-    const isLikedView = containerSelector === '#liked-view';
-    
-    // Distribute colors in rows (so squares align horizontally)
-    colors.forEach((color, index) => {
-        const columnIndex = index % numColumns; // This creates rows: 0,1,2,3 → row 0, 4,5,6,7 → row 1, etc.
-        const square = createColorSquare(color, isLikedView);
-        columns[columnIndex].appendChild(square);
-    });
-    
-    console.log('Finished populating columns');
-    
-    // Setup looping for main view
+    // Check if it's the main view (unified grid) or liked view (columns)
     if (containerSelector === '#main-view') {
-        const scrollContainers = container.querySelectorAll('[data-scroll-container]');
-        setupLooping(scrollContainers);
+        const gridContainer = container.querySelector('#main-grid-container');
+        if (!gridContainer) return;
+        
+        // Clear existing content
+        gridContainer.innerHTML = '';
+        
+        if (colors.length === 0) {
+            console.warn('No colors to display!');
+            return;
+        }
+        
+        // Populate unified grid with 4 columns
+        colors.forEach((color, index) => {
+            const square = createColorSquare(color, false);
+            gridContainer.appendChild(square);
+        });
+        
+        console.log('Finished populating unified grid with', colors.length, 'colors');
+    } else {
+        // Liked view still uses columns
+        const columns = container.querySelectorAll('.scroll-column .scroll-content');
+        const numColumns = columns.length;
+        
+        if (columns.length === 0) {
+            console.error('No columns found!');
+            return;
+        }
+        
+        // Clear existing content from all columns
+        columns.forEach(col => {
+            col.innerHTML = '';
+        });
+        
+        if (colors.length === 0) {
+            console.warn('No colors to display!');
+            return;
+        }
+        
+        const isLikedView = containerSelector === '#liked-view';
+        
+        // Distribute colors in rows (so squares align horizontally)
+        colors.forEach((color, index) => {
+            const columnIndex = index % numColumns;
+            const square = createColorSquare(color, isLikedView);
+            columns[columnIndex].appendChild(square);
+        });
+        
+        console.log('Finished populating columns');
     }
+    
+    // Main view is now a unified grid, no looping needed
 }
 
 // Setup looping for scroll containers
@@ -933,8 +1028,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     allColors = colors; // Store all colors globally
     populateColumns(colors);
     
-    // Initialize scroll handlers for main view
-    initializeScrollHandlers('#main-view');
+    // Main view now uses a single unified grid, no need for scroll handlers
+    // initializeScrollHandlers('#main-view'); // Not needed for unified grid
     
     // Global keyboard navigation (works for active view)
     document.addEventListener('keydown', (e) => {
@@ -979,10 +1074,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     }, 100);
     window.addEventListener('resize', handleResize);
     
-    // Start auto-scroll for main view after content is loaded
-    setTimeout(() => {
-        startAutoScroll('#main-view', 'main');
-    }, 1000);
+    // Main view is now a unified grid, no auto-scroll needed
+    // setTimeout(() => {
+    //     startAutoScroll('#main-view', 'main');
+    // }, 1000);
     
     // Navigation to liked colors view
     const navArrow = document.querySelector('.nav-arrow');
@@ -1012,10 +1107,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         mainView.style.display = 'block';
         isLikedViewActive = false;
         mainScreen.classList.remove('liked-view-active');
-        // Restart main view auto-scroll
-        setTimeout(() => {
-            startAutoScroll('#main-view', 'main');
-        }, 100);
+        // Main view is now a unified grid, no auto-scroll needed
+        // setTimeout(() => {
+        //     startAutoScroll('#main-view', 'main');
+        // }, 100);
     }
     
     if (backButton) {
@@ -1029,6 +1124,165 @@ document.addEventListener('DOMContentLoaded', async () => {
     const searchButton = document.querySelector('[data-action="search"]');
     const settingsButton = document.querySelector('[data-action="settings"]');
     const actionButtonsContainer = document.querySelector('.action-buttons-container');
+    let isFilterDropdownOpen = false;
+    
+    // Filter dropdown functionality
+    if (filterButton) {
+        filterButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFilterDropdown();
+        });
+    }
+    
+    function toggleFilterDropdown() {
+        if (isFilterDropdownOpen) {
+            closeFilterDropdown();
+        } else {
+            openFilterDropdown();
+        }
+    }
+    
+    function openFilterDropdown() {
+        if (isFilterDropdownOpen) return;
+        isFilterDropdownOpen = true;
+        
+        // Create dropdown menu
+        const dropdown = document.createElement('div');
+        dropdown.className = 'filter-dropdown';
+        dropdown.innerHTML = `
+            <div class="filter-option" data-filter="glitter">Glitter</div>
+            <div class="filter-option" data-filter="creme">Creme</div>
+            <div class="filter-option" data-filter="pastel">Pastel</div>
+            <div class="filter-option" data-filter="bright">Bright</div>
+            <div class="filter-option" data-filter="all">Show All</div>
+        `;
+        
+        // Position dropdown above the filter button
+        const buttonRect = filterButton.getBoundingClientRect();
+        dropdown.style.bottom = `${window.innerHeight - buttonRect.top + 10}px`;
+        dropdown.style.left = `${buttonRect.left}px`;
+        dropdown.style.transform = 'translateX(-50%)';
+        
+        document.body.appendChild(dropdown);
+        
+        // Add click handlers to options
+        dropdown.querySelectorAll('.filter-option').forEach(option => {
+            option.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const filterValue = option.dataset.filter;
+                applyFilter(filterValue);
+                closeFilterDropdown();
+            });
+        });
+        
+        // Close dropdown when clicking outside
+        const closeHandler = (e) => {
+            if (!dropdown.contains(e.target) && e.target !== filterButton) {
+                closeFilterDropdown();
+                document.removeEventListener('click', closeHandler);
+            }
+        };
+        setTimeout(() => {
+            document.addEventListener('click', closeHandler);
+        }, 100);
+    }
+    
+    function closeFilterDropdown() {
+        const dropdown = document.querySelector('.filter-dropdown');
+        if (dropdown) {
+            dropdown.remove();
+        }
+        isFilterDropdownOpen = false;
+    }
+    
+    // Helper function to convert hex to RGB
+    function hexToRgb(hex) {
+        const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+        return result ? {
+            r: parseInt(result[1], 16),
+            g: parseInt(result[2], 16),
+            b: parseInt(result[3], 16)
+        } : null;
+    }
+    
+    // Helper function to calculate color lightness (0-1)
+    function getLightness(hex) {
+        const rgb = hexToRgb(hex);
+        if (!rgb) return 0;
+        const max = Math.max(rgb.r, rgb.g, rgb.b);
+        const min = Math.min(rgb.r, rgb.g, rgb.b);
+        return (max + min) / 2 / 255;
+    }
+    
+    // Helper function to calculate color saturation (0-1)
+    function getSaturation(hex) {
+        const rgb = hexToRgb(hex);
+        if (!rgb) return 0;
+        const max = Math.max(rgb.r, rgb.g, rgb.b);
+        const min = Math.min(rgb.r, rgb.g, rgb.b);
+        const delta = max - min;
+        const lightness = (max + min) / 2 / 255;
+        if (lightness === 0 || lightness === 1) return 0;
+        return delta / (255 - Math.abs(2 * lightness * 255 - 255));
+    }
+    
+    // Filter colors based on filter type
+    function filterColors(colors, filterType) {
+        if (!filterType || filterType === 'all') {
+            return colors;
+        }
+        
+        return colors.filter(color => {
+            const name = (color.name || '').toLowerCase();
+            
+            switch(filterType) {
+                case 'glitter':
+                    return color.glitter === true;
+                
+                case 'creme':
+                    // Check if name contains creme/cream or if it's a solid non-glitter color
+                    const cremeKeywords = ['creme', 'cream', 'smooth', 'solid', 'matte'];
+                    return (cremeKeywords.some(keyword => name.includes(keyword)) || 
+                           (!color.glitter && !name.includes('shine')));
+                
+                case 'pastel':
+                    // Pastels are light colors (high lightness, low to medium saturation)
+                    const lightness = getLightness(color.hexcode);
+                    const saturation = getSaturation(color.hexcode);
+                    return lightness > 0.7 && saturation < 0.6;
+                
+                case 'bright':
+                    // Bright colors are highly saturated
+                    const brightSaturation = getSaturation(color.hexcode);
+                    return brightSaturation > 0.6;
+                
+                default:
+                    return true;
+            }
+        });
+    }
+    
+    // Apply filter to the grid
+    function applyFilter(filterType) {
+        currentFilter = filterType === 'all' ? null : filterType;
+        
+        // Get base colors (respect search if active)
+        let colorsToFilter = allColors;
+        
+        // If search is active, filter from search results instead
+        if (isSearchActive) {
+            const searchInput = document.querySelector('.search-input');
+            if (searchInput && searchInput.value.trim()) {
+                colorsToFilter = searchColors(searchInput.value.trim());
+            }
+        }
+        
+        // Apply the selected filter
+        const filteredColors = filterColors(colorsToFilter, filterType);
+        
+        // Update the grid
+        populateColumns(filteredColors);
+    }
     
     // Search functionality
     if (searchButton) {
@@ -1077,8 +1331,13 @@ document.addEventListener('DOMContentLoaded', async () => {
             e.stopPropagation();
             searchInput.value = '';
             clearButton.style.display = 'none';
-            // Reset to show all colors
-            populateColumns(allColors);
+            // Reset to show colors based on current filter, or all if no filter
+            if (currentFilter) {
+                const filteredColors = filterColors(allColors, currentFilter);
+                populateColumns(filteredColors);
+            } else {
+                populateColumns(allColors);
+            }
         });
         
         // Replace search button content
@@ -1103,14 +1362,24 @@ document.addEventListener('DOMContentLoaded', async () => {
                 clearButton.style.display = 'flex';
                 
                 // Use fuzzy search to filter and sort colors
-                const filteredColors = searchColors(searchTerm);
+                let filteredColors = searchColors(searchTerm);
+                
+                // Apply current filter if one is active
+                if (currentFilter) {
+                    filteredColors = filterColors(filteredColors, currentFilter);
+                }
                 
                 // Re-populate columns with filtered colors (sorted by relevance)
                 populateColumns(filteredColors);
             } else {
                 clearButton.style.display = 'none';
-                // Show all colors
-                populateColumns(allColors);
+                // Show colors based on current filter, or all if no filter
+                if (currentFilter) {
+                    const filteredColors = filterColors(allColors, currentFilter);
+                    populateColumns(filteredColors);
+                } else {
+                    populateColumns(allColors);
+                }
             }
         });
         
@@ -1135,8 +1404,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         searchButton.innerHTML = '<span class="material-icons">search</span>';
         searchButton.classList.remove('search-active');
         
-        // Show all colors again
-        populateColumns(allColors);
+        // Show colors based on current filter, or all if no filter
+        if (currentFilter) {
+            const filteredColors = filterColors(allColors, currentFilter);
+            populateColumns(filteredColors);
+        } else {
+            populateColumns(allColors);
+        }
     }
     
     // Drag handle functionality to expand liked bar

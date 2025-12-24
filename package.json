@@ -1,0 +1,10 @@
+{
+  "name": "nail-colors-screenshot",
+  "version": "1.0.0",
+  "description": "Script to download glitter nail color images",
+  "main": "screenshot_glitter_colors.js",
+  "scripts": {
+    "download": "node screenshot_glitter_colors.js"
+  }
+}
+
