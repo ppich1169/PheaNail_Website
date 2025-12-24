@@ -58,6 +58,8 @@ async function loadColors() {
 // Store liked colors
 let likedColors = [];
 let showingInfoSquare = null;
+let autoScrollInterval = null;
+let autoScrollSpeed = 0.5; // pixels per frame
 
 // Calculate and create dynamic slots based on screen size
 function createDynamicSlots() {
@@ -123,7 +125,7 @@ function handleResize() {
 }
 
 // Create a color square element
-function createColorSquare(color) {
+function createColorSquare(color, isLikedView = false) {
     const square = document.createElement('div');
     square.className = 'scroll-item';
     square.dataset.colorId = color.id;
@@ -144,6 +146,12 @@ function createColorSquare(color) {
         square.style.backgroundColor = color.hexcode;
     }
     
+    // Add heart icon (always visible in liked view, conditional in main view)
+    const heartIcon = document.createElement('div');
+    heartIcon.className = 'heart-icon';
+    heartIcon.innerHTML = '♥';
+    square.appendChild(heartIcon);
+    
     // Add color info overlay
     const infoDiv = document.createElement('div');
     infoDiv.className = 'color-info';
@@ -153,9 +161,20 @@ function createColorSquare(color) {
     // Add title for hover tooltip
     square.title = `${color.name} (${color.brand})`;
     
+    // Check if this color is liked
+    const isLiked = likedColors.some(c => c.id === color.id);
+    if (isLiked) {
+        square.classList.add('liked');
+    }
+    
     // Single click to show info
     let clickTimer = null;
     square.addEventListener('click', (e) => {
+        // Don't trigger if clicking on heart icon in liked view
+        if (isLikedView && e.target.classList.contains('heart-icon')) {
+            return;
+        }
+        
         // Clear any existing timer
         if (clickTimer) {
             clearTimeout(clickTimer);
@@ -179,12 +198,32 @@ function createColorSquare(color) {
         }, 3000);
     });
     
-    // Double click to like
-    square.addEventListener('dblclick', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        toggleLikeColor(color, square);
-    });
+    // Double click to like (only in main view)
+    if (!isLikedView) {
+        square.addEventListener('dblclick', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleLikeColor(color, square);
+        });
+    } else {
+        // In liked view, double-click heart to unlike
+        heartIcon.addEventListener('dblclick', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            toggleLikeColor(color, square);
+            // Remove from liked view and refresh
+            populateLikedView();
+        });
+        
+        // Also allow double-click on the square itself in liked view
+        square.addEventListener('dblclick', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleLikeColor(color, square);
+            populateLikedView();
+        });
+    }
     
     return square;
 }
@@ -200,6 +239,10 @@ function toggleLikeColor(color, square) {
             likedColors.push(color);
             square.classList.add('liked');
             updateLikedColorsBar();
+            
+            // Update all squares with this color in main view
+            const allSquares = document.querySelectorAll(`[data-color-id="${color.id}"]`);
+            allSquares.forEach(sq => sq.classList.add('liked'));
         } else {
             // Replace the oldest liked color
             const oldestColor = likedColors.shift();
@@ -210,12 +253,26 @@ function toggleLikeColor(color, square) {
             likedColors.push(color);
             square.classList.add('liked');
             updateLikedColorsBar();
+            
+            // Update all squares with this color in main view
+            const allSquares = document.querySelectorAll(`[data-color-id="${color.id}"]`);
+            allSquares.forEach(sq => sq.classList.add('liked'));
         }
     } else {
         // Unlike the color
         likedColors.splice(index, 1);
         square.classList.remove('liked');
         updateLikedColorsBar();
+        
+        // Update all squares with this color in main view
+        const allSquares = document.querySelectorAll(`[data-color-id="${color.id}"]`);
+        allSquares.forEach(sq => sq.classList.remove('liked'));
+        
+        // If we're in liked view, refresh it
+        const likedView = document.getElementById('liked-view');
+        if (likedView && likedView.style.display !== 'none') {
+            populateLikedView(); // This will restart auto-scroll
+        }
     }
 }
 
@@ -249,8 +306,11 @@ function updateLikedColorsBar() {
 }
 
 // Populate columns with colors
-function populateColumns(colors) {
-    const columns = document.querySelectorAll('.scroll-column .scroll-content');
+function populateColumns(colors, containerSelector = '#main-view') {
+    const container = document.querySelector(containerSelector);
+    if (!container) return;
+    
+    const columns = container.querySelectorAll('.scroll-column .scroll-content');
     const numColumns = columns.length;
     
     console.log('Populating columns:', numColumns, 'columns with', colors.length, 'colors');
@@ -265,14 +325,134 @@ function populateColumns(colors) {
         return;
     }
     
+    const isLikedView = containerSelector === '#liked-view';
+    
     // Distribute colors across columns
     colors.forEach((color, index) => {
         const columnIndex = index % numColumns;
-        const square = createColorSquare(color);
+        const square = createColorSquare(color, isLikedView);
         columns[columnIndex].appendChild(square);
     });
     
     console.log('Finished populating columns');
+}
+
+// Auto-scroll function for liked view
+let autoScrollAnimationId = null;
+
+function startAutoScroll() {
+    // Stop any existing auto-scroll
+    stopAutoScroll();
+    
+    const likedView = document.getElementById('liked-view');
+    if (!likedView || likedView.style.display === 'none') return;
+    
+    const scrollContainers = likedView.querySelectorAll('[data-scroll-container]');
+    if (scrollContainers.length === 0) return;
+    
+    // Duplicate content for seamless looping
+    scrollContainers.forEach(container => {
+        const content = container.querySelector('.scroll-content');
+        if (!content) return;
+        
+        // Remove existing clone if any
+        const existingClone = container.querySelector('.scroll-content-clone');
+        if (existingClone) {
+            existingClone.remove();
+        }
+        
+        // Clone the content and append it
+        const clone = content.cloneNode(true);
+        clone.classList.add('scroll-content-clone');
+        content.parentElement.appendChild(clone);
+    });
+    
+    // Auto-scroll animation loop
+    function autoScroll() {
+        const likedView = document.getElementById('liked-view');
+        if (!likedView || likedView.style.display === 'none') {
+            stopAutoScroll();
+            return;
+        }
+        
+        const scrollContainers = likedView.querySelectorAll('[data-scroll-container]');
+        
+        scrollContainers.forEach((container, index) => {
+            const content = container.querySelector('.scroll-content');
+            if (!content) return;
+            
+            // Get scroll speed (left and right columns scroll faster)
+            let speed = autoScrollSpeed;
+            if (index === 0 || index === 2) {
+                speed = autoScrollSpeed * 1.5;
+            }
+            
+            container.scrollTop += speed;
+            
+            // Check if we've scrolled past the original content
+            const originalHeight = content.scrollHeight;
+            if (container.scrollTop >= originalHeight) {
+                // Reset to beginning for seamless loop
+                container.scrollTop = container.scrollTop - originalHeight;
+            }
+        });
+        
+        autoScrollAnimationId = requestAnimationFrame(autoScroll);
+    }
+    
+    // Start auto-scrolling
+    autoScrollAnimationId = requestAnimationFrame(autoScroll);
+}
+
+function stopAutoScroll() {
+    if (autoScrollAnimationId) {
+        cancelAnimationFrame(autoScrollAnimationId);
+        autoScrollAnimationId = null;
+    }
+    
+    // Remove cloned content
+    const likedView = document.getElementById('liked-view');
+    if (likedView) {
+        const clones = likedView.querySelectorAll('.scroll-content-clone');
+        clones.forEach(clone => clone.remove());
+    }
+}
+
+// Populate liked colors view
+function populateLikedView() {
+    const container = document.querySelector('#liked-view');
+    if (!container) return;
+    
+    const columns = container.querySelectorAll('.scroll-column .scroll-content');
+    
+    // Clear existing content
+    columns.forEach(col => col.innerHTML = '');
+    
+    // Get max slots from the liked bar
+    const maxSlots = document.querySelectorAll('.liked-slot').length;
+    
+    // Create squares for liked colors
+    likedColors.forEach((color, index) => {
+        const columnIndex = index % 3; // Distribute across 3 columns
+        const square = createColorSquare(color, true);
+        columns[columnIndex].appendChild(square);
+    });
+    
+    // Fill remaining slots with empty boxes
+    const totalLiked = likedColors.length;
+    const emptySlotsNeeded = Math.max(0, maxSlots - totalLiked);
+    
+    for (let i = 0; i < emptySlotsNeeded; i++) {
+        const columnIndex = (totalLiked + i) % 3;
+        const emptySlot = document.createElement('div');
+        emptySlot.className = 'scroll-item empty-slot';
+        columns[columnIndex].appendChild(emptySlot);
+    }
+    
+    // Start auto-scroll after a short delay to ensure content is rendered
+    setTimeout(() => {
+        startAutoScroll();
+    }, 100);
 }
 
 // Smooth vertical scrolling with synchronized columns
@@ -490,5 +670,45 @@ document.addEventListener('DOMContentLoaded', async () => {
         createDynamicSlots();
     }, 100);
     window.addEventListener('resize', handleResize);
+    
+    // Navigation to liked colors view
+    const navArrow = document.querySelector('.nav-arrow');
+    const backButton = document.querySelector('.back-button');
+    const mainView = document.getElementById('main-view');
+    const likedView = document.getElementById('liked-view');
+    const mainScreen = document.querySelector('.main-screen');
+    let isLikedViewActive = false;
+    
+    function switchToLikedView() {
+        mainView.style.display = 'none';
+        likedView.style.display = 'block';
+        isLikedViewActive = true;
+        mainScreen.classList.add('liked-view-active');
+        populateLikedView();
+    }
+    
+    function switchToMainView() {
+        likedView.style.display = 'none';
+        mainView.style.display = 'block';
+        isLikedViewActive = false;
+        mainScreen.classList.remove('liked-view-active');
+        stopAutoScroll();
+    }
+    
+    if (navArrow) {
+        navArrow.addEventListener('click', () => {
+            if (!isLikedViewActive) {
+                switchToLikedView();
+            } else {
+                switchToMainView();
+            }
+        });
+    }
+    
+    if (backButton) {
+        backButton.addEventListener('click', () => {
+            switchToMainView();
+        });
+    }
 });
 
