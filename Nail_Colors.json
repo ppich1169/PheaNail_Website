@@ -1,0 +1,6581 @@
+{
+  "total_colors": 822,
+  "colors": [
+    {
+      "name": "French Tips",
+      "id": "000",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_448-5.jpg?v=1762198296",
+      "hexcode": "#F7F7F7",
+      "glitter": false
+    },
+    {
+      "name": "Inky Point",
+      "id": "001",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_001.jpg?v=1762198965",
+      "hexcode": "#14061F",
+      "glitter": true
+    },
+    {
+      "name": "Earth Day",
+      "id": "002",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_002.jpg?v=1762198963",
+      "hexcode": "#090134",
+      "glitter": true
+    },
+    {
+      "name": "Blue Violet",
+      "id": "003",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_003.jpg?v=1762198963",
+      "hexcode": "#842B9D",
+      "glitter": true
+    },
+    {
+      "name": "Pink Lemonade",
+      "id": "004",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-004-DOT.png?v=1762198962",
+      "hexcode": "#FE2F76",
+      "glitter": true
+    },
+    {
+      "name": "Neon Pink",
+      "id": "005",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_005.jpg?v=1762198962",
+      "hexcode": "#FF0C44",
+      "glitter": true
+    },
+    {
+      "name": "Deep Pink",
+      "id": "006",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_006.jpg?v=1762198961",
+      "hexcode": "#ED0340",
+      "glitter": true
+    },
+    {
+      "name": "Canadian Maple",
+      "id": "007",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_007.jpg?v=1762198961",
+      "hexcode": "#FF1C27",
+      "glitter": true
+    },
+    {
+      "name": "NY Islanders",
+      "id": "008",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-008-DOT.png?v=1762198959",
+      "hexcode": "#FF452F",
+      "glitter": true
+    },
+    {
+      "name": "Carnation Pink",
+      "id": "009",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_009_d2187b25-b9da-4c5c-ad53-8188608bf314.jpg?v=1762198959",
+      "hexcode": "#FF3D4E",
+      "glitter": true
+    },
+    {
+      "name": "Dutch Orange",
+      "id": "010",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_010.jpg?v=1762198958",
+      "hexcode": "#FF480F",
+      "glitter": true
+    },
+    {
+      "name": "Pink Birthday",
+      "id": "011",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_011.jpg?v=1762198958",
+      "hexcode": "#FF0F40",
+      "glitter": true
+    },
+    {
+      "name": "Peacock Pink",
+      "id": "012",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_012.jpg?v=1762198957",
+      "hexcode": "#FF2154",
+      "glitter": true
+    },
+    {
+      "name": "Brilliant Pink",
+      "id": "013",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-013-DOT.png?v=1762198956",
+      "hexcode": "#FD2673",
+      "glitter": true
+    },
+    {
+      "name": "Tulip Pink",
+      "id": "014",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/Dc-014-DOT.png?v=1762198955",
+      "hexcode": "#FD356A",
+      "glitter": true
+    },
+    {
+      "name": "Pink Daisy",
+      "id": "015",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_015.jpg?v=1762198955",
+      "hexcode": "#FF397A",
+      "glitter": true
+    },
+    {
+      "name": "Darken Rose",
+      "id": "016",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_016.jpg?v=1762198954",
+      "hexcode": "#FF4F8D",
+      "glitter": true
+    },
+    {
+      "name": "Pink Bubblegum",
+      "id": "017",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_017.jpg?v=1762198954",
+      "hexcode": "#FF7D97",
+      "glitter": true
+    },
+    {
+      "name": "Violet Pink",
+      "id": "018",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_018.jpg?v=1762198952",
+      "hexcode": "#FE75B9",
+      "glitter": true
+    },
+    {
+      "name": "Ultramarine",
+      "id": "019",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_019.jpg?v=1762198953",
+      "hexcode": "#2F0365",
+      "glitter": true
+    },
+    {
+      "name": "Rebecca Purple",
+      "id": "020",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_020.jpg?v=1762198951",
+      "hexcode": "#770361",
+      "glitter": true
+    },
+    {
+      "name": "Amethyst",
+      "id": "021",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-021-DOT.png?v=1762198951",
+      "hexcode": "#94088E",
+      "glitter": true
+    },
+    {
+      "name": "Magenta Rose",
+      "id": "022",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_022.jpg?v=1762198950",
+      "hexcode": "#BD026D",
+      "glitter": true
+    },
+    {
+      "name": "Blossom Orchid",
+      "id": "023",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-023-DOT.png?v=1762198950",
+      "hexcode": "#E61084",
+      "glitter": true
+    },
+    {
+      "name": "Purple Flower",
+      "id": "024",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_024.jpg?v=1762198948",
+      "hexcode": "#891790",
+      "glitter": true
+    },
+    {
+      "name": "Aztech Purple",
+      "id": "025",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC-Crocus-Lavender-025.jpg?v=1762198949",
+      "hexcode": "#B183CE",
+      "glitter": true
+    },
+    {
+      "name": "Crocus Lavender",
+      "id": "026",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC-Crocus-Lavender-026.jpg?v=1762198947",
+      "hexcode": "#D5B8E6",
+      "glitter": true
+    },
+    {
+      "name": "Pittsburgh Blue",
+      "id": "027",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_027.jpg?v=1762198947",
+      "hexcode": "#002D91",
+      "glitter": true
+    },
+    {
+      "name": "Copen Blue",
+      "id": "028",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_028.jpg?v=1762198946",
+      "hexcode": "#007AB5",
+      "glitter": true
+    },
+    {
+      "name": "Blue Tint",
+      "id": "029",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_029.jpg?v=1762198946",
+      "hexcode": "#008DBB",
+      "glitter": true
+    },
+    {
+      "name": "Aqua Blue",
+      "id": "030",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_030-1.jpg?v=1762198944",
+      "hexcode": "#789ABA",
+      "glitter": true
+    },
+    {
+      "name": "Milky Blue",
+      "id": "031",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-031-DOT.png?v=1762198945",
+      "hexcode": "#AAD5EB",
+      "glitter": true
+    },
+    {
+      "name": "Caribbean Island",
+      "id": "032",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_427-5_27f50957-69bb-4b32-abba-9afe26ae8753.jpg?v=1762198943",
+      "hexcode": "#8FD0D2",
+      "glitter": true
+    },
+    {
+      "name": "Nile Green",
+      "id": "033",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_033.jpg?v=1762198943",
+      "hexcode": "#00BD9D",
+      "glitter": true
+    },
+    {
+      "name": "Mint Green",
+      "id": "034",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_667.jpg?v=1762197919",
+      "hexcode": "#67C1AA",
+      "glitter": true
+    },
+    {
+      "name": "Lucky Jade",
+      "id": "035",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DP05dot_db29c19a-b268-4e90-9595-1f5d41e705a6.jpg?v=1762198942",
+      "hexcode": "#53ADA3",
+      "glitter": true
+    },
+    {
+      "name": "Dublin Green",
+      "id": "036",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_036.jpg?v=1762198942",
+      "hexcode": "#008570",
+      "glitter": true
+    },
+    {
+      "name": "Terr Pink",
+      "id": "037",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_037.jpg?v=1762198940",
+      "hexcode": "#FF6468",
+      "glitter": false
+    },
+    {
+      "name": "Mahogany",
+      "id": "038",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_038.jpg?v=1762198940",
+      "hexcode": "#DD4A5D",
+      "glitter": false
+    },
+    {
+      "name": "Fire Brick",
+      "id": "039",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_039.jpg?v=1762198939",
+      "hexcode": "#C72E43",
+      "glitter": false
+    },
+    {
+      "name": "Sandy Brown",
+      "id": "040",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_040.jpg?v=1762198939",
+      "hexcode": "#A8544E",
+      "glitter": false
+    },
+    {
+      "name": "Light Mahogany",
+      "id": "041",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_041.jpg?v=1762198938",
+      "hexcode": "#953D49",
+      "glitter": false
+    },
+    {
+      "name": "Red Cherry",
+      "id": "042",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_042.jpg?v=1762198938",
+      "hexcode": "#8B333F",
+      "glitter": false
+    },
+    {
+      "name": "Dark Salmon",
+      "id": "043",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_043.jpg?v=1762198936",
+      "hexcode": "#574D6F",
+      "glitter": false
+    },
+    {
+      "name": "London Bridge",
+      "id": "044",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/london-bridge-dc044_8cd04044-da8c-40ce-961a-0dabda16b61a.jpg?v=1762198936",
+      "hexcode": "#675A6B",
+      "glitter": false
+    },
+    {
+      "name": "Pepperwood",
+      "id": "045",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/pepperwood-045.jpg?v=1762198935",
+      "hexcode": "#9E889D",
+      "glitter": false
+    },
+    {
+      "name": "Pewter Gray",
+      "id": "046",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_046.jpg?v=1762198935",
+      "hexcode": "#3E272F",
+      "glitter": false
+    },
+    {
+      "name": "Smokey Yard",
+      "id": "047",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/047.-dnd-gel-smokey-yard-dc-gelpolish-jpg.jpg?v=1762198934",
+      "hexcode": "#332326",
+      "glitter": false
+    },
+    {
+      "name": "Electric Purple",
+      "id": "048",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_048.jpg?v=1762198934",
+      "hexcode": "#352238",
+      "glitter": false
+    },
+    {
+      "name": "Dazzle Zone",
+      "id": "049",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_049.jpg?v=1762198932",
+      "hexcode": "#61143E",
+      "glitter": false
+    },
+    {
+      "name": "Twilight Sparkles",
+      "id": "050",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_050.jpg?v=1762198932",
+      "hexcode": "#4C112F",
+      "glitter": false
+    },
+    {
+      "name": "Light Macore",
+      "id": "051",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_051.jpg?v=1762198931",
+      "hexcode": "#602720",
+      "glitter": false
+    },
+    {
+      "name": "Walnut Brown",
+      "id": "052",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_053-2_732bc597-ed06-421a-ad1c-291c9879924e.jpg?v=1762198931",
+      "hexcode": "#4E281B",
+      "glitter": false
+    },
+    {
+      "name": "Spiced Brown",
+      "id": "053",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_053-2.jpg?v=1762198930",
+      "hexcode": "#4E281B",
+      "glitter": false
+    },
+    {
+      "name": "Mud Oak",
+      "id": "054",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-054-DOT.webp?v=1763142506",
+      "hexcode": "#230D19",
+      "glitter": false
+    },
+    {
+      "name": "Black Ocean",
+      "id": "055",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_055_df49e851-b765-4bb6-9222-e6183233481d.jpg?v=1762198928",
+      "hexcode": "#090B10",
+      "glitter": false
+    },
+    {
+      "name": "White Chalk",
+      "id": "056",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-056-DOT.png?v=1762198928",
+      "hexcode": "#F7F7F7",
+      "glitter": false
+    },
+    {
+      "name": "White Bunny",
+      "id": "057",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/white-bunny-057.jpg?v=1762198927",
+      "hexcode": "#F8F6F9",
+      "glitter": false
+    },
+    {
+      "name": "Aqua Pink",
+      "id": "058",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_441-5_3f749ba0-cfb8-4d89-9ea2-304b90ad9823.jpg?v=1762198927",
+      "hexcode": "#EAD9E1",
+      "glitter": false
+    },
+    {
+      "name": "Sheer Pink",
+      "id": "059",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/155_291d9bf8-83f1-407b-a711-186549aac6d9.jpg?v=1762198926",
+      "hexcode": "#F49BAE",
+      "glitter": false
+    },
+    {
+      "name": "Beet Root",
+      "id": "060",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-060-DOT.png?v=1762198926",
+      "hexcode": "#1B0B1B",
+      "glitter": false
+    },
+    {
+      "name": "Wineberry",
+      "id": "061",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_061-wineberry.jpg?v=1762198926",
+      "hexcode": "#641624",
+      "glitter": false
+    },
+    {
+      "name": "Strawberry Wine",
+      "id": "062",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_062.jpg?v=1762198924",
+      "hexcode": "#3A0C19",
+      "glitter": false
+    },
+    {
+      "name": "Shocking Orange",
+      "id": "063",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_063.jpg?v=1762198924",
+      "hexcode": "#FE2432",
+      "glitter": false
+    },
+    {
+      "name": "Valentine Red",
+      "id": "064",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_064.jpg?v=1762198923",
+      "hexcode": "#F8251E",
+      "glitter": false
+    },
+    {
+      "name": "Thai Chili Red",
+      "id": "065",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_065.jpg?v=1762198923",
+      "hexcode": "#F02030",
+      "glitter": false
+    },
+    {
+      "name": "French Raspberry",
+      "id": "066",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_066.jpg?v=1762198921",
+      "hexcode": "#B7121A",
+      "glitter": false
+    },
+    {
+      "name": "Fire Engine Red",
+      "id": "067",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_067.jpg?v=1762198921",
+      "hexcode": "#C81A23",
+      "glitter": false
+    },
+    {
+      "name": "Lava Red",
+      "id": "068",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_068.jpg?v=1762198920",
+      "hexcode": "#C31924",
+      "glitter": false
+    },
+    {
+      "name": "Royal Pink",
+      "id": "069",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_069.jpg?v=1762198920",
+      "hexcode": "#C71431",
+      "glitter": false
+    },
+    {
+      "name": "Visionary Pink",
+      "id": "070",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_070.jpg?v=1762198919",
+      "hexcode": "#CF1B40",
+      "glitter": false
+    },
+    {
+      "name": "Cherry Punch",
+      "id": "071",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_071.jpg?v=1762198919",
+      "hexcode": "#B31930",
+      "glitter": false
+    },
+    {
+      "name": "Crimson",
+      "id": "072",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_072.jpg?v=1762198917",
+      "hexcode": "#C70D3F",
+      "glitter": false
+    },
+    {
+      "name": "Dusty Coral",
+      "id": "073",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_073.jpg?v=1762198917",
+      "hexcode": "#9D4F4D",
+      "glitter": false
+    },
+    {
+      "name": "Naked Tan",
+      "id": "074",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_074.jpg?v=1762198916",
+      "hexcode": "#8E514E",
+      "glitter": false
+    },
+    {
+      "name": "Tiramisu Slice",
+      "id": "075",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_075.jpg?v=1762198916",
+      "hexcode": "#8B4C47",
+      "glitter": false
+    },
+    {
+      "name": "Taro Pudding",
+      "id": "076",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_076.jpg?v=1762198915",
+      "hexcode": "#BD7C78",
+      "glitter": false
+    },
+    {
+      "name": "Strawberry Latte",
+      "id": "077",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_595_fb1a2041-a45a-4d1a-a826-77b3d8560179.jpg?v=1762198915",
+      "hexcode": "#D296A2",
+      "glitter": false
+    },
+    {
+      "name": "Rose Beige",
+      "id": "078",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC291dot_d13ea49a-51fc-4bee-8df3-f09a566dc33d.jpg?v=1762198913",
+      "hexcode": "#E4D2C8",
+      "glitter": false
+    },
+    {
+      "name": "Lead Gray",
+      "id": "079",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_079.jpg?v=1762198913",
+      "hexcode": "#93796C",
+      "glitter": false
+    },
+    {
+      "name": "Lobster Bisque",
+      "id": "080",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/Lobster-bisque-dnd-gel-dc-080.jpg?v=1762198912",
+      "hexcode": "#C1706D",
+      "glitter": false
+    },
+    {
+      "name": "Pearl Pink",
+      "id": "081",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_081-1.jpg?v=1762198912",
+      "hexcode": "#D1B2A5",
+      "glitter": false
+    },
+    {
+      "name": "Shell Pink",
+      "id": "082",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc-082.jpg?v=1762198911",
+      "hexcode": "#EAA584",
+      "glitter": false
+    },
+    {
+      "name": "Eggshell",
+      "id": "083",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_621-1_a07290ca-8268-468a-8dcf-758c0dc7e428.jpg?v=1762198911",
+      "hexcode": "#E4BAAE",
+      "glitter": false
+    },
+    {
+      "name": "Sunny Orange",
+      "id": "084",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_084.jpg?v=1762198909",
+      "hexcode": "#E79273",
+      "glitter": false
+    },
+    {
+      "name": "Pumpkin Latte",
+      "id": "085",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_085.jpg?v=1762198909",
+      "hexcode": "#EE8D7A",
+      "glitter": false
+    },
+    {
+      "name": "Butterscotch",
+      "id": "086",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_086.jpg?v=1762198908",
+      "hexcode": "#CD715C",
+      "glitter": false
+    },
+    {
+      "name": "Rose Powder",
+      "id": "087",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC295dot_32a30557-8d6e-4fbc-bd8c-2c0c4d57abf8.jpg?v=1762198908",
+      "hexcode": "#EBC8C2",
+      "glitter": false
+    },
+    {
+      "name": "Turf Tan",
+      "id": "088",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_088.jpg?v=1762198906",
+      "hexcode": "#B57262",
+      "glitter": false
+    },
+    {
+      "name": "Yellow Maple",
+      "id": "089",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_089.jpg?v=1762198906",
+      "hexcode": "#C67057",
+      "glitter": false
+    },
+    {
+      "name": "Ash Rose",
+      "id": "090",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-090-DOT.png?v=1762198905",
+      "hexcode": "#DD7F7F",
+      "glitter": false
+    },
+    {
+      "name": "Shadow Gray",
+      "id": "091",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/shawdow-gray-dc-091.jpg?v=1762198905",
+      "hexcode": "#98747E",
+      "glitter": false
+    },
+    {
+      "name": "Russet Tan",
+      "id": "092",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_093-russet-tan.jpg?v=1762198904",
+      "hexcode": "#AA878B",
+      "glitter": false
+    },
+    {
+      "name": "Light Fawn",
+      "id": "093",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_093.jpg?v=1762198904",
+      "hexcode": "#9B473D",
+      "glitter": false
+    },
+    {
+      "name": "American Beauty",
+      "id": "094",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_094.jpg?v=1762198902",
+      "hexcode": "#9A3C4A",
+      "glitter": false
+    },
+    {
+      "name": "Orange Rust",
+      "id": "095",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_095.jpg?v=1762198902",
+      "hexcode": "#C74247",
+      "glitter": false
+    },
+    {
+      "name": "Olive Garden",
+      "id": "096",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/Olive-Garden-DND-gel-dot-096.jpg?v=1762198901",
+      "hexcode": "#B4BFB1",
+      "glitter": false
+    },
+    {
+      "name": "Summer Fuji",
+      "id": "097",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc-summer-fuji-097.jpg?v=1762198901",
+      "hexcode": "#D7DBDE",
+      "glitter": false
+    },
+    {
+      "name": "Aqua Gray",
+      "id": "098",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/098-dnd-gel-polish-dnd-dc-gray-nail-polish-dnd-aqua-gray-dnd98-dndpolish-098-copy.jpg?v=1762198900",
+      "hexcode": "#A8BCBA",
+      "glitter": false
+    },
+    {
+      "name": "Bayberry",
+      "id": "099",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-099-DOT.png?v=1762198900",
+      "hexcode": "#8993A2",
+      "glitter": false
+    },
+    {
+      "name": "Beaver Beige",
+      "id": "100",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/veaveer-beige-dndgel-100-dnd-polish.jpg?v=1762198898",
+      "hexcode": "#7D6B67",
+      "glitter": false
+    },
+    {
+      "name": "Blue Plum",
+      "id": "101",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/london-bridge-dc044.jpg?v=1762198898",
+      "hexcode": "#675A6B",
+      "glitter": false
+    },
+    {
+      "name": "Charcoal Burst",
+      "id": "102",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_102.jpg?v=1762198897",
+      "hexcode": "#615957",
+      "glitter": false
+    },
+    {
+      "name": "Bamboo Brown",
+      "id": "103",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-103-DOT.png?v=1762198897",
+      "hexcode": "#B29999",
+      "glitter": false
+    },
+    {
+      "name": "Dusty Peach",
+      "id": "104",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_-104.jpg?v=1762198896",
+      "hexcode": "#C29B92",
+      "glitter": false
+    },
+    {
+      "name": "Beige Brown",
+      "id": "105",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc-105.jpg?v=1762198896",
+      "hexcode": "#CAA9A7",
+      "glitter": false
+    },
+    {
+      "name": "Cherry Rose",
+      "id": "106",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_106.jpg?v=1762198894",
+      "hexcode": "#784F55",
+      "glitter": false
+    },
+    {
+      "name": "Light Apricot",
+      "id": "107",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_613.jpg?v=1762198894",
+      "hexcode": "#D49394",
+      "glitter": false
+    },
+    {
+      "name": "Barn Red",
+      "id": "108",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-108-DOT.png?v=1762198893",
+      "hexcode": "#DC8293",
+      "glitter": false
+    },
+    {
+      "name": "Tiger Stripes",
+      "id": "109",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_109.jpg?v=1762198893",
+      "hexcode": "#FF5D50",
+      "glitter": false
+    },
+    {
+      "name": "Peach Jealousy",
+      "id": "110",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/peach-jealousy-dndgel-dnd-dc-dnd110-dndpolish-110_109323e4-4768-4ccd-b90d-2442e40f0871.jpg?v=1762198892",
+      "hexcode": "#FF9484",
+      "glitter": false
+    },
+    {
+      "name": "Sweet Yam",
+      "id": "111",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_111_0eaeb25a-2cbd-42d6-adc7-8897d30f8905.jpg?v=1762198892",
+      "hexcode": "#FF765A",
+      "glitter": false
+    },
+    {
+      "name": "Apple Cider",
+      "id": "112",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-112-DOT.png?v=1762198890",
+      "hexcode": "#FF9B7D",
+      "glitter": false
+    },
+    {
+      "name": "Flaxseed Oil",
+      "id": "113",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_113.jpg?v=1762198890",
+      "hexcode": "#FF8C79",
+      "glitter": false
+    },
+    {
+      "name": "Coral Nude",
+      "id": "114",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_114.jpg?v=1762198889",
+      "hexcode": "#EB7374",
+      "glitter": false
+    },
+    {
+      "name": "Charming Pink",
+      "id": "115",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_115.jpg?v=1762198889",
+      "hexcode": "#F75F97",
+      "glitter": false
+    },
+    {
+      "name": "Blushing Face",
+      "id": "116",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_116.jpg?v=1762198887",
+      "hexcode": "#FD6596",
+      "glitter": false
+    },
+    {
+      "name": "Pinklet Lady",
+      "id": "117",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_117.jpg?v=1762198887",
+      "hexcode": "#F27FAA",
+      "glitter": false
+    },
+    {
+      "name": "Unicorn Lovely",
+      "id": "118",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dnd-gel-118-dc118-unicorn-lovely-dnd-gel-purple-nails-gel-polish.jpg?v=1762198886",
+      "hexcode": "#EAD7ED",
+      "glitter": false
+    },
+    {
+      "name": "Frosty Taro",
+      "id": "119",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/119-frosty-taro.jpg?v=1762198886",
+      "hexcode": "#EEC2E6",
+      "glitter": false
+    },
+    {
+      "name": "Chiffon",
+      "id": "120",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/145_516d038f-fe35-4dd2-a431-2a823c584e17.jpg?v=1762198885",
+      "hexcode": "#E5C9E0",
+      "glitter": false
+    },
+    {
+      "name": "Animated Pink",
+      "id": "121",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-121-DOT.png?v=1762198885",
+      "hexcode": "#DEA2BD",
+      "glitter": false
+    },
+    {
+      "name": "Soft Pink",
+      "id": "122",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dnd122-dc122-dnd-gel-pink-nail-polish-gel-nails_0c13d7cf-3a27-439c-b9f6-0c569935ce18.jpg?v=1762198883",
+      "hexcode": "#F1DAE0",
+      "glitter": false
+    },
+    {
+      "name": "Cornflower Blue",
+      "id": "123",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_123.jpg?v=1762198883",
+      "hexcode": "#0086A9",
+      "glitter": false
+    },
+    {
+      "name": "Columbian Blue",
+      "id": "124",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_124.jpg?v=1762198882",
+      "hexcode": "#00869F",
+      "glitter": false
+    },
+    {
+      "name": "Arctic Field",
+      "id": "125",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dnd-125-artic-field-dnd-gel-polish-dnd125-dc.jpg?v=1762198882",
+      "hexcode": "#B4E7E2",
+      "glitter": false
+    },
+    {
+      "name": "Beautiful Teal",
+      "id": "126",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_427-5.jpg?v=1762198881",
+      "hexcode": "#8FD0D2",
+      "glitter": false
+    },
+    {
+      "name": "Deep Chestnut",
+      "id": "127",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_127.jpg?v=1762198881",
+      "hexcode": "#EC676C",
+      "glitter": false
+    },
+    {
+      "name": "Fuzzy Wuzzy",
+      "id": "128",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_128.jpg?v=1762198879",
+      "hexcode": "#D75C71",
+      "glitter": false
+    },
+    {
+      "name": "Jazzberry Jam",
+      "id": "129",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_129.jpg?v=1762198879",
+      "hexcode": "#F55F82",
+      "glitter": false
+    },
+    {
+      "name": "Pink Grapefruit",
+      "id": "130",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_130.jpg?v=1762198878",
+      "hexcode": "#F4697E",
+      "glitter": false
+    },
+    {
+      "name": "White Magenta",
+      "id": "131",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_131.jpg?v=1762198878",
+      "hexcode": "#E96A96",
+      "glitter": false
+    },
+    {
+      "name": "Lemon Tea",
+      "id": "132",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_132.jpg?v=1762198876",
+      "hexcode": "#EE8192",
+      "glitter": false
+    },
+    {
+      "name": "Antique Pink",
+      "id": "133",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-133-DOT.png?v=1762198876",
+      "hexcode": "#E6ABBC",
+      "glitter": false
+    },
+    {
+      "name": "Easy Pink",
+      "id": "134",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_134.jpg?v=1762198875",
+      "hexcode": "#F0969D",
+      "glitter": false
+    },
+    {
+      "name": "Lumber Pink",
+      "id": "135",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dnd122-dc122-dnd-gel-pink-nail-polish-gel-nails_043e8aa0-75b3-4d4e-88f2-930f4e420d42.jpg?v=1762198875",
+      "hexcode": "#F1DAE0",
+      "glitter": false
+    },
+    {
+      "name": "Geranium Pink",
+      "id": "136",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dnd122-dc122-dnd-gel-pink-nail-polish-gel-nails_550c5e54-1db8-45f3-bffc-2c16d75b260c.jpg?v=1762198874",
+      "hexcode": "#F1DAE0",
+      "glitter": false
+    },
+    {
+      "name": "Piña Colada",
+      "id": "137",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dnd122-dc122-dnd-gel-pink-nail-polish-gel-nails_00ecdab0-7728-4ed6-8534-9e2ccfc8b726.jpg?v=1762198874",
+      "hexcode": "#F1DAE0",
+      "glitter": false
+    },
+    {
+      "name": "Sepia Burst",
+      "id": "138",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_138.jpg?v=1762198872",
+      "hexcode": "#F37F92",
+      "glitter": false
+    },
+    {
+      "name": "Pink Salt",
+      "id": "139",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_139.jpg?v=1762198872",
+      "hexcode": "#F18B93",
+      "glitter": false
+    },
+    {
+      "name": "Khaki Rose",
+      "id": "140",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_140-1.jpg?v=1762198871",
+      "hexcode": "#F9C6C3",
+      "glitter": false
+    },
+    {
+      "name": "Pink Champagne",
+      "id": "141",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC295dot_7199ae43-d971-4a41-8393-c521af33e1fd.jpg?v=1762198871",
+      "hexcode": "#EBC8C2",
+      "glitter": false
+    },
+    {
+      "name": "British Lady",
+      "id": "142",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/silky-peach-149-1_421eb221-bbbe-472f-86f0-a084d968d28c.jpg?v=1762198870",
+      "hexcode": "#E9B3AF",
+      "glitter": false
+    },
+    {
+      "name": "Banana Crepe",
+      "id": "143",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-143-DOT_16bab9e5-078d-4abd-bbce-968f1429037e.png?v=1762198870",
+      "hexcode": "#FEBAB3",
+      "glitter": false
+    },
+    {
+      "name": "Morning Eggnog",
+      "id": "144",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/morning-eggnog-dnd-gel-dc144.jpg?v=1762198868",
+      "hexcode": "#F2AF9C",
+      "glitter": false
+    },
+    {
+      "name": "Light Pink",
+      "id": "145",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/145.jpg?v=1762198418",
+      "hexcode": "#E5C9E0",
+      "glitter": false
+    },
+    {
+      "name": "Icy Pink",
+      "id": "146",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/146.jpg?v=1762198418",
+      "hexcode": "#EEC3DB",
+      "glitter": false
+    },
+    {
+      "name": "Pink Powder",
+      "id": "147",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/147.jpg?v=1762198417",
+      "hexcode": "#E8C1DA",
+      "glitter": false
+    },
+    {
+      "name": "Soft Pink",
+      "id": "148",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/148.jpg?v=1762198417",
+      "hexcode": "#E9B6D3",
+      "glitter": false
+    },
+    {
+      "name": "Silky Peach",
+      "id": "149",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/silky-peach-149-1.jpg?v=1762198416",
+      "hexcode": "#E9B3AF",
+      "glitter": false
+    },
+    {
+      "name": "Beige Pink",
+      "id": "150",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/150.jpg?v=1762198416",
+      "hexcode": "#F2BBB6",
+      "glitter": false
+    },
+    {
+      "name": "Nude Pink",
+      "id": "151",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/151.jpg?v=1762198414",
+      "hexcode": "#F9C8C6",
+      "glitter": false
+    },
+    {
+      "name": "Cover Pink",
+      "id": "152",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/152.jpg?v=1762198414",
+      "hexcode": "#F394B9",
+      "glitter": false
+    },
+    {
+      "name": "Makeup",
+      "id": "153",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/153.jpg?v=1762198414",
+      "hexcode": "#F5A1BF",
+      "glitter": false
+    },
+    {
+      "name": "Natural Pink",
+      "id": "154",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/154.jpg?v=1762198413",
+      "hexcode": "#F393B8",
+      "glitter": false
+    },
+    {
+      "name": "Chateau Rose",
+      "id": "155",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/155.jpg?v=1762198413",
+      "hexcode": "#F49BAE",
+      "glitter": false
+    },
+    {
+      "name": "Wild Rose",
+      "id": "156",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/156.jpg?v=1762198412",
+      "hexcode": "#F07FA7",
+      "glitter": false
+    },
+    {
+      "name": "Hot Pink",
+      "id": "157",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/157.jpg?v=1762198412",
+      "hexcode": "#EC639C",
+      "glitter": false
+    },
+    {
+      "name": "Egg Pink",
+      "id": "158",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/158.jpg?v=1762198410",
+      "hexcode": "#F6ADA3",
+      "glitter": false
+    },
+    {
+      "name": "Thin Pearl",
+      "id": "159",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/159.jpg?v=1762198410",
+      "hexcode": "#FAC5D2",
+      "glitter": false
+    },
+    {
+      "name": "Pink Petal",
+      "id": "160",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/160.jpg?v=1762198409",
+      "hexcode": "#F5A2AC",
+      "glitter": false
+    },
+    {
+      "name": "White Fur",
+      "id": "161",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/161.jpg?v=1762198409",
+      "hexcode": "#F2ECEC",
+      "glitter": false
+    },
+    {
+      "name": "Clear Red",
+      "id": "162",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/162-clearr-red.jpg?v=1762198407",
+      "hexcode": "#920404",
+      "glitter": false
+    },
+    {
+      "name": "Cappuccino",
+      "id": "163",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/163.jpg?v=1762198407",
+      "hexcode": "#EFB0A3",
+      "glitter": false
+    },
+    {
+      "name": "Dixie Dawn",
+      "id": "164",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/177_ff7577ba-f0a2-4e88-b464-94fcd8ca07dd.jpg?v=1762198406",
+      "hexcode": "#EE786D",
+      "glitter": false
+    },
+    {
+      "name": "Bare Pink",
+      "id": "165",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/165.jpg?v=1762198406",
+      "hexcode": "#D79695",
+      "glitter": false
+    },
+    {
+      "name": "Hard Pink",
+      "id": "166",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/166.jpg?v=1762198405",
+      "hexcode": "#F195A8",
+      "glitter": false
+    },
+    {
+      "name": "Utah Vale",
+      "id": "167",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/167.jpg?v=1762198405",
+      "hexcode": "#E5AEAD",
+      "glitter": false
+    },
+    {
+      "name": "Andorra",
+      "id": "168",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/168-1.jpg?v=1762198403",
+      "hexcode": "#B38881",
+      "glitter": false
+    },
+    {
+      "name": "Tutu Nude",
+      "id": "169",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/169.jpg?v=1762198403",
+      "hexcode": "#D99E88",
+      "glitter": false
+    },
+    {
+      "name": "Plum Frost",
+      "id": "170",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/170.jpg?v=1762198402",
+      "hexcode": "#E5B5A0",
+      "glitter": false
+    },
+    {
+      "name": "Maroon",
+      "id": "171",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/171.jpg?v=1762198402",
+      "hexcode": "#C76E72",
+      "glitter": false
+    },
+    {
+      "name": "Sugar Pink",
+      "id": "172",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/172.jpg?v=1762198401",
+      "hexcode": "#CB717B",
+      "glitter": false
+    },
+    {
+      "name": "Wildflowers",
+      "id": "173",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/173.jpg?v=1762198401",
+      "hexcode": "#9A5D64",
+      "glitter": false
+    },
+    {
+      "name": "Peony",
+      "id": "174",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-174-DOT.png?v=1762198399",
+      "hexcode": "#9F6D6D",
+      "glitter": false
+    },
+    {
+      "name": "Berry Red",
+      "id": "175",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/175-1.jpg?v=1762198399",
+      "hexcode": "#A44E5B",
+      "glitter": false
+    },
+    {
+      "name": "La Rosa",
+      "id": "176",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/179.jpg?v=1762198398",
+      "hexcode": "#BF646D",
+      "glitter": false
+    },
+    {
+      "name": "OJ",
+      "id": "177",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/177.jpg?v=1762198398",
+      "hexcode": "#EE786D",
+      "glitter": false
+    },
+    {
+      "name": "Hard Tile",
+      "id": "178",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/178.jpg?v=1762198397",
+      "hexcode": "#EC665E",
+      "glitter": false
+    },
+    {
+      "name": "Wineberry",
+      "id": "179",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DP49dot_e3cb55cf-c7f4-406b-b1bb-69cab6d4d601.jpg?v=1762198397",
+      "hexcode": "#372636",
+      "glitter": false
+    },
+    {
+      "name": "Sweet Vio",
+      "id": "180",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC-D-180.jpg?v=1762198389",
+      "hexcode": "#916A85",
+      "glitter": false
+    },
+    {
+      "name": "Forest Green",
+      "id": "254",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/254.jpg?v=1762198444",
+      "hexcode": "#00B577",
+      "glitter": false
+    },
+    {
+      "name": "Chasing Summer",
+      "id": "255",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/255.jpg?v=1762198444",
+      "hexcode": "#00BEBF",
+      "glitter": false
+    },
+    {
+      "name": "Walk on Water",
+      "id": "256",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_436-5.jpg?v=1762198443",
+      "hexcode": "#44AFD5",
+      "glitter": false
+    },
+    {
+      "name": "Mermaid Blue",
+      "id": "257",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/257.jpg?v=1762198443",
+      "hexcode": "#51C9DB",
+      "glitter": false
+    },
+    {
+      "name": "Shine Bright",
+      "id": "258",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/258.jpg?v=1762198442",
+      "hexcode": "#D5E300",
+      "glitter": false
+    },
+    {
+      "name": "Glossy Stars",
+      "id": "259",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/259.jpg?v=1762198442",
+      "hexcode": "#E4CE56",
+      "glitter": false
+    },
+    {
+      "name": "Electric Purple",
+      "id": "260",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/260_5ecc3eb0-32f7-4c09-a601-91e2ce4075f2.jpg?v=1762198440",
+      "hexcode": "#8062B8",
+      "glitter": false
+    },
+    {
+      "name": "Puzzled Purple",
+      "id": "261",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/261.jpg?v=1762198440",
+      "hexcode": "#461060",
+      "glitter": false
+    },
+    {
+      "name": "Mardi Gras",
+      "id": "262",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/262.jpg?v=1762198439",
+      "hexcode": "#731061",
+      "glitter": false
+    },
+    {
+      "name": "Mystic Journey",
+      "id": "263",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/263.jpg?v=1762198439",
+      "hexcode": "#851065",
+      "glitter": false
+    },
+    {
+      "name": "Egyptian Purple",
+      "id": "264",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_264.jpg?v=1762198453",
+      "hexcode": "#D13DD1",
+      "glitter": false
+    },
+    {
+      "name": "Pearly Purple",
+      "id": "265",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/265.jpg?v=1762198437",
+      "hexcode": "#B395EA",
+      "glitter": false
+    },
+    {
+      "name": "Deep Paradise",
+      "id": "266",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/267_10731b09-ccfa-4eff-8c73-2c9431dffb32.jpg?v=1762198437",
+      "hexcode": "#FEBFEC",
+      "glitter": false
+    },
+    {
+      "name": "Frequency",
+      "id": "267",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/267.jpg?v=1762198436",
+      "hexcode": "#FEBFEC",
+      "glitter": false
+    },
+    {
+      "name": "Prom",
+      "id": "268",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/268.jpg?v=1762198436",
+      "hexcode": "#FEC6DF",
+      "glitter": false
+    },
+    {
+      "name": "Pink Strive",
+      "id": "269",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/269.jpg?v=1762198435",
+      "hexcode": "#FEC6DF",
+      "glitter": false
+    },
+    {
+      "name": "Lily Garden",
+      "id": "270",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/270.jpg?v=1762198435",
+      "hexcode": "#FEA7CA",
+      "glitter": false
+    },
+    {
+      "name": "Beautiful Disaster",
+      "id": "271",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/271.jpg?v=1762198433",
+      "hexcode": "#FEA8C4",
+      "glitter": false
+    },
+    {
+      "name": "Hot Mess",
+      "id": "272",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/272.jpg?v=1762198433",
+      "hexcode": "#FF2F13",
+      "glitter": false
+    },
+    {
+      "name": "Burnt Summer",
+      "id": "273",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/273.jpg?v=1762198432",
+      "hexcode": "#FF4814",
+      "glitter": false
+    },
+    {
+      "name": "Zesty Vibes",
+      "id": "274",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/274.jpg?v=1762198432",
+      "hexcode": "#FF743F",
+      "glitter": false
+    },
+    {
+      "name": "Sandcastles",
+      "id": "275",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/275.jpg?v=1762198431",
+      "hexcode": "#FFAC78",
+      "glitter": false
+    },
+    {
+      "name": "Hipster Girl",
+      "id": "276",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/276.jpg?v=1762198431",
+      "hexcode": "#ED116F",
+      "glitter": false
+    },
+    {
+      "name": "Fluorescent Pink",
+      "id": "277",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/277.jpg?v=1762198430",
+      "hexcode": "#EA1F76",
+      "glitter": false
+    },
+    {
+      "name": "California Grace",
+      "id": "278",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DP04dot_8be71160-3d92-4eb2-818d-df6df329c4db.jpg?v=1762198430",
+      "hexcode": "#E92B3F",
+      "glitter": false
+    },
+    {
+      "name": "Coral Bells",
+      "id": "279",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/279.jpg?v=1762198428",
+      "hexcode": "#FE2E72",
+      "glitter": false
+    },
+    {
+      "name": "Echo Pink",
+      "id": "280",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/280.jpg?v=1762198428",
+      "hexcode": "#FE195E",
+      "glitter": false
+    },
+    {
+      "name": "Pink Stain",
+      "id": "281",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/282_2d45122a-5e77-4192-b9cc-c06f39f4b91a.jpg?v=1762198427",
+      "hexcode": "#FE5A78",
+      "glitter": false
+    },
+    {
+      "name": "Lotus Flowerbomb",
+      "id": "282",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/282_5e08722d-b454-416c-8ba1-2b8b1cbcf613.jpg?v=1762198426",
+      "hexcode": "#FE5A78",
+      "glitter": false
+    },
+    {
+      "name": "Aroma",
+      "id": "283",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/283.jpg?v=1762198425",
+      "hexcode": "#D845B8",
+      "glitter": false
+    },
+    {
+      "name": "Hibiscus",
+      "id": "284",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/284.jpg?v=1762198425",
+      "hexcode": "#FE4B8C",
+      "glitter": false
+    },
+    {
+      "name": "Morning Glory",
+      "id": "285",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/285_b746fe2a-c855-4a3f-a547-c8a545e82e5b.jpg?v=1762198424",
+      "hexcode": "#EA4C9D",
+      "glitter": false
+    },
+    {
+      "name": "Painted Daisy",
+      "id": "286",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/285.jpg?v=1762198424",
+      "hexcode": "#EA4C9D",
+      "glitter": false
+    },
+    {
+      "name": "Blossom Pink",
+      "id": "287",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/287.jpg?v=1762198422",
+      "hexcode": "#F884C3",
+      "glitter": false
+    },
+    {
+      "name": "Faded Violet",
+      "id": "288",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/288.jpg?v=1762198422",
+      "hexcode": "#ECBDD7",
+      "glitter": false
+    },
+    {
+      "name": "Soft Cashmere",
+      "id": "289",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/289.jpg?v=1762198421",
+      "hexcode": "#E48EA9",
+      "glitter": false
+    },
+    {
+      "name": "U Shine, I Shine",
+      "id": "290",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-290-DOT.png?v=1762198257",
+      "hexcode": "#F3E6AE",
+      "glitter": false
+    },
+    {
+      "name": "Marshmallow Cloud",
+      "id": "291",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC291dot-correct.jpg?v=1762198280",
+      "hexcode": "#F5E5D8",
+      "glitter": true
+    },
+    {
+      "name": "Hopscotch",
+      "id": "292",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC292dot.jpg?v=1762198280",
+      "hexcode": "#E1A571",
+      "glitter": true
+    },
+    {
+      "name": "Tres Leches",
+      "id": "293",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC293dot.jpg?v=1762198278",
+      "hexcode": "#E7B290",
+      "glitter": true
+    },
+    {
+      "name": "Sand Dance",
+      "id": "294",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC294dot.jpg?v=1762198278",
+      "hexcode": "#D3B4A0",
+      "glitter": true
+    },
+    {
+      "name": "Milky Way",
+      "id": "295",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC295dot.jpg?v=1762198277",
+      "hexcode": "#EBC8C2",
+      "glitter": true
+    },
+    {
+      "name": "Little Pink Me Up",
+      "id": "296",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dnd122-dc122-dnd-gel-pink-nail-polish-gel-nails.jpg?v=1762198277",
+      "hexcode": "#F1DAE0",
+      "glitter": true
+    },
+    {
+      "name": "Pink Bliss",
+      "id": "297",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC297dot.jpg?v=1762198276",
+      "hexcode": "#ECC4C2",
+      "glitter": true
+    },
+    {
+      "name": "Genuine Pink",
+      "id": "298",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC298dot.jpg?v=1762198276",
+      "hexcode": "#E8CDD4",
+      "glitter": true
+    },
+    {
+      "name": "Dream World",
+      "id": "299",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC299dot.jpg?v=1762198274",
+      "hexcode": "#EAD1D5",
+      "glitter": true
+    },
+    {
+      "name": "Half Moon",
+      "id": "301",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC301dot.jpg?v=1762198274",
+      "hexcode": "#CEBAB9",
+      "glitter": true
+    },
+    {
+      "name": "Blush Village",
+      "id": "302",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC302dot.jpg?v=1762198273",
+      "hexcode": "#CFAAA1",
+      "glitter": true
+    },
+    {
+      "name": "Essential",
+      "id": "303",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC303dot.jpg?v=1762198273",
+      "hexcode": "#D1AD9F",
+      "glitter": true
+    },
+    {
+      "name": "Ice Cream Sundae",
+      "id": "304",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC304dot.jpg?v=1762198272",
+      "hexcode": "#F4A296",
+      "glitter": true
+    },
+    {
+      "name": "Bon Appetit",
+      "id": "305",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC305dot.jpg?v=1762198271",
+      "hexcode": "#F6BCA6",
+      "glitter": true
+    },
+    {
+      "name": "Bittersweet",
+      "id": "306",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC306dot.jpg?v=1762198270",
+      "hexcode": "#F1AE83",
+      "glitter": true
+    },
+    {
+      "name": "Cinnamon Craze",
+      "id": "307",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC307dot-correct-cinnamon-craze.jpg?v=1762198270",
+      "hexcode": "#CB8A78",
+      "glitter": true
+    },
+    {
+      "name": "Nostalgia",
+      "id": "308",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC308dot.jpg?v=1762198269",
+      "hexcode": "#A1715B",
+      "glitter": true
+    },
+    {
+      "name": "Kamikaze",
+      "id": "309",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC309dot.jpg?v=1762198269",
+      "hexcode": "#C1745D",
+      "glitter": true
+    },
+    {
+      "name": "Confetti",
+      "id": "310",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC310dot.jpg?v=1762198268",
+      "hexcode": "#A46056",
+      "glitter": true
+    },
+    {
+      "name": "Natural",
+      "id": "311",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC311dot.jpg?v=1762198268",
+      "hexcode": "#9B7261",
+      "glitter": true
+    },
+    {
+      "name": "Freckle",
+      "id": "312",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC312dot.jpg?v=1762198266",
+      "hexcode": "#AC775E",
+      "glitter": true
+    },
+    {
+      "name": "Coco Butter",
+      "id": "313",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC313dot-coco-butter.jpg?v=1762198267",
+      "hexcode": "#CCAB83",
+      "glitter": true
+    },
+    {
+      "name": "Dusk Till Dawn",
+      "id": "314",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC314dot.jpg?v=1762198265",
+      "hexcode": "#896E65",
+      "glitter": true
+    },
+    {
+      "name": "Foxy Gray",
+      "id": "315",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/12356025-2983-46BA-AA27-9180DB58396E.jpg?v=1762198265",
+      "hexcode": "#9A8F7E",
+      "glitter": true
+    },
+    {
+      "name": "S'mores",
+      "id": "316",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC316-dot.jpg?v=1762198263",
+      "hexcode": "#926745",
+      "glitter": true
+    },
+    {
+      "name": "Cookie Chips",
+      "id": "317",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/CORRECT-DC317dot.jpg?v=1762198263",
+      "hexcode": "#89562B",
+      "glitter": true
+    },
+    {
+      "name": "Cherry Pie",
+      "id": "318",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-318-DOT.png?v=1762198262",
+      "hexcode": "#BB3325",
+      "glitter": true
+    },
+    {
+      "name": "Coffee Bean",
+      "id": "319",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC319dot.jpg?v=1762198262",
+      "hexcode": "#41241E",
+      "glitter": true
+    },
+    {
+      "name": "Cloud Castle",
+      "id": "320",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC320dot-correct.jpg?v=1762198261",
+      "hexcode": "#BBB3C0",
+      "glitter": true
+    },
+    {
+      "name": "Goodie Bag",
+      "id": "321",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-321-DOT.png?v=1762198261",
+      "hexcode": "#435376",
+      "glitter": true
+    },
+    {
+      "name": "Playground",
+      "id": "322",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC322dot-correct-1.jpg?v=1762198259",
+      "hexcode": "#48837F",
+      "glitter": true
+    },
+    {
+      "name": "Vintage",
+      "id": "323",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC323dot-copy.jpg?v=1762198259",
+      "hexcode": "#59533B",
+      "glitter": true
+    },
+    {
+      "name": "Safari",
+      "id": "324",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-324-DOT.png?v=1762198258",
+      "hexcode": "#77894C",
+      "glitter": true
+    },
+    {
+      "name": "Icon",
+      "id": "325",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DC325dot.jpg?v=1762198258",
+      "hexcode": "#1C370A",
+      "glitter": true
+    },
+    {
+      "name": "Nightrider",
+      "id": "326",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DC-326-DOT.png?v=1762198256",
+      "hexcode": "#132719",
+      "glitter": true
+    },
+    {
+      "name": "Master Black",
+      "id": "888",
+      "brand": "DC",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/p-dc_swatch_055.jpg?v=1762198296",
+      "hexcode": "#0A0B10",
+      "glitter": false
+    },
+    {
+      "name": "Icy Glitz DIVA",
+      "id": "001",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-001-DOT.png?v=1762199229",
+      "hexcode": "#CFD8DD",
+      "glitter": true
+    },
+    {
+      "name": "Full Moon DIVA",
+      "id": "002",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-002-DOT.png?v=1762199207",
+      "hexcode": "#A19A9D",
+      "glitter": true
+    },
+    {
+      "name": "Mercury Blues DIVA",
+      "id": "003",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-003-DOT.png?v=1762199209",
+      "hexcode": "#C8C1B3",
+      "glitter": true
+    },
+    {
+      "name": "Holo, Hi DIVA",
+      "id": "004",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-004-DOT.png?v=1762199209",
+      "hexcode": "#B8B8C2",
+      "glitter": true
+    },
+    {
+      "name": "Rainbow Disco DIVA",
+      "id": "005",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-005-DOT_594f770c-5137-46c9-b0c3-81da933c97ff.png?v=1762199210",
+      "hexcode": "#8D8E99",
+      "glitter": true
+    },
+    {
+      "name": "Sugar & Sprinkles DIVA",
+      "id": "006",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-006-DOT.png?v=1762199210",
+      "hexcode": "#BAA2AC",
+      "glitter": true
+    },
+    {
+      "name": "Stargirl DIVA",
+      "id": "007",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-007-DOT.png?v=1762199212",
+      "hexcode": "#B594A1",
+      "glitter": true
+    },
+    {
+      "name": "Queen Conch DIVA",
+      "id": "008",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-008-DOT_4f5e404a-57e4-4639-a026-fa689befba14.png?v=1762199212",
+      "hexcode": "#AE6E98",
+      "glitter": true
+    },
+    {
+      "name": "Jewel DIVA",
+      "id": "009",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-009-DOT.png?v=1762199213",
+      "hexcode": "#A36696",
+      "glitter": true
+    },
+    {
+      "name": "Pink Glazed DIVA",
+      "id": "010",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-0010-DOT.png?v=1762199213",
+      "hexcode": "#CE9BB8",
+      "glitter": true
+    },
+    {
+      "name": "Doll's Pearls DIVA",
+      "id": "011",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-0011-DOT.png?v=1762199214",
+      "hexcode": "#C78290",
+      "glitter": true
+    },
+    {
+      "name": "Dollhouse DIVA",
+      "id": "012",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-0012-DOT.png?v=1762199214",
+      "hexcode": "#D57A97",
+      "glitter": true
+    },
+    {
+      "name": "Fairy Heels DIVA",
+      "id": "013",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-0013-DOT.png?v=1762199216",
+      "hexcode": "#B6749A",
+      "glitter": true
+    },
+    {
+      "name": "Balanced Libra DIVA",
+      "id": "014",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-0014-DOT.png?v=1762199216",
+      "hexcode": "#CD66A0",
+      "glitter": true
+    },
+    {
+      "name": "Norah DIVA",
+      "id": "015",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-0015-DOT.png?v=1762199217",
+      "hexcode": "#C252A2",
+      "glitter": true
+    },
+    {
+      "name": "Limoncello Bling DIVA",
+      "id": "016",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-0016-DOT.png?v=1762199217",
+      "hexcode": "#ADC341",
+      "glitter": true
+    },
+    {
+      "name": "UFO Meets Earth DIVA",
+      "id": "017",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-0017-DOT.png?v=1762199218",
+      "hexcode": "#62BC48",
+      "glitter": true
+    },
+    {
+      "name": "Rêve Palais DIVA",
+      "id": "018",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-0018-DOT.png?v=1762199218",
+      "hexcode": "#4D87BD",
+      "glitter": true
+    },
+    {
+      "name": "Out Of Place DIVA",
+      "id": "019",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-0019-DOT.png?v=1762199220",
+      "hexcode": "#BAB8BD",
+      "glitter": true
+    },
+    {
+      "name": "Meet On The Dancefloor DIVA",
+      "id": "020",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-020-DOT.png?v=1762199220",
+      "hexcode": "#AAA7AA",
+      "glitter": true
+    },
+    {
+      "name": "Hologra Fun DIVA",
+      "id": "021",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-021-DOT.png?v=1762199220",
+      "hexcode": "#8D94A4",
+      "glitter": true
+    },
+    {
+      "name": "Glimmer Galaxy DIVA",
+      "id": "022",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-022-DOT.png?v=1762199220",
+      "hexcode": "#7F858E",
+      "glitter": true
+    },
+    {
+      "name": "Oz of Holo DIVA",
+      "id": "023",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-023-DOT.png?v=1762199221",
+      "hexcode": "#969AA4",
+      "glitter": true
+    },
+    {
+      "name": "Rainbow Prisms DIVA",
+      "id": "024",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-024-DOT.png?v=1762199221",
+      "hexcode": "#9699A3",
+      "glitter": true
+    },
+    {
+      "name": "Chunky Holo DIVA",
+      "id": "025",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-025-DOT_a0637377-cc7f-4e17-b72c-081c7bf6da5e.png?v=1762199223",
+      "hexcode": "#7D7E8A",
+      "glitter": true
+    },
+    {
+      "name": "Smokey Shimmy DIVA",
+      "id": "026",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-026-DOT.png?v=1762199223",
+      "hexcode": "#676975",
+      "glitter": true
+    },
+    {
+      "name": "Bulletproof DIVA",
+      "id": "027",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-027-DOT.png?v=1762199224",
+      "hexcode": "#3B3B46",
+      "glitter": true
+    },
+    {
+      "name": "Ready For The Ball DIVA",
+      "id": "028",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-028-DOT.png?v=1762199224",
+      "hexcode": "#6E5436",
+      "glitter": true
+    },
+    {
+      "name": "Golden Treasure Waves DIVA",
+      "id": "029",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-029-DOT.png?v=1762199224",
+      "hexcode": "#6B511A",
+      "glitter": true
+    },
+    {
+      "name": "Jade Jingle DIVA",
+      "id": "030",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-030-DOT.png?v=1762199225",
+      "hexcode": "#106847",
+      "glitter": true
+    },
+    {
+      "name": "Let's Go To Vegas DIVA",
+      "id": "031",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-031-DOT_bf6b4a52-8392-428d-b877-73fc0a7859b3.png?v=1762199225",
+      "hexcode": "#8E0303",
+      "glitter": true
+    },
+    {
+      "name": "Fight For Love DIVA",
+      "id": "032",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-032-DOT_b8606bee-88da-4a19-8b3b-edf2cf24bc69.png?v=1762199227",
+      "hexcode": "#A8030B",
+      "glitter": true
+    },
+    {
+      "name": "Firecracker DIVA",
+      "id": "033",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-033-DOT.png?v=1762199227",
+      "hexcode": "#A3131C",
+      "glitter": true
+    },
+    {
+      "name": "Sequin Lipstick DIVA",
+      "id": "034",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-034-DOT.png?v=1762199228",
+      "hexcode": "#812528",
+      "glitter": true
+    },
+    {
+      "name": "Sip N' Glitz DIVA",
+      "id": "035",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-035-DOT.png?v=1762199228",
+      "hexcode": "#790C11",
+      "glitter": true
+    },
+    {
+      "name": "Sultry Gem DIVA",
+      "id": "036",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-036-DOT_acff4e21-8ca4-424c-8d8e-2051e4ef390c.png?v=1762199228",
+      "hexcode": "#200103",
+      "glitter": true
+    },
+    {
+      "name": "Jet Life DIVA",
+      "id": "037",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-037-DOT.png?v=1762199769",
+      "hexcode": "#E5EEF4",
+      "glitter": false
+    },
+    {
+      "name": "Smokey White DIVA",
+      "id": "038",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-038-DOT.png?v=1762199770",
+      "hexcode": "#E7E8E5",
+      "glitter": false
+    },
+    {
+      "name": "Petal Haze DIVA",
+      "id": "039",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-039-DOT.png?v=1762199771",
+      "hexcode": "#F6E6F0",
+      "glitter": false
+    },
+    {
+      "name": "Milkshake DIVA",
+      "id": "040",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-040-DOT.png?v=1762199771",
+      "hexcode": "#FDF2EE",
+      "glitter": false
+    },
+    {
+      "name": "With GRAYce DIVA",
+      "id": "041",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-041-DOT.png?v=1762199772",
+      "hexcode": "#DFD3D3",
+      "glitter": false
+    },
+    {
+      "name": "Porcelain Fine DIVA",
+      "id": "042",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-042-DOT.png?v=1762199772",
+      "hexcode": "#E6DCDB",
+      "glitter": false
+    },
+    {
+      "name": "Vanilla Créme DIVA",
+      "id": "043",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-043-DOT.png?v=1762199774",
+      "hexcode": "#E9D6CF",
+      "glitter": false
+    },
+    {
+      "name": "Spill The Tea DIVA",
+      "id": "044",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-044-DOT.png?v=1762199774",
+      "hexcode": "#EFD5D6",
+      "glitter": false
+    },
+    {
+      "name": "Sandy Claws DIVA",
+      "id": "045",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-045-DOT.png?v=1760460141",
+      "hexcode": "#EFD1C6",
+      "glitter": false
+    },
+    {
+      "name": "Sandstorm DIVA",
+      "id": "046",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-046-DOT.png?v=1762199775",
+      "hexcode": "#E4C8B9",
+      "glitter": false
+    },
+    {
+      "name": "Gourmet Nude DIVA",
+      "id": "047",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-047-DOT.png?v=1762199776",
+      "hexcode": "#E8C4BF",
+      "glitter": false
+    },
+    {
+      "name": "Pale Dune DIVA",
+      "id": "048",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-048-DOT.png?v=1762199776",
+      "hexcode": "#DDC0B8",
+      "glitter": false
+    },
+    {
+      "name": "Starfish Chai DIVA",
+      "id": "049",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-049-DOT.png?v=1762199778",
+      "hexcode": "#FFAAA4",
+      "glitter": false
+    },
+    {
+      "name": "Pinky Nude DIVA",
+      "id": "050",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-050-DOT.png?v=1762199778",
+      "hexcode": "#EBBEB6",
+      "glitter": false
+    },
+    {
+      "name": "Toasted DIVA",
+      "id": "051",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-051-DOT.png?v=1762199779",
+      "hexcode": "#E1C1AC",
+      "glitter": false
+    },
+    {
+      "name": "Biscuits N' Honey DIVA",
+      "id": "052",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-052-DOT.png?v=1762199779",
+      "hexcode": "#F4DCB0",
+      "glitter": false
+    },
+    {
+      "name": "Snatched DIVA",
+      "id": "053",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-053-DOT.png?v=1762199780",
+      "hexcode": "#DFC9B5",
+      "glitter": false
+    },
+    {
+      "name": "Jurassic Grey DIVA",
+      "id": "054",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-054-DOT.png?v=1762199781",
+      "hexcode": "#DBCAC3",
+      "glitter": false
+    },
+    {
+      "name": "Unicorn Lantern DIVA",
+      "id": "055",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-055-DOT.png?v=1762199782",
+      "hexcode": "#F4E9F8",
+      "glitter": false
+    },
+    {
+      "name": "Snow Lilac DIVA",
+      "id": "056",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-056-DOT.png?v=1762199782",
+      "hexcode": "#EFDFE5",
+      "glitter": false
+    },
+    {
+      "name": "Only The Good DIVA",
+      "id": "057",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-057-DOT.png?v=1762199783",
+      "hexcode": "#EDDEE0",
+      "glitter": false
+    },
+    {
+      "name": "Grey Meets Purple DIVA",
+      "id": "058",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-058-DOT.png?v=1762199783",
+      "hexcode": "#E4D9E4",
+      "glitter": false
+    },
+    {
+      "name": "Azalea Flower DIVA",
+      "id": "059",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-059-DOT.png?v=1762199785",
+      "hexcode": "#F1D6E2",
+      "glitter": false
+    },
+    {
+      "name": "Timeless Tea DIVA",
+      "id": "060",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-060-DOT.png?v=1762199784",
+      "hexcode": "#EFD7D7",
+      "glitter": false
+    },
+    {
+      "name": "French Girl DIVA",
+      "id": "061",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-061-DOT.png?v=1762199786",
+      "hexcode": "#F8D8D5",
+      "glitter": false
+    },
+    {
+      "name": "Winter Wedding DIVA",
+      "id": "062",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-062-DOT.png?v=1762199786",
+      "hexcode": "#EBD7CF",
+      "glitter": false
+    },
+    {
+      "name": "Shortbread DIVA",
+      "id": "063",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-063-DOT.png?v=1762199787",
+      "hexcode": "#E4C6C5",
+      "glitter": false
+    },
+    {
+      "name": "Beige Sand DIVA",
+      "id": "064",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-064-DOT.png?v=1762199787",
+      "hexcode": "#E6C6BA",
+      "glitter": false
+    },
+    {
+      "name": "Kitty's Paw DIVA",
+      "id": "065",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-065-DOT.png?v=1762199789",
+      "hexcode": "#EDC8C6",
+      "glitter": false
+    },
+    {
+      "name": "Texas Rose DIVA",
+      "id": "066",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-066-DOT.png?v=1762199789",
+      "hexcode": "#EFB5B8",
+      "glitter": false
+    },
+    {
+      "name": "Kangaroo's Paw DIVA",
+      "id": "067",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-067-DOT.png?v=1762199790",
+      "hexcode": "#EDC0BD",
+      "glitter": false
+    },
+    {
+      "name": "Mauve Nude DIVA",
+      "id": "068",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-068-DOT.png?v=1762199790",
+      "hexcode": "#DBABA1",
+      "glitter": false
+    },
+    {
+      "name": "Opposites Attract DIVA",
+      "id": "069",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-069-DOT.png?v=1762199791",
+      "hexcode": "#E4BABB",
+      "glitter": false
+    },
+    {
+      "name": "Nude Glamour DIVA",
+      "id": "070",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-070-DOT.png?v=1762199791",
+      "hexcode": "#F1BDAA",
+      "glitter": false
+    },
+    {
+      "name": "Chai Latte DIVA",
+      "id": "072",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-072-DOT.png?v=1762199793",
+      "hexcode": "#E8B492",
+      "glitter": false
+    },
+    {
+      "name": "Cheesecake DIVA",
+      "id": "073",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-073-DOT.png?v=1762199906",
+      "hexcode": "#FAF3E4",
+      "glitter": false
+    },
+    {
+      "name": "Creampuff DIVA",
+      "id": "074",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-074-DOT.png?v=1762199907",
+      "hexcode": "#F4F1EE",
+      "glitter": false
+    },
+    {
+      "name": "Dune Princess DIVA",
+      "id": "075",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-075-DOT.png?v=1762199907",
+      "hexcode": "#FDE7D9",
+      "glitter": false
+    },
+    {
+      "name": "Attention Seeker DIVA",
+      "id": "076",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-076-DOT.png?v=1762199908",
+      "hexcode": "#FDE1D9",
+      "glitter": false
+    },
+    {
+      "name": "Girl Next Door DIVA",
+      "id": "077",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-077-DOT.png?v=1762199908",
+      "hexcode": "#FFD7CB",
+      "glitter": false
+    },
+    {
+      "name": "Rose Nude DIVA",
+      "id": "078",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-078-DOT.png?v=1762199909",
+      "hexcode": "#FFE5D7",
+      "glitter": false
+    },
+    {
+      "name": "Oatmeal Rose DIVA",
+      "id": "079",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-079-DOT.png?v=1762199909",
+      "hexcode": "#FFE1D4",
+      "glitter": false
+    },
+    {
+      "name": "Pink About It DIVA",
+      "id": "080",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-080-DOT.png?v=1762199911",
+      "hexcode": "#FFCAB7",
+      "glitter": false
+    },
+    {
+      "name": "Pink Milkshake DIVA",
+      "id": "081",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-081-DOT.png?v=1762199911",
+      "hexcode": "#FFB3A5",
+      "glitter": false
+    },
+    {
+      "name": "Sunny Delight DIVA",
+      "id": "082",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-082-DOT.png?v=1762199912",
+      "hexcode": "#F6E5AF",
+      "glitter": false
+    },
+    {
+      "name": "Lemon Sorbet DIVA",
+      "id": "083",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-083-DOT.png?v=1762199912",
+      "hexcode": "#F1F4C9",
+      "glitter": false
+    },
+    {
+      "name": "Dandelion DIVA",
+      "id": "084",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-084-DOT.png?v=1762199914",
+      "hexcode": "#FFE7A7",
+      "glitter": false
+    },
+    {
+      "name": "Banana Cream DIVA",
+      "id": "085",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-085-DOT.png?v=1762199914",
+      "hexcode": "#FFF1C1",
+      "glitter": false
+    },
+    {
+      "name": "Durian, Plz DIVA",
+      "id": "086",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-086-DOT.png?v=1762199915",
+      "hexcode": "#FFE9AF",
+      "glitter": false
+    },
+    {
+      "name": "Moral Conscience DIVA",
+      "id": "087",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-087-DOT.png?v=1762199915",
+      "hexcode": "#FFD0CA",
+      "glitter": false
+    },
+    {
+      "name": "Hot N' Juicy DIVA",
+      "id": "088",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-088-DOT.png?v=1762199916",
+      "hexcode": "#FFACB3",
+      "glitter": false
+    },
+    {
+      "name": "Sour Geek DIVA",
+      "id": "089",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-089-DOT.png?v=1762199916",
+      "hexcode": "#FFC1B7",
+      "glitter": false
+    },
+    {
+      "name": "Coral Cravers DIVA",
+      "id": "090",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-090-DOT.png?v=1762199918",
+      "hexcode": "#FFB1A3",
+      "glitter": false
+    },
+    {
+      "name": "Nordic Breeze DIVA",
+      "id": "091",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-091-DOT.png?v=1762199918",
+      "hexcode": "#DCDCDD",
+      "glitter": false
+    },
+    {
+      "name": "Looking Glass DIVA",
+      "id": "092",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-092-DOT.png?v=1762199919",
+      "hexcode": "#EFF6F6",
+      "glitter": false
+    },
+    {
+      "name": "Standout DIVA",
+      "id": "093",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-093-DOT.png?v=1762199919",
+      "hexcode": "#ECEBF4",
+      "glitter": false
+    },
+    {
+      "name": "French Baguette DIVA",
+      "id": "094",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-094-DOT.png?v=1762199920",
+      "hexcode": "#FFE5D0",
+      "glitter": false
+    },
+    {
+      "name": "Paint Me Like A French Girl DIVA",
+      "id": "095",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-095-DOT.png?v=1762199921",
+      "hexcode": "#F8E0DA",
+      "glitter": false
+    },
+    {
+      "name": "Morphed Unicorn DIVA",
+      "id": "096",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-096-DOT.png?v=1762199922",
+      "hexcode": "#FFE5F8",
+      "glitter": false
+    },
+    {
+      "name": "Snatched Fairy DIVA",
+      "id": "097",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-097-DOT.png?v=1762199922",
+      "hexcode": "#FFD5E7",
+      "glitter": false
+    },
+    {
+      "name": "Wanna Kiss DIVA",
+      "id": "098",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-098-DOT.png?v=1762199923",
+      "hexcode": "#FAD0DA",
+      "glitter": false
+    },
+    {
+      "name": "Blush Blossom DIVA",
+      "id": "099",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-099-DOT.png?v=1762199923",
+      "hexcode": "#FFD0E1",
+      "glitter": false
+    },
+    {
+      "name": "Cotton Candy Lilac DIVA",
+      "id": "101",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-101-DOT.png?v=1762199924",
+      "hexcode": "#EBE6FA",
+      "glitter": false
+    },
+    {
+      "name": "Off The Grid DIVA",
+      "id": "102",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-102-DOT.png?v=1762199924",
+      "hexcode": "#E7D6F4",
+      "glitter": false
+    },
+    {
+      "name": "Dainty Lavender DIVA",
+      "id": "103",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-103-DOT.png?v=1762199926",
+      "hexcode": "#E5DBFA",
+      "glitter": false
+    },
+    {
+      "name": "Peppermint Marshmallow DIVA",
+      "id": "104",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-104-DOT.png?v=1762199926",
+      "hexcode": "#E3F6E2",
+      "glitter": false
+    },
+    {
+      "name": "Pastel Pear DIVA",
+      "id": "105",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-105-DOT.png?v=1762199927",
+      "hexcode": "#EBEFD2",
+      "glitter": false
+    },
+    {
+      "name": "Pistachio Lemondade DIVA",
+      "id": "106",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-106-DOT.png?v=1762199927",
+      "hexcode": "#DFF1AC",
+      "glitter": false
+    },
+    {
+      "name": "Periwinkle Tides DIVA",
+      "id": "107",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-107-DOT.png?v=1762199928",
+      "hexcode": "#D4E1FA",
+      "glitter": false
+    },
+    {
+      "name": "Lather Me Up DIVA",
+      "id": "108",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-108-DOT.png?v=1762199928",
+      "hexcode": "#D7EEF6",
+      "glitter": false
+    },
+    {
+      "name": "Sky High DIVA",
+      "id": "109",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-109-DOT.png?v=1762199930",
+      "hexcode": "#A5D7F0",
+      "glitter": false
+    },
+    {
+      "name": "Little Miss Pointe DIVA",
+      "id": "110",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-110-DOT_1e9bf50c-917a-49b8-87a4-bcb269f2cf40.png?v=1762199184",
+      "hexcode": "#F8E2E9",
+      "glitter": false
+    },
+    {
+      "name": "Pink A Boo DIVA",
+      "id": "111",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-111-DOT_6df6c379-b114-446d-8eb1-8f04495790fd.png?v=1762199184",
+      "hexcode": "#F5CCDF",
+      "glitter": false
+    },
+    {
+      "name": "Sugared Rose DIVA",
+      "id": "112",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-112-DOT_07603197-1753-459b-a8b8-130aed8b6e54.png?v=1762199185",
+      "hexcode": "#F9C7DA",
+      "glitter": false
+    },
+    {
+      "name": "Cupcake Frosting DIVA",
+      "id": "113",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-113-DOT_c176945f-2b45-4803-9c5c-c1430ab50028.png?v=1762199185",
+      "hexcode": "#FFB6B9",
+      "glitter": false
+    },
+    {
+      "name": "Homemade Tart DIVA",
+      "id": "114",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-114-DOT_62ef4ba8-3d0d-4c5d-91e0-a32ae2bda292.png?v=1762199187",
+      "hexcode": "#FFBFBA",
+      "glitter": false
+    },
+    {
+      "name": "Pale Blush DIVA",
+      "id": "115",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-115-DOT_30be8b6a-45c8-48c2-bdf7-6dcbd06c10b0.png?v=1762199187",
+      "hexcode": "#E9C7C8",
+      "glitter": false
+    },
+    {
+      "name": "Pastel Lily DIVA",
+      "id": "116",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-116-DOT_6cd726d6-efc1-45e3-a3a6-ff069347eb52.png?v=1762199187",
+      "hexcode": "#E1BDD1",
+      "glitter": false
+    },
+    {
+      "name": "Dewy Limeade DIVA",
+      "id": "117",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-117-DOT_6115ee25-a3fa-4ab6-91a8-3f7df6719865.png?v=1762199188",
+      "hexcode": "#C8E2A0",
+      "glitter": false
+    },
+    {
+      "name": "Pale Kiwi DIVA",
+      "id": "118",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-118-DOT_a5825e43-96c9-4fe2-b5a5-53b0b962c87c.png?v=1762199188",
+      "hexcode": "#BEDE8A",
+      "glitter": false
+    },
+    {
+      "name": "Voo DEW Green DIVA",
+      "id": "119",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-119-DOT_e94273c0-6fdc-44ea-911c-7887539b93ae.png?v=1762199190",
+      "hexcode": "#9CD887",
+      "glitter": false
+    },
+    {
+      "name": "Mellow Gemini DIVA",
+      "id": "120",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-120-DOT_3656e699-a311-4f01-b373-25eabdcffe22.png?v=1762199190",
+      "hexcode": "#ECE876",
+      "glitter": false
+    },
+    {
+      "name": "Sunny Side Up DIVA",
+      "id": "121",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-121-DOT_b290881e-acfa-47fc-adf1-959202d2474f.png?v=1762199191",
+      "hexcode": "#DDD95E",
+      "glitter": false
+    },
+    {
+      "name": "Vitamin D DIVA",
+      "id": "122",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-122-DOT_01e5cf33-ba7e-422d-99b7-bb16e014ab90.png?v=1762199191",
+      "hexcode": "#D5E22E",
+      "glitter": false
+    },
+    {
+      "name": "Citrus Sizzle DIVA",
+      "id": "123",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-123-DOT_74d5143d-5b9a-4be0-8362-7b167e7c2aca.png?v=1762199192",
+      "hexcode": "#DFDB06",
+      "glitter": false
+    },
+    {
+      "name": "Canary Crush DIVA",
+      "id": "124",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-124-DOT.png?v=1762199192",
+      "hexcode": "#DAE200",
+      "glitter": false
+    },
+    {
+      "name": "From the Swamp DIVA",
+      "id": "125",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-125-DOT.png?v=1762199194",
+      "hexcode": "#92B347",
+      "glitter": false
+    },
+    {
+      "name": "Camp Cacti DIVA",
+      "id": "126",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-126-DOT.png?v=1762199194",
+      "hexcode": "#88B746",
+      "glitter": false
+    },
+    {
+      "name": "Caterpillar Chronicles DIVA",
+      "id": "127",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-127-DOT.png?v=1762199195",
+      "hexcode": "#57B75B",
+      "glitter": false
+    },
+    {
+      "name": "Classic Waltz DIVA",
+      "id": "128",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-128-DOT.png?v=1762199195",
+      "hexcode": "#E7E0FF",
+      "glitter": false
+    },
+    {
+      "name": "Pies in the Sky DIVA",
+      "id": "129",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-129-DOT.png?v=1762199196",
+      "hexcode": "#C2D2FA",
+      "glitter": false
+    },
+    {
+      "name": "Delicate Blush DIVA",
+      "id": "130",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-130-DOT.png?v=1762199196",
+      "hexcode": "#F8B5CE",
+      "glitter": false
+    },
+    {
+      "name": "Sunday Brunch DIVA",
+      "id": "131",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-131-DOT.png?v=1762199198",
+      "hexcode": "#F6BFAB",
+      "glitter": false
+    },
+    {
+      "name": "Mauve Token DIVA",
+      "id": "132",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-132-DOT.png?v=1762199198",
+      "hexcode": "#E9A8D0",
+      "glitter": false
+    },
+    {
+      "name": "Purple Meets Pink DIVA",
+      "id": "133",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-133-DOT.png?v=1762199199",
+      "hexcode": "#EAABCC",
+      "glitter": false
+    },
+    {
+      "name": "Bubblegum Bliss DIVA",
+      "id": "134",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-134-DOT.png?v=1762199199",
+      "hexcode": "#FEB0C3",
+      "glitter": false
+    },
+    {
+      "name": "Sweet Peony DIVA",
+      "id": "135",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-135-DOT.png?v=1762199200",
+      "hexcode": "#F5A2A9",
+      "glitter": false
+    },
+    {
+      "name": "Candy Coated DIVA",
+      "id": "136",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-136-DOT.png?v=1762199200",
+      "hexcode": "#FFAFCA",
+      "glitter": false
+    },
+    {
+      "name": "Little Pink Dress DIVA",
+      "id": "137",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-137-DOT.png?v=1762199202",
+      "hexcode": "#FFA9BD",
+      "glitter": false
+    },
+    {
+      "name": "Circus Pink DIVA",
+      "id": "138",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-138-DOT.png?v=1762199202",
+      "hexcode": "#FFA0A9",
+      "glitter": false
+    },
+    {
+      "name": "Panther's Paws DIVA",
+      "id": "139",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-139-DOT.png?v=1762199203",
+      "hexcode": "#FE98A1",
+      "glitter": false
+    },
+    {
+      "name": "Little Piggy DIVA",
+      "id": "140",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-140-DOT.png?v=1762199203",
+      "hexcode": "#FFAECB",
+      "glitter": false
+    },
+    {
+      "name": "Classical Pink DIVA",
+      "id": "141",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-141-DOT.png?v=1762199204",
+      "hexcode": "#F295B5",
+      "glitter": false
+    },
+    {
+      "name": "Don't Sugarcoat It DIVA",
+      "id": "142",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-142-DOT.png?v=1762199204",
+      "hexcode": "#EE9595",
+      "glitter": false
+    },
+    {
+      "name": "Coral Rose DIVA",
+      "id": "143",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-143-DOT.png?v=1762199206",
+      "hexcode": "#FF9E90",
+      "glitter": false
+    },
+    {
+      "name": "Zesty Sunshine DIVA",
+      "id": "144",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-144-DOT.png?v=1762199206",
+      "hexcode": "#FFA38D",
+      "glitter": false
+    },
+    {
+      "name": "Créme Peach DIVA",
+      "id": "145",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-145-DOT.png?v=1762199206",
+      "hexcode": "#FFAB7D",
+      "glitter": false
+    },
+    {
+      "name": "Toasted Butterscotch DIVA",
+      "id": "146",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-146-DOT.png?v=1762199376",
+      "hexcode": "#E3A276",
+      "glitter": false
+    },
+    {
+      "name": "Buried Treasure DIVA",
+      "id": "147",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-147-DOT.png?v=1762199376",
+      "hexcode": "#DDC1AC",
+      "glitter": false
+    },
+    {
+      "name": "Slate Mocha DIVA",
+      "id": "148",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-148-DOT.png?v=1762199377",
+      "hexcode": "#DAB8B8",
+      "glitter": false
+    },
+    {
+      "name": "Nude Musical DIVA",
+      "id": "149",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-149-DOT.png?v=1762199377",
+      "hexcode": "#E0B2B2",
+      "glitter": false
+    },
+    {
+      "name": "Overcast DIVA",
+      "id": "150",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-150-DOT.png?v=1762199379",
+      "hexcode": "#C6A79C",
+      "glitter": false
+    },
+    {
+      "name": "Castles In Spain DIVA",
+      "id": "151",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-151-DOT.png?v=1762199379",
+      "hexcode": "#C5B2B9",
+      "glitter": false
+    },
+    {
+      "name": "Misty Pink DIVA",
+      "id": "152",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-152-DOT.png?v=1762199380",
+      "hexcode": "#F0BBD5",
+      "glitter": false
+    },
+    {
+      "name": "Glass Princess DIVA",
+      "id": "153",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-153-DOT.png?v=1762199380",
+      "hexcode": "#EE9BC2",
+      "glitter": false
+    },
+    {
+      "name": "Painter's Antidote DIVA",
+      "id": "154",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-154-DOT.png?v=1762199381",
+      "hexcode": "#FDD0D4",
+      "glitter": false
+    },
+    {
+      "name": "Ghostride DIVA",
+      "id": "155",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-155-DOT.png?v=1762199381",
+      "hexcode": "#E8E8E8",
+      "glitter": false
+    },
+    {
+      "name": "Perfect White DIVA",
+      "id": "156",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-156-DOT.png?v=1762199382",
+      "hexcode": "#F1EDEB",
+      "glitter": false
+    },
+    {
+      "name": "Snowglobe DIVA",
+      "id": "157",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-157-DOT.png?v=1762199383",
+      "hexcode": "#ECECEE",
+      "glitter": false
+    },
+    {
+      "name": "Matrix DIVA",
+      "id": "158",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-158-DOT_43202d7e-a82d-4e36-a0f5-a02543730a56.png?v=1762199384",
+      "hexcode": "#040404",
+      "glitter": false
+    },
+    {
+      "name": "Mi Amor DIVA",
+      "id": "159",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-159-DOT.png?v=1762199384",
+      "hexcode": "#D6211F",
+      "glitter": false
+    },
+    {
+      "name": "DIVA Red",
+      "id": "160",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-160-DOT.png?v=1762199385",
+      "hexcode": "#E3292C",
+      "glitter": false
+    },
+    {
+      "name": "Lovebug DIVA",
+      "id": "161",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-161-DOT.png?v=1762199385",
+      "hexcode": "#B71518",
+      "glitter": false
+    },
+    {
+      "name": "Rebel Red DIVA",
+      "id": "162",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-162-DOT.png?v=1762199387",
+      "hexcode": "#D91E20",
+      "glitter": false
+    },
+    {
+      "name": "Left Him On Red DIVA",
+      "id": "163",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-163-DOT_1a6e83ba-0320-439c-aef0-ecba826166d7.png?v=1762199387",
+      "hexcode": "#B1181C",
+      "glitter": false
+    },
+    {
+      "name": "Raise the Barre DIVA",
+      "id": "164",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-164-DOT.png?v=1762199388",
+      "hexcode": "#F9A195",
+      "glitter": false
+    },
+    {
+      "name": "Need A Bellini DIVA",
+      "id": "165",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-165-DOT.png?v=1762199388",
+      "hexcode": "#FEA89B",
+      "glitter": false
+    },
+    {
+      "name": "Daiquiri Cream DIVA",
+      "id": "166",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-166-DOT.png?v=1762199389",
+      "hexcode": "#F59C98",
+      "glitter": false
+    },
+    {
+      "name": "Golden Cheeks DIVA",
+      "id": "167",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-167-DOT.png?v=1762199389",
+      "hexcode": "#FC8872",
+      "glitter": false
+    },
+    {
+      "name": "Tangy Apricot DIVA",
+      "id": "168",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-168-DOT.png?v=1762199391",
+      "hexcode": "#FA977E",
+      "glitter": false
+    },
+    {
+      "name": "Dramatic Persimmon DIVA",
+      "id": "169",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-169-DOT.png?v=1762199391",
+      "hexcode": "#E48276",
+      "glitter": false
+    },
+    {
+      "name": "Sunday Chills DIVA",
+      "id": "170",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-170-DOT.png?v=1762199392",
+      "hexcode": "#F38F97",
+      "glitter": false
+    },
+    {
+      "name": "Bella Pink DIVA",
+      "id": "171",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-171-DOT.png?v=1762199392",
+      "hexcode": "#FEC1CF",
+      "glitter": false
+    },
+    {
+      "name": "Where's My Beret DIVA",
+      "id": "172",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-172-DOT.png?v=1762199393",
+      "hexcode": "#E68FAE",
+      "glitter": false
+    },
+    {
+      "name": "Sippin' Rose Tea DIVA",
+      "id": "173",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-173-DOT.png?v=1762199393",
+      "hexcode": "#D68B98",
+      "glitter": false
+    },
+    {
+      "name": "Cool As A Coral DIVA",
+      "id": "174",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-174-DOT.png?v=1762199395",
+      "hexcode": "#EA7A78",
+      "glitter": false
+    },
+    {
+      "name": "Coral Sunset DIVA",
+      "id": "175",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-175-DOT.png?v=1762199395",
+      "hexcode": "#F46774",
+      "glitter": false
+    },
+    {
+      "name": "Nude Leather DIVA",
+      "id": "176",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-176-DOT.png?v=1762199396",
+      "hexcode": "#CA8C79",
+      "glitter": false
+    },
+    {
+      "name": "Stage Right DIVA",
+      "id": "177",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-177-DOT.png?v=1762199396",
+      "hexcode": "#C38D8D",
+      "glitter": false
+    },
+    {
+      "name": "Fawn Over Me DIVA",
+      "id": "178",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-178-DOT.png?v=1762199398",
+      "hexcode": "#C6827C",
+      "glitter": false
+    },
+    {
+      "name": "Dusty Mauve DIVA",
+      "id": "179",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-179-DOT.png?v=1762199398",
+      "hexcode": "#CAA09D",
+      "glitter": false
+    },
+    {
+      "name": "Feelin' Calm DIVA",
+      "id": "180",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-180-DOT.png?v=1762199510",
+      "hexcode": "#B3959C",
+      "glitter": false
+    },
+    {
+      "name": "Toasted Melody DIVA",
+      "id": "181",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-181-DOT.png?v=1762199510",
+      "hexcode": "#AA818A",
+      "glitter": false
+    },
+    {
+      "name": "Pleasant Pink DIVA",
+      "id": "182",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-182-DOT.png?v=1762199346",
+      "hexcode": "#EAC7DD",
+      "glitter": false
+    },
+    {
+      "name": "Pink Ribbons DIVA",
+      "id": "183",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-183-DOT.png?v=1762199346",
+      "hexcode": "#FEC9E7",
+      "glitter": false
+    },
+    {
+      "name": "Clean Pallet DIVA",
+      "id": "184",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-184-DOT.png?v=1762199347",
+      "hexcode": "#FD738C",
+      "glitter": false
+    },
+    {
+      "name": "Peach Cobbler DIVA",
+      "id": "185",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-185-DOT.png?v=1762199347",
+      "hexcode": "#FFBB95",
+      "glitter": false
+    },
+    {
+      "name": "Peach Mimosa DIVA",
+      "id": "186",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-186-DOT.png?v=1762199349",
+      "hexcode": "#FF9072",
+      "glitter": false
+    },
+    {
+      "name": "Princesa Rosa DIVA",
+      "id": "187",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-187-DOT.png?v=1762199349",
+      "hexcode": "#FD93C6",
+      "glitter": false
+    },
+    {
+      "name": "Highlighter Yellow DIVA",
+      "id": "188",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-188-DOT.png?v=1762199350",
+      "hexcode": "#E4F220",
+      "glitter": false
+    },
+    {
+      "name": "Tennis Ball DIVA",
+      "id": "189",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-189-DOT.png?v=1762199350",
+      "hexcode": "#E5E300",
+      "glitter": false
+    },
+    {
+      "name": "Tokyo Tea DIVA",
+      "id": "190",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-190-DOT.png?v=1762199351",
+      "hexcode": "#69D435",
+      "glitter": false
+    },
+    {
+      "name": "Lizard State DIVA",
+      "id": "191",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-191-DOT.png?v=1762199353",
+      "hexcode": "#16BE01",
+      "glitter": false
+    },
+    {
+      "name": "Lawn Green DIVA",
+      "id": "192",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-192-DOT.png?v=1762199353",
+      "hexcode": "#00A61B",
+      "glitter": false
+    },
+    {
+      "name": "Hot Girl Walks DIVA",
+      "id": "193",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-193-DOT.png?v=1762199354",
+      "hexcode": "#45BBA4",
+      "glitter": false
+    },
+    {
+      "name": "Clique Bait DIVA",
+      "id": "194",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-194-DOT.png?v=1762199354",
+      "hexcode": "#DBB5F8",
+      "glitter": false
+    },
+    {
+      "name": "Side Of Ube DIVA",
+      "id": "195",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-195-DOT.png?v=1762199355",
+      "hexcode": "#B38CE2",
+      "glitter": false
+    },
+    {
+      "name": "Lavender Silk DIVA",
+      "id": "196",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-196-DOT.png?v=1762199356",
+      "hexcode": "#9E8CDC",
+      "glitter": false
+    },
+    {
+      "name": "Masquerade DIVA",
+      "id": "197",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-197-DOT.png?v=1762199357",
+      "hexcode": "#A909AC",
+      "glitter": false
+    },
+    {
+      "name": "Overseas DIVA",
+      "id": "198",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-198-DOT.png?v=1762199357",
+      "hexcode": "#2794C5",
+      "glitter": false
+    },
+    {
+      "name": "Call Me Your Highness DIVA",
+      "id": "199",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-199-DOT.png?v=1762199358",
+      "hexcode": "#070296",
+      "glitter": false
+    },
+    {
+      "name": "Got The Juice DIVA",
+      "id": "201",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-201-DOT.png?v=1762199351",
+      "hexcode": "#FE9E9D",
+      "glitter": false
+    },
+    {
+      "name": "In The Mix DIVA",
+      "id": "202",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-202-DOT.png?v=1762199358",
+      "hexcode": "#FF828D",
+      "glitter": false
+    },
+    {
+      "name": "Mimosa DIVA",
+      "id": "203",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-203-DOT.png?v=1762199360",
+      "hexcode": "#EDC93D",
+      "glitter": false
+    },
+    {
+      "name": "Marigold DIVA",
+      "id": "204",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-204-DOT_a884ae81-3405-4f41-91f2-a2fd66e71dfb.png?v=1762199360",
+      "hexcode": "#F5C21D",
+      "glitter": false
+    },
+    {
+      "name": "Papaya Pop DIVA",
+      "id": "205",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-205-DOT.png?v=1762199361",
+      "hexcode": "#FFAE67",
+      "glitter": false
+    },
+    {
+      "name": "Peach Paradise DIVA",
+      "id": "206",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-206-DOT.png?v=1762199362",
+      "hexcode": "#FEB976",
+      "glitter": false
+    },
+    {
+      "name": "Sunset Creamsicle DIVA",
+      "id": "207",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-207-DOT.png?v=1762199361",
+      "hexcode": "#FF7D24",
+      "glitter": false
+    },
+    {
+      "name": "Perfect Orange DIVA",
+      "id": "208",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-208-DOT.png?v=1762199362",
+      "hexcode": "#FE8000",
+      "glitter": false
+    },
+    {
+      "name": "Coral Breeze DIVA",
+      "id": "209",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-209-DOT.png?v=1762199364",
+      "hexcode": "#FE9283",
+      "glitter": false
+    },
+    {
+      "name": "Sunkissed Coral DIVA",
+      "id": "210",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-210-DOT.png?v=1762199364",
+      "hexcode": "#FF6A61",
+      "glitter": false
+    },
+    {
+      "name": "What A Tease DIVA",
+      "id": "211",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-211-DOT.png?v=1762199365",
+      "hexcode": "#FE99CA",
+      "glitter": false
+    },
+    {
+      "name": "Sour Bubblegum DIVA",
+      "id": "212",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-212-DOT.png?v=1762199366",
+      "hexcode": "#FF3D6E",
+      "glitter": false
+    },
+    {
+      "name": "Juicy Fruit DIVA",
+      "id": "213",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-213-DOT.png?v=1762199368",
+      "hexcode": "#FF5561",
+      "glitter": false
+    },
+    {
+      "name": "Candy Store DIVA",
+      "id": "214",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-214-DOT.png?v=1762199365",
+      "hexcode": "#FF365F",
+      "glitter": false
+    },
+    {
+      "name": "Fuchsia Rose DIVA",
+      "id": "215",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-215-DOT.png?v=1762199366",
+      "hexcode": "#F0318E",
+      "glitter": false
+    },
+    {
+      "name": "Tropic Like It's Hot DIVA",
+      "id": "216",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-216-DOT.png?v=1762199368",
+      "hexcode": "#FF3D8D",
+      "glitter": false
+    },
+    {
+      "name": "Fire Breather DIVA",
+      "id": "217",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-217-DOT.png?v=1762199369",
+      "hexcode": "#FF5926",
+      "glitter": false
+    },
+    {
+      "name": "Astral Spark DIVA",
+      "id": "218",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-218-DOT.png?v=1762199369",
+      "hexcode": "#FF4124",
+      "glitter": false
+    },
+    {
+      "name": "Bumblebee DIVA",
+      "id": "219",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-219-DOT.png?v=1762199630",
+      "hexcode": "#E2D870",
+      "glitter": false
+    },
+    {
+      "name": "Little Miss Sunshine DIVA",
+      "id": "220",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-220-DOT.png?v=1762199630",
+      "hexcode": "#E2E82B",
+      "glitter": false
+    },
+    {
+      "name": "Aloha! DIVA",
+      "id": "221",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-221-DOT.png?v=1762199632",
+      "hexcode": "#01C877",
+      "glitter": false
+    },
+    {
+      "name": "Angel Numbers DIVA",
+      "id": "222",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-222-DOT.png?v=1762199632",
+      "hexcode": "#30B0EA",
+      "glitter": false
+    },
+    {
+      "name": "Star Student DIVA",
+      "id": "223",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-223-DOT.png?v=1762199633",
+      "hexcode": "#004BC9",
+      "glitter": false
+    },
+    {
+      "name": "Gypsy Soul DIVA",
+      "id": "224",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-224-DOT.png?v=1762199633",
+      "hexcode": "#AC85E7",
+      "glitter": false
+    },
+    {
+      "name": "Scorpio's Discovery DIVA",
+      "id": "225",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-225-DOT.png?v=1762199634",
+      "hexcode": "#7762CB",
+      "glitter": false
+    },
+    {
+      "name": "Acai On The Prize DIVA",
+      "id": "226",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-226-DOT.png?v=1762199634",
+      "hexcode": "#6E45A1",
+      "glitter": false
+    },
+    {
+      "name": "R U Jelly DIVA",
+      "id": "227",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-227-DOT.png?v=1762199636",
+      "hexcode": "#6C035B",
+      "glitter": false
+    },
+    {
+      "name": "I Have A Crush DIVA",
+      "id": "228",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-228-DOT.png?v=1762199636",
+      "hexcode": "#FF69BA",
+      "glitter": false
+    },
+    {
+      "name": "Juicy Cowgirl DIVA",
+      "id": "229",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-229-DOT.png?v=1762199637",
+      "hexcode": "#FE2D67",
+      "glitter": false
+    },
+    {
+      "name": "Strawberry Martini DIVA",
+      "id": "230",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-230-DOT.png?v=1762199637",
+      "hexcode": "#FF3A72",
+      "glitter": false
+    },
+    {
+      "name": "Blazing Berry DIVA",
+      "id": "231",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-231-DOT.png?v=1762199639",
+      "hexcode": "#FF6182",
+      "glitter": false
+    },
+    {
+      "name": "Coral Craze DIVA",
+      "id": "232",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-232-DOT.png?v=1762199639",
+      "hexcode": "#FF4E5C",
+      "glitter": false
+    },
+    {
+      "name": "Heatwave DIVA",
+      "id": "233",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-233-DOT.png?v=1762199640",
+      "hexcode": "#FF654E",
+      "glitter": false
+    },
+    {
+      "name": "Jellyfish Candy DIVA",
+      "id": "234",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-234-DOT.png?v=1762199640",
+      "hexcode": "#FF3146",
+      "glitter": false
+    },
+    {
+      "name": "Sorry There Was Traffic  DIVA",
+      "id": "235",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-235-DOT.png?v=1762199641",
+      "hexcode": "#FE3936",
+      "glitter": false
+    },
+    {
+      "name": "Heart Eyes 4 U DIVA",
+      "id": "236",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-236-DOT.png?v=1762199641",
+      "hexcode": "#FF3839",
+      "glitter": false
+    },
+    {
+      "name": "Detective Mauve DIVA",
+      "id": "237",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-237-DOT.png?v=1762199643",
+      "hexcode": "#6C5170",
+      "glitter": false
+    },
+    {
+      "name": "Warm Stone DIVA",
+      "id": "238",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-238-DOT.png?v=1762199643",
+      "hexcode": "#826E65",
+      "glitter": false
+    },
+    {
+      "name": "Chestnut Wonders DIVA",
+      "id": "239",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-239-DOT.png?v=1762199644",
+      "hexcode": "#815451",
+      "glitter": false
+    },
+    {
+      "name": "Deep Taupe DIVA",
+      "id": "240",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-240-DOT.png?v=1762199644",
+      "hexcode": "#74524F",
+      "glitter": false
+    },
+    {
+      "name": "Wild Sage DIVA",
+      "id": "241",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-241-DOT.png?v=1762199645",
+      "hexcode": "#678175",
+      "glitter": false
+    },
+    {
+      "name": "Nautical Gray DIVA",
+      "id": "242",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-242-DOT.png?v=1762199645",
+      "hexcode": "#3F4D56",
+      "glitter": false
+    },
+    {
+      "name": "Imperial Jade DIVA",
+      "id": "243",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-243-DOT.png?v=1762199647",
+      "hexcode": "#005B42",
+      "glitter": false
+    },
+    {
+      "name": "Emerald Meadow DIVA",
+      "id": "244",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-244-DOT.png?v=1762199647",
+      "hexcode": "#003B2E",
+      "glitter": false
+    },
+    {
+      "name": "Teal Treasures DIVA",
+      "id": "245",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-245-DOT.png?v=1762199648",
+      "hexcode": "#00445A",
+      "glitter": false
+    },
+    {
+      "name": "Blue Lagoon DIVA",
+      "id": "246",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-246-DOT.png?v=1762199648",
+      "hexcode": "#003967",
+      "glitter": false
+    },
+    {
+      "name": "Jelly Marine DIVA",
+      "id": "247",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-247-DOT.png?v=1762199649",
+      "hexcode": "#100364",
+      "glitter": false
+    },
+    {
+      "name": "Cherry On Top DIVA",
+      "id": "248",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-248-DOT.png?v=1762199649",
+      "hexcode": "#D12323",
+      "glitter": false
+    },
+    {
+      "name": "Red Y Or Not DIVA",
+      "id": "249",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-249-DOT.png?v=1762199651",
+      "hexcode": "#C9121E",
+      "glitter": false
+    },
+    {
+      "name": "Cedar Brown DIVA",
+      "id": "250",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-250-DOT.png?v=1762199651",
+      "hexcode": "#593830",
+      "glitter": false
+    },
+    {
+      "name": "Chocolate Red DIVA",
+      "id": "251",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-251-DOT.png?v=1762199652",
+      "hexcode": "#6E2824",
+      "glitter": false
+    },
+    {
+      "name": "Silky Beets DIVA",
+      "id": "252",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-252-DOT.png?v=1762199652",
+      "hexcode": "#4F0129",
+      "glitter": false
+    },
+    {
+      "name": "Gothic Grape DIVA",
+      "id": "253",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-253-DOT.png?v=1762199653",
+      "hexcode": "#4B033B",
+      "glitter": false
+    },
+    {
+      "name": "Vampire's Kiss DIVA",
+      "id": "254",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-254-DOT.png?v=1762199653",
+      "hexcode": "#2D0922",
+      "glitter": false
+    },
+    {
+      "name": "Misty Morning DIVA",
+      "id": "255",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-255-DOT.png?v=1762199697",
+      "hexcode": "#B3BAD4",
+      "glitter": false
+    },
+    {
+      "name": "Pale Pebble DIVA",
+      "id": "256",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-256-DOT.png?v=1762199696",
+      "hexcode": "#B9B5C5",
+      "glitter": false
+    },
+    {
+      "name": "Dewdrop Gray DIVA",
+      "id": "257",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-257-DOT.png?v=1762199696",
+      "hexcode": "#9B8B8B",
+      "glitter": false
+    },
+    {
+      "name": "Dusk Delight DIVA",
+      "id": "258",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-258-DOT.png?v=1762199695",
+      "hexcode": "#9B9CB4",
+      "glitter": false
+    },
+    {
+      "name": "Airy Daze DIVA",
+      "id": "259",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-259-DOT.png?v=1762199695",
+      "hexcode": "#889EB4",
+      "glitter": false
+    },
+    {
+      "name": "Ocean Opus DIVA",
+      "id": "322",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-322-DOT.png?v=1762454229",
+      "hexcode": "#022C77",
+      "glitter": true
+    },
+    {
+      "name": "Moonlight Serenade DIVA",
+      "id": "323",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-323-DOT.png?v=1762452327",
+      "hexcode": "#4F5B76",
+      "glitter": true
+    },
+    {
+      "name": "Caviar Couture DIVA",
+      "id": "324",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-324-DOT.png?v=1762454229",
+      "hexcode": "#5F4A65",
+      "glitter": true
+    },
+    {
+      "name": "Plum Quartet DIVA",
+      "id": "325",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-325-DOT.png?v=1762454228",
+      "hexcode": "#613C63",
+      "glitter": true
+    },
+    {
+      "name": "Opening Night DIVA",
+      "id": "326",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-326-DOT.png?v=1762454229",
+      "hexcode": "#54495A",
+      "glitter": true
+    },
+    {
+      "name": "Tuxedo Trifecta DIVA",
+      "id": "327",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DV-327-DOT.png?v=1762454228",
+      "hexcode": "#43474B",
+      "glitter": true
+    },
+    {
+      "name": "DND Chrome Base Gel",
+      "id": "3333",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-CHROME-BASE-3333-CLEAR.webp?v=1765409012",
+      "hexcode": "#CCB9BE",
+      "glitter": false
+    },
+    {
+      "name": "DND Chrome Base Gel",
+      "id": "4444",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-CHROME-BASE-4444-WHITE.webp?v=1765409146",
+      "hexcode": "#D2BABD",
+      "glitter": false
+    },
+    {
+      "name": "DND Chrome Base Gel",
+      "id": "5555",
+      "brand": "DIVA",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-CHROME-BASE-5555-BLACK.webp?v=1765409263",
+      "hexcode": "#B8A2A7",
+      "glitter": false
+    },
+    {
+      "name": "DND Mood Change",
+      "id": "02",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/M02-new.png?v=1758755027",
+      "hexcode": "#B7A9A8",
+      "glitter": false
+    },
+    {
+      "name": "Golden Sahara Star",
+      "id": "401",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-401-DOT.webp?v=1756855077",
+      "hexcode": "#A4896F",
+      "glitter": true
+    },
+    {
+      "name": "Firework Star",
+      "id": "402",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-402-DOT.webp?v=1756859100",
+      "hexcode": "#970A0E",
+      "glitter": true
+    },
+    {
+      "name": "Fuchsia Star",
+      "id": "403",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-403-DOT.png?v=1755193697",
+      "hexcode": "#782F54",
+      "glitter": true
+    },
+    {
+      "name": "Black Diamond Star",
+      "id": "407",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-407-DOT.png?v=1755193702",
+      "hexcode": "#73788E",
+      "glitter": true
+    },
+    {
+      "name": "Grape Field Star",
+      "id": "409",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-409-DOT.png?v=1755193708",
+      "hexcode": "#562E4A",
+      "glitter": true
+    },
+    {
+      "name": "Ocean Night Star",
+      "id": "410",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-410-DOT.webp?v=1764017247",
+      "hexcode": "#363B73",
+      "glitter": true
+    },
+    {
+      "name": "Shooting Star",
+      "id": "411",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-411-DOT.png?v=1755193710",
+      "hexcode": "#A890C2",
+      "glitter": true
+    },
+    {
+      "name": "Purple Pride",
+      "id": "416",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-416-DOT.webp?v=1756917239",
+      "hexcode": "#C74993",
+      "glitter": false
+    },
+    {
+      "name": "Butternut Squash",
+      "id": "418",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-418-DOT.png?v=1762198857",
+      "hexcode": "#A67971",
+      "glitter": false
+    },
+    {
+      "name": "Bright Maroon",
+      "id": "420",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-420-DOT.webp?v=1756920138",
+      "hexcode": "#B10060",
+      "glitter": false
+    },
+    {
+      "name": "Rose Petal Pink",
+      "id": "421",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-421-DOT.webp?v=1756920522",
+      "hexcode": "#FF5F95",
+      "glitter": false
+    },
+    {
+      "name": "Glitter For You",
+      "id": "423",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-423-DOT.png?v=1755196684",
+      "hexcode": "#968E73",
+      "glitter": true
+    },
+    {
+      "name": "Lemon Juice",
+      "id": "424",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-424-DOT.webp?v=1756920750",
+      "hexcode": "#DCEF35",
+      "glitter": false
+    },
+    {
+      "name": "Terra Cotta",
+      "id": "425",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-425-DOT.webp?v=1756921048",
+      "hexcode": "#FF1834",
+      "glitter": false
+    },
+    {
+      "name": "Air Of Mint",
+      "id": "427",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-427-DOT.png?v=1762198851",
+      "hexcode": "#A0D6CE",
+      "glitter": false
+    },
+    {
+      "name": "Rosewood",
+      "id": "428",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-428-DOT.webp?v=1756921827",
+      "hexcode": "#3B1839",
+      "glitter": false
+    },
+    {
+      "name": "Boston University Red",
+      "id": "429",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-429-DOT.png?v=1762198849",
+      "hexcode": "#AB122B",
+      "glitter": false
+    },
+    {
+      "name": "Ferrari Red",
+      "id": "430",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-430-DOT.webp?v=1756925302",
+      "hexcode": "#EF2E38",
+      "glitter": false
+    },
+    {
+      "name": "Raspberry",
+      "id": "431",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-431-DOT.webp?v=1756928715",
+      "hexcode": "#B40026",
+      "glitter": false
+    },
+    {
+      "name": "Dark Scarlet",
+      "id": "432",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-432-DOT.webp?v=1756927248",
+      "hexcode": "#650D24",
+      "glitter": false
+    },
+    {
+      "name": "Pool Party",
+      "id": "433",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-433-DOT.webp?v=1756927758",
+      "hexcode": "#0160C4",
+      "glitter": false
+    },
+    {
+      "name": "Baby Blue",
+      "id": "436",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-436-DOT.png?v=1762198845",
+      "hexcode": "#50CAE3",
+      "glitter": false
+    },
+    {
+      "name": "Blue De France",
+      "id": "437",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-437-DOT.webp?v=1756934220",
+      "hexcode": "#0E65B3",
+      "glitter": false
+    },
+    {
+      "name": "Purple Spring",
+      "id": "439",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-439-DOT.webp?v=1756936090",
+      "hexcode": "#B588CC",
+      "glitter": false
+    },
+    {
+      "name": "Papaya Whip",
+      "id": "440",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-440-DOT.webp?v=1756936557",
+      "hexcode": "#E1C8BC",
+      "glitter": false
+    },
+    {
+      "name": "Clear Pink",
+      "id": "441",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-441-DOT.webp?v=1756936914",
+      "hexcode": "#FD9CC2",
+      "glitter": false
+    },
+    {
+      "name": "Twinkle Little Star",
+      "id": "443",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-443-DOT.png?v=1755204236",
+      "hexcode": "#DFE2E8",
+      "glitter": true
+    },
+    {
+      "name": "Short N Sweet",
+      "id": "444",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-444-DOT.webp?v=1756942050",
+      "hexcode": "#CDB1B6",
+      "glitter": false
+    },
+    {
+      "name": "Melting Violet",
+      "id": "445",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-445-DOT.png?v=1762198839",
+      "hexcode": "#AB8CA4",
+      "glitter": false
+    },
+    {
+      "name": "Black Licorice",
+      "id": "447",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-447-DOT.webp?v=1756942635",
+      "hexcode": "#020406",
+      "glitter": false
+    },
+    {
+      "name": "Snow Flake",
+      "id": "448",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-448-DOT.webp?v=1756942768",
+      "hexcode": "#F7F7F7",
+      "glitter": false
+    },
+    {
+      "name": "First Kiss",
+      "id": "449",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-449-DOT.webp?v=1756943199",
+      "hexcode": "#F2BADA",
+      "glitter": false
+    },
+    {
+      "name": "Plum Wine",
+      "id": "453",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-453-DOT.webp?v=1757003222",
+      "hexcode": "#663951",
+      "glitter": false
+    },
+    {
+      "name": "Fiery Flamingo",
+      "id": "454",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-454-DOT.webp?v=1757003677",
+      "hexcode": "#FF6178",
+      "glitter": false
+    },
+    {
+      "name": "Plum Passion",
+      "id": "455",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-455-DOT.webp?v=1762198832",
+      "hexcode": "#450C2D",
+      "glitter": false
+    },
+    {
+      "name": "Cherry Berry",
+      "id": "456",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-456-DOT.webp?v=1757004252",
+      "hexcode": "#7B022D",
+      "glitter": false
+    },
+    {
+      "name": "Fresh Eggplant",
+      "id": "458",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-458-DOT.webp?v=1757005355",
+      "hexcode": "#22165E",
+      "glitter": false
+    },
+    {
+      "name": "Muted Berry",
+      "id": "459",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-459-DOT.webp?v=1757006032",
+      "hexcode": "#4A1B40",
+      "glitter": false
+    },
+    {
+      "name": "Deep Mystery",
+      "id": "460",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-460-DOT.png?v=1762198829",
+      "hexcode": "#2D3C47",
+      "glitter": false
+    },
+    {
+      "name": "Pretty In Pink",
+      "id": "461",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-461-DOT.webp?v=1755898482",
+      "hexcode": "#EB3D8A",
+      "glitter": true
+    },
+    {
+      "name": "Royal Jewelry",
+      "id": "465",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-465-DOT.webp?v=1757009587",
+      "hexcode": "#A78A46",
+      "glitter": true
+    },
+    {
+      "name": "Northern Sky",
+      "id": "468",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-468-DOT.webp?v=1757011538",
+      "hexcode": "#1B628C",
+      "glitter": true
+    },
+    {
+      "name": "Vast Galaxy",
+      "id": "469",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-469-DOT.webp?v=1756838952",
+      "hexcode": "#B4B8B9",
+      "glitter": true
+    },
+    {
+      "name": "Love Letter",
+      "id": "470",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-470-DOT.webp?v=1756839841",
+      "hexcode": "#B61527",
+      "glitter": true
+    },
+    {
+      "name": "Emerald Stone",
+      "id": "471",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-471-DOT.webp?v=1762198821",
+      "hexcode": "#439398",
+      "glitter": true
+    },
+    {
+      "name": "French Tip",
+      "id": "473",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-473-DOT.webp?v=1756849833",
+      "hexcode": "#F2F2F2",
+      "glitter": false
+    },
+    {
+      "name": "Striking Red",
+      "id": "474",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-474-DOT.webp?v=1756850087",
+      "hexcode": "#FF1B14",
+      "glitter": false
+    },
+    {
+      "name": "Fiery Fuchsia",
+      "id": "475",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-475-DOT.webp?v=1756851405",
+      "hexcode": "#F5000A",
+      "glitter": false
+    },
+    {
+      "name": "Red Stone",
+      "id": "477",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-477-DOT.webp?v=1756852759",
+      "hexcode": "#650222",
+      "glitter": true
+    },
+    {
+      "name": "Spiced Berry",
+      "id": "478",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-478-DOT.webp?v=1756854081",
+      "hexcode": "#710000",
+      "glitter": false
+    },
+    {
+      "name": "Queen of Grape",
+      "id": "479",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-479-DOT.webp?v=1757012419",
+      "hexcode": "#4C0851",
+      "glitter": false
+    },
+    {
+      "name": "Burst of Gold",
+      "id": "481",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-481-DOT.webp?v=1757013034",
+      "hexcode": "#D47545",
+      "glitter": true
+    },
+    {
+      "name": "Charming Cherry",
+      "id": "482",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_482-1.jpg?v=1762198814",
+      "hexcode": "#DE4975",
+      "glitter": true
+    },
+    {
+      "name": "Classical Violet",
+      "id": "486",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-486-DOT.webp?v=1757025615",
+      "hexcode": "#E896CB",
+      "glitter": false
+    },
+    {
+      "name": "Season Beige",
+      "id": "488",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-488-DOT.webp?v=1757027915",
+      "hexcode": "#C49F97",
+      "glitter": false
+    },
+    {
+      "name": "Antique Purple",
+      "id": "489",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-489-DOT.webp?v=1757028222",
+      "hexcode": "#A486A5",
+      "glitter": false
+    },
+    {
+      "name": "Redwood City",
+      "id": "490",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-490-DOT.webp?v=1757028864",
+      "hexcode": "#A56163",
+      "glitter": false
+    },
+    {
+      "name": "Royal Violet",
+      "id": "491",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DP06dot_dbe1bf61-6ecd-47c8-ba02-364a51fc86a0.jpg?v=1762198809",
+      "hexcode": "#B85B90",
+      "glitter": false
+    },
+    {
+      "name": "Lavender Prophet",
+      "id": "492",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-492-DOT.webp?v=1759188495",
+      "hexcode": "#C87ACF",
+      "glitter": false
+    },
+    {
+      "name": "Lilac Season",
+      "id": "493",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_493-1_e2f95167-d848-4848-882d-a2c5376cf3f9.jpg?v=1762198807",
+      "hexcode": "#E865C3",
+      "glitter": false
+    },
+    {
+      "name": "Magical Mauve",
+      "id": "494",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND-Magical-Mauve-Dot-494.jpg?v=1762198807",
+      "hexcode": "#CB7ABD",
+      "glitter": false
+    },
+    {
+      "name": "Shimmer Sky",
+      "id": "495",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_495-1.jpg?v=1762198806",
+      "hexcode": "#F4A6DF",
+      "glitter": false
+    },
+    {
+      "name": "Bellet Slipper",
+      "id": "496",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-496-DOT.webp?v=1759777679",
+      "hexcode": "#FAD2EB",
+      "glitter": false
+    },
+    {
+      "name": "Baby Girl",
+      "id": "497",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-497-DOT.png?v=1762198805",
+      "hexcode": "#FFA0C7",
+      "glitter": false
+    },
+    {
+      "name": "Lipstick",
+      "id": "498",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-498-DOT.webp?v=1762198805",
+      "hexcode": "#ED7388",
+      "glitter": false
+    },
+    {
+      "name": "Be My Valentine",
+      "id": "499",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-499-DOT.png?v=1762198803",
+      "hexcode": "#FF5BAA",
+      "glitter": false
+    },
+    {
+      "name": "Soft Orange",
+      "id": "502",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-502-DOT.webp?v=1759777736",
+      "hexcode": "#FF886E",
+      "glitter": false
+    },
+    {
+      "name": "Orange Smoothie",
+      "id": "503",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-503-DOT.webp?v=1762198801",
+      "hexcode": "#FF735E",
+      "glitter": false
+    },
+    {
+      "name": "Orange Aura",
+      "id": "504",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-504-DOT.webp?v=1762198800",
+      "hexcode": "#FF669A",
+      "glitter": false
+    },
+    {
+      "name": "Hot Pink",
+      "id": "505",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-505-DOT.webp?v=1759777806",
+      "hexcode": "#F20157",
+      "glitter": false
+    },
+    {
+      "name": "Summer Sun",
+      "id": "506",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-506-DOT.webp?v=1759777842",
+      "hexcode": "#FFBF5E",
+      "glitter": false
+    },
+    {
+      "name": "Tropical Teal",
+      "id": "508",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-508-DOT.webp?v=1759779701",
+      "hexcode": "#006786",
+      "glitter": false
+    },
+    {
+      "name": "Sapphire Stone",
+      "id": "509",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-509-DOT.webp?v=1759779743",
+      "hexcode": "#034B88",
+      "glitter": true
+    },
+    {
+      "name": "Peach Cider",
+      "id": "510",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-510-DOT.webp?v=1759780747",
+      "hexcode": "#E08966",
+      "glitter": true
+    },
+    {
+      "name": "Bubble Pop",
+      "id": "512",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-512-DOT.webp?v=1759784903",
+      "hexcode": "#996BAE",
+      "glitter": true
+    },
+    {
+      "name": "Ode To Green",
+      "id": "513",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-513-DOT.webp?v=1759785293",
+      "hexcode": "#50937B",
+      "glitter": true
+    },
+    {
+      "name": "Soaring Sky",
+      "id": "514",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-514-DOT.webp?v=1759787344",
+      "hexcode": "#53A4BE",
+      "glitter": true
+    },
+    {
+      "name": "Tropical Waterfall",
+      "id": "515",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-515-DOT.webp?v=1759787653",
+      "hexcode": "#2D7D9A",
+      "glitter": true
+    },
+    {
+      "name": "Just 4 You",
+      "id": "516",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-516-DOT.webp?v=1759788072",
+      "hexcode": "#7F66AD",
+      "glitter": true
+    },
+    {
+      "name": "Lollipop",
+      "id": "517",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-517-DOT.webp?v=1759792925",
+      "hexcode": "#D56070",
+      "glitter": true
+    },
+    {
+      "name": "4 Season",
+      "id": "518",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-518-DOT.webp?v=1759793375",
+      "hexcode": "#B44961",
+      "glitter": true
+    },
+    {
+      "name": "Strawberry Candy",
+      "id": "519",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-519-DOT.webp?v=1759793803",
+      "hexcode": "#C43853",
+      "glitter": true
+    },
+    {
+      "name": "Kool Berry",
+      "id": "520",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-520-DOT.webp?v=1759794063",
+      "hexcode": "#A10D37",
+      "glitter": true
+    },
+    {
+      "name": "Ice Berry Cocktail",
+      "id": "521",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-521-DOT.png?v=1755209248",
+      "hexcode": "#720120",
+      "glitter": true
+    },
+    {
+      "name": "Rainbow Day",
+      "id": "523",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-523-DOT.webp?v=1759855535",
+      "hexcode": "#6B6B72",
+      "glitter": true
+    },
+    {
+      "name": "Sea By Night",
+      "id": "526",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-526-DOT.png?v=1755211160",
+      "hexcode": "#1C5A8C",
+      "glitter": true
+    },
+    {
+      "name": "Night Sky",
+      "id": "527",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-527-DOT.png?v=1755211414",
+      "hexcode": "#46464C",
+      "glitter": true
+    },
+    {
+      "name": "Blue Island",
+      "id": "528",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-528-DOT.png?v=1762198785",
+      "hexcode": "#9CC8E8",
+      "glitter": false
+    },
+    {
+      "name": "Blue River",
+      "id": "529",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-529-DOT.png?v=1762198784",
+      "hexcode": "#C9E2F4",
+      "glitter": false
+    },
+    {
+      "name": "Blue Lake",
+      "id": "530",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-530-DOT.png?v=1759857080",
+      "hexcode": "#5CAADB",
+      "glitter": false
+    },
+    {
+      "name": "Greenwich",
+      "id": "533",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-533-DOT.webp?v=1759859205",
+      "hexcode": "#40C3B9",
+      "glitter": false
+    },
+    {
+      "name": "Rose City",
+      "id": "535",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-535-DOT.png?v=1762198782",
+      "hexcode": "#EFBDDE",
+      "glitter": false
+    },
+    {
+      "name": "Princess Pink",
+      "id": "538",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-538-DOT.webp?v=1759864131",
+      "hexcode": "#FF7898",
+      "glitter": false
+    },
+    {
+      "name": "Candy Pink",
+      "id": "539",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_539-1.jpg?v=1762198782",
+      "hexcode": "#EF8382",
+      "glitter": false
+    },
+    {
+      "name": "Orchid Garden",
+      "id": "540",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-540-DOT_acf38fdc-621a-4cbf-914a-d4c282f80e4e.webp?v=1759865966",
+      "hexcode": "#E849A8",
+      "glitter": false
+    },
+    {
+      "name": "Euro Fuchsia",
+      "id": "541",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-541-DOT.webp?v=1759869671",
+      "hexcode": "#FA2FA3",
+      "glitter": false
+    },
+    {
+      "name": "Lovely Lavender",
+      "id": "542",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-542-DOT.webp?v=1759875539",
+      "hexcode": "#E184D3",
+      "glitter": false
+    },
+    {
+      "name": "Purple Passion",
+      "id": "543",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-543-DOT.webp?v=1759875560",
+      "hexcode": "#CC5CB1",
+      "glitter": false
+    },
+    {
+      "name": "Peachy Orange",
+      "id": "545",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-545-DOT.webp?v=1759876803",
+      "hexcode": "#FF5B61",
+      "glitter": false
+    },
+    {
+      "name": "Golden Gardens",
+      "id": "546",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-528-DOT_2409ace9-387a-4bb0-8b15-7c843a549396.png?v=1755299903",
+      "hexcode": "#8A6631",
+      "glitter": true
+    },
+    {
+      "name": "Niagara Falls",
+      "id": "547",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-547-DOT_1.png?v=1755547548",
+      "hexcode": "#9CA6A6",
+      "glitter": true
+    },
+    {
+      "name": "Red Carpet",
+      "id": "548",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-548-DOT.png?v=1755548339",
+      "hexcode": "#270205",
+      "glitter": true
+    },
+    {
+      "name": "Coral Castle",
+      "id": "550",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-550-DOT.webp?v=1759958492",
+      "hexcode": "#FADAEB",
+      "glitter": false
+    },
+    {
+      "name": "Victorian Blush",
+      "id": "552",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-552-DOT.webp?v=1759961262",
+      "hexcode": "#FFA3D2",
+      "glitter": false
+    },
+    {
+      "name": "Candy Crush",
+      "id": "554",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-554-DOT.webp?v=1759961694",
+      "hexcode": "#FF5B6E",
+      "glitter": false
+    },
+    {
+      "name": "Peach Fuzz",
+      "id": "555",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-555-DOT.webp?v=1759962225",
+      "hexcode": "#F0A7B9",
+      "glitter": false
+    },
+    {
+      "name": "Coral Reef",
+      "id": "556",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-556-DOT.webp?v=1759962796",
+      "hexcode": "#FF707C",
+      "glitter": false
+    },
+    {
+      "name": "Teenage Dream",
+      "id": "559",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-559-DOT.webp?v=1759964995",
+      "hexcode": "#FF34AF",
+      "glitter": false
+    },
+    {
+      "name": "Orange Ville",
+      "id": "560",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-560-DOT.webp?v=1759965933",
+      "hexcode": "#FF4438",
+      "glitter": false
+    },
+    {
+      "name": "DND Red",
+      "id": "563",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-563-DOT.webp?v=1759966738",
+      "hexcode": "#FD182F",
+      "glitter": false
+    },
+    {
+      "name": "Butterfly World",
+      "id": "564",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-564-DOT.png?v=1755556625",
+      "hexcode": "#55183E",
+      "glitter": true
+    },
+    {
+      "name": "Sunset Crater",
+      "id": "565",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-565-DOT.png?v=1759858579",
+      "hexcode": "#901C4D",
+      "glitter": true
+    },
+    {
+      "name": "Red Rock",
+      "id": "566",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-566-DOT.png?v=1759858419",
+      "hexcode": "#A6071E",
+      "glitter": true
+    },
+    {
+      "name": "Grand Canyon",
+      "id": "567",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-567-DOT_197b4b64-77b8-49f9-8d1c-0942133006cb.png?v=1755558254",
+      "hexcode": "#C34D11",
+      "glitter": true
+    },
+    {
+      "name": "Blue Hill",
+      "id": "570",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-570-DOT.webp?v=1760029276",
+      "hexcode": "#2CB0CA",
+      "glitter": false
+    },
+    {
+      "name": "Great Smoky Mountain",
+      "id": "572",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-572-DOT.png?v=1762198775",
+      "hexcode": "#D4CCED",
+      "glitter": false
+    },
+    {
+      "name": "Blue Bell",
+      "id": "574",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-574-DOT-SWATCH.png?v=1762198774",
+      "hexcode": "#B1C5EB",
+      "glitter": false
+    },
+    {
+      "name": "Blue Earth",
+      "id": "575",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-575-DOT.webp?v=1760033690",
+      "hexcode": "#7AA7FE",
+      "glitter": false
+    },
+    {
+      "name": "Misty Rose",
+      "id": "576",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-576-DOT.webp?v=1760033873",
+      "hexcode": "#FF8492",
+      "glitter": false
+    },
+    {
+      "name": "French Rose",
+      "id": "577",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-577-DOT.webp?v=1760034031",
+      "hexcode": "#E96FB1",
+      "glitter": false
+    },
+    {
+      "name": "Crayola Pink",
+      "id": "578",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-578-DOT.webp?v=1760034194",
+      "hexcode": "#FF50A4",
+      "glitter": false
+    },
+    {
+      "name": "Violet Femmes",
+      "id": "579",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-579-DOT.webp?v=1760034384",
+      "hexcode": "#EFA0E1",
+      "glitter": false
+    },
+    {
+      "name": "Vivid Violet",
+      "id": "580",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-580-DOT.webp?v=1760038538",
+      "hexcode": "#BF7CC5",
+      "glitter": false
+    },
+    {
+      "name": "Grape Jelly",
+      "id": "581",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-581-DOT.webp?v=1762198769",
+      "hexcode": "#7F32AE",
+      "glitter": false
+    },
+    {
+      "name": "Emerald Quartz",
+      "id": "582",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-582-DOT.png?v=1755623182",
+      "hexcode": "#0B6C4E",
+      "glitter": true
+    },
+    {
+      "name": "Blue Amber",
+      "id": "583",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-583-DOT.png?v=1755623908",
+      "hexcode": "#0A2590",
+      "glitter": true
+    },
+    {
+      "name": "Lotus",
+      "id": "585",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-585-DOT.webp?v=1760046966",
+      "hexcode": "#FF959F",
+      "glitter": false
+    },
+    {
+      "name": "Pink Salmon",
+      "id": "586",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-586-DOT.webp?v=1760047725",
+      "hexcode": "#FEB49D",
+      "glitter": false
+    },
+    {
+      "name": "Peach Cream",
+      "id": "587",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-587-DOT.webp?v=1762198765",
+      "hexcode": "#E9BB94",
+      "glitter": false
+    },
+    {
+      "name": "Citrus Hill",
+      "id": "588",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-588-DOT.webp?v=1760051480",
+      "hexcode": "#FF9484",
+      "glitter": false
+    },
+    {
+      "name": "Princess Pink",
+      "id": "589",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-589-DOT.webp?v=1760052169",
+      "hexcode": "#FF8D9F",
+      "glitter": false
+    },
+    {
+      "name": "Linen Pink",
+      "id": "591",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-591-DOT.webp?v=1760053958",
+      "hexcode": "#FEA5AA",
+      "glitter": false
+    },
+    {
+      "name": "Italian Pink",
+      "id": "592",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-592-DOT.webp?v=1762198762",
+      "hexcode": "#EEABC1",
+      "glitter": false
+    },
+    {
+      "name": "Pink Beauty",
+      "id": "593",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-593-DOT.webp?v=1760132814",
+      "hexcode": "#F0ACB5",
+      "glitter": false
+    },
+    {
+      "name": "Mulberry",
+      "id": "594",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-594-DOT.webp?v=1760133511",
+      "hexcode": "#EBB4B9",
+      "glitter": false
+    },
+    {
+      "name": "Oak Buff",
+      "id": "596",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-596-DOT.webp?v=1760389812",
+      "hexcode": "#E9BAB5",
+      "glitter": false
+    },
+    {
+      "name": "Lavender Dream",
+      "id": "597",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-597-DOT.webp?v=1760391543",
+      "hexcode": "#E9B7C1",
+      "glitter": false
+    },
+    {
+      "name": "Sunset Fog",
+      "id": "599",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-599-DOT.webp?v=1762198756",
+      "hexcode": "#FED5E3",
+      "glitter": false
+    },
+    {
+      "name": "Ballet Pink",
+      "id": "601",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-601-DOT.webp?v=1760393825",
+      "hexcode": "#FFE8F0",
+      "glitter": false
+    },
+    {
+      "name": "Elegant Pink",
+      "id": "602",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-602-DOT.webp?v=1762198755",
+      "hexcode": "#FEE3E5",
+      "glitter": false
+    },
+    {
+      "name": "Dolce Pink",
+      "id": "603",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-603-DOT.webp?v=1760397798",
+      "hexcode": "#FFD8DE",
+      "glitter": false
+    },
+    {
+      "name": "Cool Gray",
+      "id": "604",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-604-DOT.webp?v=1760398521",
+      "hexcode": "#CAC0B8",
+      "glitter": false
+    },
+    {
+      "name": "Dovetail",
+      "id": "605",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-605-DOT.webp?v=1760458534",
+      "hexcode": "#D4B6C9",
+      "glitter": false
+    },
+    {
+      "name": "Hazelnut",
+      "id": "607",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-607-DOT.webp?v=1760459836",
+      "hexcode": "#CD9FAF",
+      "glitter": false
+    },
+    {
+      "name": "Adobe",
+      "id": "608",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-608-DOT.png?v=1762198750",
+      "hexcode": "#DD8292",
+      "glitter": false
+    },
+    {
+      "name": "Peachy Keen",
+      "id": "609",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-609-DOT.png?v=1760463373",
+      "hexcode": "#FF8D67",
+      "glitter": false
+    },
+    {
+      "name": "Orange Grove",
+      "id": "610",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-610-DOT.webp?v=1760463413",
+      "hexcode": "#FE987B",
+      "glitter": false
+    },
+    {
+      "name": "Creamy Peach",
+      "id": "611",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-611-DOT.webp?v=1760466555",
+      "hexcode": "#F6A291",
+      "glitter": false
+    },
+    {
+      "name": "Jovial",
+      "id": "612",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-612-DOT.webp?v=1760545007",
+      "hexcode": "#E68D8D",
+      "glitter": false
+    },
+    {
+      "name": "Cinnamon Whip",
+      "id": "613",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-613-DOT.webp?v=1760545943",
+      "hexcode": "#E9B8B0",
+      "glitter": false
+    },
+    {
+      "name": "Porcelain",
+      "id": "617",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-617-DOT.webp?v=1760549623",
+      "hexcode": "#F7CAB7",
+      "glitter": false
+    },
+    {
+      "name": "Peach Buff",
+      "id": "618",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-618-DOT.webp?v=1760549883",
+      "hexcode": "#FDCCC6",
+      "glitter": false
+    },
+    {
+      "name": "Sweet Apricot",
+      "id": "619",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-619-DOT.webp?v=1760550648",
+      "hexcode": "#FFA791",
+      "glitter": false
+    },
+    {
+      "name": "French Vanilla",
+      "id": "621",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-621-DOT.webp?v=1760553283",
+      "hexcode": "#E9C5B6",
+      "glitter": false
+    },
+    {
+      "name": "Midnight Blue",
+      "id": "622",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-622-DOT.webp?v=1760554192",
+      "hexcode": "#080D70",
+      "glitter": false
+    },
+    {
+      "name": "Cosmic Dust",
+      "id": "624",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-624-DOT.png?v=1755711667",
+      "hexcode": "#B18549",
+      "glitter": true
+    },
+    {
+      "name": "Merry Von",
+      "id": "625",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-625-DOT.webp?v=1759953140",
+      "hexcode": "#9E0610",
+      "glitter": true
+    },
+    {
+      "name": "Brighten Stars",
+      "id": "626",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-626-DOT.png?v=1759953256",
+      "hexcode": "#989AA5",
+      "glitter": true
+    },
+    {
+      "name": "Dark Rosewood",
+      "id": "628",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-628-DOT.png?v=1755713715",
+      "hexcode": "#70282E",
+      "glitter": true
+    },
+    {
+      "name": "Boysenberry",
+      "id": "630",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-630-DOT.png?v=1755715852",
+      "hexcode": "#5C002B",
+      "glitter": false
+    },
+    {
+      "name": "Fuschia in Beauty",
+      "id": "631",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-631-DOT.png?v=1755716164",
+      "hexcode": "#740029",
+      "glitter": true
+    },
+    {
+      "name": "Garnet Red",
+      "id": "633",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-633-DOT.png?v=1762198735",
+      "hexcode": "#660F21",
+      "glitter": false
+    },
+    {
+      "name": "Reddish Purple",
+      "id": "634",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-634-DOT.webp?v=1760557763",
+      "hexcode": "#690925",
+      "glitter": false
+    },
+    {
+      "name": "Burgundy Mist",
+      "id": "635",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-635-DOT.webp?v=1760558347",
+      "hexcode": "#690829",
+      "glitter": false
+    },
+    {
+      "name": "Lucky Red",
+      "id": "637",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-637-DOT.webp?v=1760564105",
+      "hexcode": "#CF181D",
+      "glitter": false
+    },
+    {
+      "name": "Red Mars",
+      "id": "638",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-638-DOT.webp?v=1760564573",
+      "hexcode": "#FB1437",
+      "glitter": false
+    },
+    {
+      "name": "Barbie Pink",
+      "id": "640",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-640-DOT.webp?v=1760565368",
+      "hexcode": "#FF0C89",
+      "glitter": false
+    },
+    {
+      "name": "Fuchsia Touch",
+      "id": "643",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-643-DOT.webp?v=1760566614",
+      "hexcode": "#FF477F",
+      "glitter": false
+    },
+    {
+      "name": "Pinkie Promise",
+      "id": "644",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/287_6629fe17-0a1f-46c4-831c-32faf12e3916.jpg?v=1762198729",
+      "hexcode": "#F884C3",
+      "glitter": false
+    },
+    {
+      "name": "Pink Watermelon",
+      "id": "645",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-645-DOT.webp?v=1760567383",
+      "hexcode": "#FF79A7",
+      "glitter": false
+    },
+    {
+      "name": "Shy Blush",
+      "id": "646",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-646-DOT.webp?v=1760567752",
+      "hexcode": "#FF8AA4",
+      "glitter": false
+    },
+    {
+      "name": "Rouge Couture",
+      "id": "647",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-647-DOT.webp?v=1760631255",
+      "hexcode": "#FF7D94",
+      "glitter": false
+    },
+    {
+      "name": "Strawberry Bubble",
+      "id": "648",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-648-DOT.webp?v=1760656918",
+      "hexcode": "#FF6388",
+      "glitter": false
+    },
+    {
+      "name": "Orange Creamsicle",
+      "id": "649",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-649-DOT.webp?v=1760657067",
+      "hexcode": "#FF1034",
+      "glitter": false
+    },
+    {
+      "name": "Punch Marshmallow",
+      "id": "651",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-651-DOT.webp?v=1760718767",
+      "hexcode": "#FF1559",
+      "glitter": false
+    },
+    {
+      "name": "Lychee Peachy",
+      "id": "652",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-652-DOT.webp?v=1760719268",
+      "hexcode": "#FF5F73",
+      "glitter": false
+    },
+    {
+      "name": "Spring Fling",
+      "id": "653",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-653-DOT.webp?v=1760720009",
+      "hexcode": "#FF7178",
+      "glitter": false
+    },
+    {
+      "name": "Pumpkin Spice",
+      "id": "654",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-654-DOT.webp?v=1760725118",
+      "hexcode": "#FF9F76",
+      "glitter": false
+    },
+    {
+      "name": "Monster Purple",
+      "id": "657",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-657-DOT.webp?v=1760729449",
+      "hexcode": "#461E6E",
+      "glitter": false
+    },
+    {
+      "name": "Basic Plum",
+      "id": "658",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-658-DOT.webp?v=1760730732",
+      "hexcode": "#B63074",
+      "glitter": false
+    },
+    {
+      "name": "Majestic Violet",
+      "id": "659",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-659-DOT.webp?v=1760734401",
+      "hexcode": "#D1008B",
+      "glitter": false
+    },
+    {
+      "name": "Mauvy Night",
+      "id": "661",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-661-DOT.webp?v=1760736570",
+      "hexcode": "#7C559B",
+      "glitter": false
+    },
+    {
+      "name": "Kazoo Purple",
+      "id": "662",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-662-DOT.webp?v=1760736947",
+      "hexcode": "#9C82D8",
+      "glitter": false
+    },
+    {
+      "name": "Lavender Pop",
+      "id": "663",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-663-DOT.webp?v=1760737357",
+      "hexcode": "#C68EDC",
+      "glitter": false
+    },
+    {
+      "name": "Caribbean Sea",
+      "id": "666",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-666-DOT.webp?v=1760742526",
+      "hexcode": "#1EB8B4",
+      "glitter": false
+    },
+    {
+      "name": "Sweet Pistachia",
+      "id": "668",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-668-DOT.png?v=1762198714",
+      "hexcode": "#A2EDDB",
+      "glitter": false
+    },
+    {
+      "name": "Fierce Sapphire",
+      "id": "669",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-669-DOT.png?v=1760986999",
+      "hexcode": "#0EB2BD",
+      "glitter": false
+    },
+    {
+      "name": "Blue Hawaiian",
+      "id": "671",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-671-DOT.webp?v=1761160166",
+      "hexcode": "#3897EE",
+      "glitter": false
+    },
+    {
+      "name": "Summer Sky",
+      "id": "673",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-673-DOT.png?v=1761349027",
+      "hexcode": "#69D2FF",
+      "glitter": false
+    },
+    {
+      "name": "Purple Scorpio",
+      "id": "674",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-674-DOT.webp?v=1761587001",
+      "hexcode": "#15040E",
+      "glitter": true
+    },
+    {
+      "name": "Red Eyeshadow",
+      "id": "675",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-675-DOT.webp?v=1761602119",
+      "hexcode": "#912922",
+      "glitter": true
+    },
+    {
+      "name": "Universal Red",
+      "id": "676",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-676-DOT.webp?v=1761755302",
+      "hexcode": "#81152E",
+      "glitter": true
+    },
+    {
+      "name": "Red Ombre",
+      "id": "677",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-677-DOT.webp?v=1761755979",
+      "hexcode": "#961D37",
+      "glitter": true
+    },
+    {
+      "name": "Pink Mermaid",
+      "id": "679",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-679-DOT.webp?v=1761759472",
+      "hexcode": "#B55C90",
+      "glitter": true
+    },
+    {
+      "name": "Hot Pink Patrol",
+      "id": "681",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-681-DOT.webp?v=1761934637",
+      "hexcode": "#F25EB3",
+      "glitter": true
+    },
+    {
+      "name": "Guardian Slimmer",
+      "id": "682",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-682-DOT.webp?v=1761935966",
+      "hexcode": "#ED3987",
+      "glitter": true
+    },
+    {
+      "name": "Cinder Shoes",
+      "id": "683",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-683-DOT.webp?v=1764102769",
+      "hexcode": "#F595C2",
+      "glitter": true
+    },
+    {
+      "name": "Sexy Kiss",
+      "id": "686",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_686-1.jpg?v=1762198708",
+      "hexcode": "#B00013",
+      "glitter": true
+    },
+    {
+      "name": "Grape Nectar",
+      "id": "687",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_687-1.jpg?v=1762198707",
+      "hexcode": "#560414",
+      "glitter": true
+    },
+    {
+      "name": "Holly Shimmer",
+      "id": "688",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_688-1.jpg?v=1762198707",
+      "hexcode": "#670317",
+      "glitter": true
+    },
+    {
+      "name": "Hot Lava",
+      "id": "690",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_690-1.jpg?v=1762198705",
+      "hexcode": "#B10001",
+      "glitter": false
+    },
+    {
+      "name": "Striking Sunrise",
+      "id": "691",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_691-1.jpg?v=1762198704",
+      "hexcode": "#DD0101",
+      "glitter": false
+    },
+    {
+      "name": "Sugar Spun",
+      "id": "693",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_693-1.jpg?v=1762198703",
+      "hexcode": "#041E64",
+      "glitter": true
+    },
+    {
+      "name": "Carmelized Plum",
+      "id": "696",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_696-1.jpg?v=1762198701",
+      "hexcode": "#58261C",
+      "glitter": true
+    },
+    {
+      "name": "Sizzlin Cinnamon",
+      "id": "697",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_697-1.jpg?v=1762198700",
+      "hexcode": "#532520",
+      "glitter": true
+    },
+    {
+      "name": "Amethyst Sparkles",
+      "id": "698",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_698-1.jpg?v=1762198700",
+      "hexcode": "#430F27",
+      "glitter": true
+    },
+    {
+      "name": "Sweet Nothing",
+      "id": "707",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_707-1.jpg?v=1762198694",
+      "hexcode": "#D797B2",
+      "glitter": true
+    },
+    {
+      "name": "Warming Rose",
+      "id": "708",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_708-1.jpg?v=1762198693",
+      "hexcode": "#E086A7",
+      "glitter": true
+    },
+    {
+      "name": "Georgia Peach",
+      "id": "709",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_709-1.jpg?v=1762198693",
+      "hexcode": "#D49B97",
+      "glitter": true
+    },
+    {
+      "name": "Kandy",
+      "id": "711",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-711-DOT.webp?v=1764713543",
+      "hexcode": "#F11360",
+      "glitter": false
+    },
+    {
+      "name": "Ruth",
+      "id": "712",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-712-DOT.webp?v=1764713341",
+      "hexcode": "#FC182C",
+      "glitter": false
+    },
+    {
+      "name": "Orange Sherbet",
+      "id": "713",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-713-DOT.webp?v=1764713379",
+      "hexcode": "#FF6D3A",
+      "glitter": false
+    },
+    {
+      "name": "Island Punch",
+      "id": "715",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-715-DOT.webp?v=1764713096",
+      "hexcode": "#FF2D32",
+      "glitter": false
+    },
+    {
+      "name": "Peach",
+      "id": "716",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-716-DOT.png?v=1762198492",
+      "hexcode": "#FD3549",
+      "glitter": false
+    },
+    {
+      "name": "Tutti Frutti",
+      "id": "719",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/719.jpg?v=1762198490",
+      "hexcode": "#FB44A0",
+      "glitter": false
+    },
+    {
+      "name": "Gumball",
+      "id": "720",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/720.jpg?v=1762198490",
+      "hexcode": "#FD6A9E",
+      "glitter": false
+    },
+    {
+      "name": "Princess Cupcake",
+      "id": "721",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/721.jpg?v=1762198488",
+      "hexcode": "#FE799F",
+      "glitter": false
+    },
+    {
+      "name": "Strawberry Cheesecake",
+      "id": "722",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/722.jpg?v=1762198488",
+      "hexcode": "#FE879C",
+      "glitter": false
+    },
+    {
+      "name": "Jiggles",
+      "id": "724",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/724.jpg?v=1762198487",
+      "hexcode": "#FE9390",
+      "glitter": false
+    },
+    {
+      "name": "Sugar Crush",
+      "id": "725",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/sugar-crush-dnd-gel-polish-725.jpg?v=1762198487",
+      "hexcode": "#F5B4AB",
+      "glitter": false
+    },
+    {
+      "name": "Whirly Pop",
+      "id": "726",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/726.jpg?v=1762198486",
+      "hexcode": "#EE9BEB",
+      "glitter": false
+    },
+    {
+      "name": "Pixie",
+      "id": "727",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/dndgel-polish-dnd-727-dnd727-dndpolish-dnd-nails-springnails-pixie-dnd-727-2.jpg?v=1762198485",
+      "hexcode": "#EFB0D9",
+      "glitter": false
+    },
+    {
+      "name": "Purple Rain",
+      "id": "728",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/728-2.jpg?v=1762198484",
+      "hexcode": "#F2B3D1",
+      "glitter": false
+    },
+    {
+      "name": "Ambrosia",
+      "id": "729",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-729-DOT.png?v=1762198484",
+      "hexcode": "#0D1E79",
+      "glitter": false
+    },
+    {
+      "name": "Mixed Berries",
+      "id": "730",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/730.jpg?v=1762198483",
+      "hexcode": "#21134F",
+      "glitter": false
+    },
+    {
+      "name": "Plum",
+      "id": "731",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/731.jpg?v=1762198483",
+      "hexcode": "#5C0D34",
+      "glitter": false
+    },
+    {
+      "name": "Joy",
+      "id": "732",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/732.jpg?v=1762198482",
+      "hexcode": "#80105A",
+      "glitter": false
+    },
+    {
+      "name": "Heartbreak",
+      "id": "733",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/733.jpg?v=1762198482",
+      "hexcode": "#002284",
+      "glitter": false
+    },
+    {
+      "name": "Berry Blue",
+      "id": "734",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-734-DOT.png?v=1762198480",
+      "hexcode": "#1815A2",
+      "glitter": false
+    },
+    {
+      "name": "Cosmopolitan",
+      "id": "735",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/735.jpg?v=1762198480",
+      "hexcode": "#01705A",
+      "glitter": false
+    },
+    {
+      "name": "Watermelon",
+      "id": "736",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/736.jpg?v=1762198479",
+      "hexcode": "#00947C",
+      "glitter": false
+    },
+    {
+      "name": "Crushed Grape",
+      "id": "737",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-737-DOT.png?v=1762198479",
+      "hexcode": "#684EC1",
+      "glitter": false
+    },
+    {
+      "name": "Lollie",
+      "id": "738",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-738-DOT.png?v=1762198478",
+      "hexcode": "#9683B8",
+      "glitter": false
+    },
+    {
+      "name": "Velvet",
+      "id": "739",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/velvet-dnd-gel-739-dndgel-polish-dndnails-dnd739.jpg?v=1762198477",
+      "hexcode": "#AAA9E1",
+      "glitter": false
+    },
+    {
+      "name": "Dazzle",
+      "id": "740",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/740-1.jpg?v=1762198477",
+      "hexcode": "#728DE5",
+      "glitter": false
+    },
+    {
+      "name": "Diamond Eyes",
+      "id": "741",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/741.jpg?v=1762198476",
+      "hexcode": "#0066CB",
+      "glitter": false
+    },
+    {
+      "name": "Minty Mint",
+      "id": "742",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-742-DOT.png?v=1762198476",
+      "hexcode": "#54C4AB",
+      "glitter": false
+    },
+    {
+      "name": "Mike Ike",
+      "id": "743",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/743.jpg?v=1762198475",
+      "hexcode": "#58E481",
+      "glitter": false
+    },
+    {
+      "name": "Caramel Corn",
+      "id": "744",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/744.jpg?v=1762198475",
+      "hexcode": "#F3E965",
+      "glitter": false
+    },
+    {
+      "name": "Honey",
+      "id": "745",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/honey-dnd745-1.jpg?v=1762198473",
+      "hexcode": "#FCD76E",
+      "glitter": false
+    },
+    {
+      "name": "Buttered Corn",
+      "id": "746",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/746.jpg?v=1762198473",
+      "hexcode": "#FDC41D",
+      "glitter": false
+    },
+    {
+      "name": "Aurora Green",
+      "id": "747",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-747-DOT.png?v=1762197942",
+      "hexcode": "#054037",
+      "glitter": false
+    },
+    {
+      "name": "4 Leaf Clover",
+      "id": "748",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-748-DOT.webp?v=1764955072",
+      "hexcode": "#117020",
+      "glitter": false
+    },
+    {
+      "name": "Fudgsicle",
+      "id": "750",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-750-DOT.png?v=1762197939",
+      "hexcode": "#2B0F1C",
+      "glitter": false
+    },
+    {
+      "name": "Cherry Mocha",
+      "id": "751",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-751-DOT.png?v=1762197939",
+      "hexcode": "#440E23",
+      "glitter": false
+    },
+    {
+      "name": "Winter Wine",
+      "id": "752",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/752.jpg?v=1762197939",
+      "hexcode": "#900F1E",
+      "glitter": false
+    },
+    {
+      "name": "Scarlett Dreams",
+      "id": "753",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/753.jpg?v=1762197937",
+      "hexcode": "#810F22",
+      "glitter": false
+    },
+    {
+      "name": "Winter Berry",
+      "id": "754",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/754.jpg?v=1762197937",
+      "hexcode": "#830913",
+      "glitter": false
+    },
+    {
+      "name": "Jinx",
+      "id": "755",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-755-DOT.png?v=1762197936",
+      "hexcode": "#7B0637",
+      "glitter": false
+    },
+    {
+      "name": "Bonfire",
+      "id": "756",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/756.jpg?v=1762197936",
+      "hexcode": "#BE0000",
+      "glitter": false
+    },
+    {
+      "name": "Chili Pepper",
+      "id": "757",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/757.jpg?v=1762197935",
+      "hexcode": "#F60000",
+      "glitter": false
+    },
+    {
+      "name": "Electric Night",
+      "id": "758",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/758.jpg?v=1762197934",
+      "hexcode": "#FE1D3E",
+      "glitter": false
+    },
+    {
+      "name": "Lava",
+      "id": "759",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/759.jpg?v=1762197933",
+      "hexcode": "#FE2E1E",
+      "glitter": false
+    },
+    {
+      "name": "Russet Orange",
+      "id": "760",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/russet-orange-760.jpg?v=1762197933",
+      "hexcode": "#FF4E02",
+      "glitter": false
+    },
+    {
+      "name": "Blue Mist",
+      "id": "761",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/761.jpg?v=1762197932",
+      "hexcode": "#00009D",
+      "glitter": false
+    },
+    {
+      "name": "Midnight Sapphire",
+      "id": "762",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/762-2.jpg?v=1762197931",
+      "hexcode": "#012CAA",
+      "glitter": false
+    },
+    {
+      "name": "Indigo Wishes",
+      "id": "764",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/764.jpg?v=1762197930",
+      "hexcode": "#092076",
+      "glitter": true
+    },
+    {
+      "name": "Iceland",
+      "id": "765",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/765.jpg?v=1762197929",
+      "hexcode": "#041319",
+      "glitter": true
+    },
+    {
+      "name": "Mistletoe Mania",
+      "id": "766",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/766.jpg?v=1762197929",
+      "hexcode": "#0C4137",
+      "glitter": true
+    },
+    {
+      "name": "Sparkling Shine",
+      "id": "767",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/767.jpg?v=1762197910",
+      "hexcode": "#75151C",
+      "glitter": true
+    },
+    {
+      "name": "Metallica Plum",
+      "id": "768",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/768.jpg?v=1765483524",
+      "hexcode": "#581525",
+      "glitter": true
+    },
+    {
+      "name": "Glistening Sky",
+      "id": "769",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/769.jpg?v=1762197928",
+      "hexcode": "#831C2D",
+      "glitter": true
+    },
+    {
+      "name": "Holy Berry",
+      "id": "770",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/770.jpg?v=1762197926",
+      "hexcode": "#66121B",
+      "glitter": true
+    },
+    {
+      "name": "Holiday Pomegranate",
+      "id": "773",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/773.jpg?v=1762197925",
+      "hexcode": "#81162F",
+      "glitter": true
+    },
+    {
+      "name": "Ice Ice Baby",
+      "id": "776",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/776.jpg?v=1762197923",
+      "hexcode": "#DEDDE8",
+      "glitter": true
+    },
+    {
+      "name": "Snow Way!",
+      "id": "779",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/779.jpg?v=1762197922",
+      "hexcode": "#7A8094",
+      "glitter": true
+    },
+    {
+      "name": "Champagne Winter",
+      "id": "780",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/780.jpg?v=1762197921",
+      "hexcode": "#C2A27B",
+      "glitter": true
+    },
+    {
+      "name": "Feelin' Frosty",
+      "id": "782",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-782-DOT.webp?v=1764713025",
+      "hexcode": "#0853A1",
+      "glitter": true
+    },
+    {
+      "name": "Melty Sunshine",
+      "id": "783",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND783.jpg?v=1762198241",
+      "hexcode": "#EAEB01",
+      "glitter": false
+    },
+    {
+      "name": "Voodoo",
+      "id": "785",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND785_Voo_Doo.png?v=1762198240",
+      "hexcode": "#BFE5BC",
+      "glitter": false
+    },
+    {
+      "name": "Sour Apple",
+      "id": "786",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND786.jpg?v=1762198239",
+      "hexcode": "#9BDE88",
+      "glitter": false
+    },
+    {
+      "name": "Carousel",
+      "id": "787",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND787.jpg?v=1762198239",
+      "hexcode": "#79CBB6",
+      "glitter": false
+    },
+    {
+      "name": "Super bounce",
+      "id": "789",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND789.jpg?v=1762198237",
+      "hexcode": "#00820C",
+      "glitter": false
+    },
+    {
+      "name": "Divine Green",
+      "id": "790",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND790.jpg?v=1762198236",
+      "hexcode": "#026826",
+      "glitter": false
+    },
+    {
+      "name": "Teal in Fine",
+      "id": "791",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND791.jpg?v=1762198236",
+      "hexcode": "#017069",
+      "glitter": false
+    },
+    {
+      "name": "Bubbles",
+      "id": "792",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND792.jpg?v=1762198235",
+      "hexcode": "#5CA6C1",
+      "glitter": false
+    },
+    {
+      "name": "Seaside",
+      "id": "793",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND793.jpg?v=1762198235",
+      "hexcode": "#0173B1",
+      "glitter": false
+    },
+    {
+      "name": "Rock n Blue",
+      "id": "794",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND794dot-Rock-N-Bluejpg.jpg?v=1762198218",
+      "hexcode": "#3562A6",
+      "glitter": false
+    },
+    {
+      "name": "Super Nova",
+      "id": "795",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-795-DOT.png?v=1762198218",
+      "hexcode": "#003299",
+      "glitter": false
+    },
+    {
+      "name": "Roll the Dice",
+      "id": "796",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND796.jpg?v=1762198233",
+      "hexcode": "#5766CD",
+      "glitter": false
+    },
+    {
+      "name": "Pebble Cloud",
+      "id": "797",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND797.jpg?v=1762198233",
+      "hexcode": "#977BC6",
+      "glitter": false
+    },
+    {
+      "name": "Twister",
+      "id": "798",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND798.jpg?v=1762198232",
+      "hexcode": "#B83F8F",
+      "glitter": false
+    },
+    {
+      "name": "Queen of Hearts",
+      "id": "799",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND799.jpg?v=1762198232",
+      "hexcode": "#CA1617",
+      "glitter": false
+    },
+    {
+      "name": "Blossom",
+      "id": "801",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND801.jpg?v=1762198231",
+      "hexcode": "#CC2431",
+      "glitter": false
+    },
+    {
+      "name": "Honeymoon",
+      "id": "802",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND802.jpg?v=1762198230",
+      "hexcode": "#EE8C65",
+      "glitter": false
+    },
+    {
+      "name": "Tangerine Dream",
+      "id": "803",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND803.jpg?v=1762198229",
+      "hexcode": "#FE9401",
+      "glitter": false
+    },
+    {
+      "name": "Let's Tango",
+      "id": "804",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND804.jpg?v=1762198229",
+      "hexcode": "#FE6F3B",
+      "glitter": false
+    },
+    {
+      "name": "Peaches n Cream",
+      "id": "805",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND805.jpg?v=1762198228",
+      "hexcode": "#FE6848",
+      "glitter": false
+    },
+    {
+      "name": "Pink Matter",
+      "id": "806",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND806.jpg?v=1762198228",
+      "hexcode": "#F08491",
+      "glitter": false
+    },
+    {
+      "name": "Cotton Candy",
+      "id": "807",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND807.jpg?v=1762198226",
+      "hexcode": "#EFC1CB",
+      "glitter": false
+    },
+    {
+      "name": "Glowing Daisy",
+      "id": "808",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND808.jpg?v=1762198226",
+      "hexcode": "#DF6FB0",
+      "glitter": false
+    },
+    {
+      "name": "Soulflower",
+      "id": "809",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND809.jpg?v=1762198225",
+      "hexcode": "#CE3D7A",
+      "glitter": false
+    },
+    {
+      "name": "Sunkissed",
+      "id": "810",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-810-DOT.png?v=1762198225",
+      "hexcode": "#F76C72",
+      "glitter": false
+    },
+    {
+      "name": "Guava",
+      "id": "811",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND811.jpg?v=1762198224",
+      "hexcode": "#FE624E",
+      "glitter": false
+    },
+    {
+      "name": "Sweet Tooth",
+      "id": "812",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND812.jpg?v=1762198224",
+      "hexcode": "#F94361",
+      "glitter": false
+    },
+    {
+      "name": "Sour Adventure",
+      "id": "813",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND813.jpg?v=1762198222",
+      "hexcode": "#E62E51",
+      "glitter": false
+    },
+    {
+      "name": "Speed Dial",
+      "id": "814",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-814-DOT.png?v=1762198222",
+      "hexcode": "#FF3977",
+      "glitter": false
+    },
+    {
+      "name": "Tropicana Daze",
+      "id": "815",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/files/DND-815-DOT.png?v=1762198221",
+      "hexcode": "#F81B83",
+      "glitter": false
+    },
+    {
+      "name": "Snowcone",
+      "id": "816",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND816.jpg?v=1762198221",
+      "hexcode": "#C91A5C",
+      "glitter": false
+    },
+    {
+      "name": "Circus Chic",
+      "id": "817",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND817.jpg?v=1762198220",
+      "hexcode": "#E6244C",
+      "glitter": false
+    },
+    {
+      "name": "Popsicle",
+      "id": "818",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND818.jpg?v=1762198219",
+      "hexcode": "#F2330F",
+      "glitter": false
+    },
+    {
+      "name": "Guilty Pleasure",
+      "id": "819",
+      "brand": "DND",
+      "image_url": "https://www.dndgel.com/cdn/shop/products/DND819.jpg?v=1762198218",
+      "hexcode": "#D34D1E",
+      "glitter": false
+    }
+  ]
+}
