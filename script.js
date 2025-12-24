@@ -57,11 +57,100 @@ async function loadColors() {
 
 // Store liked colors
 let likedColors = [];
+let allColors = []; // Store all colors for search functionality
 let showingInfoSquare = null;
 let autoScrollInterval = null;
 let autoScrollSpeed = 0.15; // Very slow pixels per frame
 let mainViewAutoScrollId = null;
 let likedViewAutoScrollId = null;
+let isSearchActive = false;
+
+// Fuzzy search function
+function fuzzySearch(searchTerm, text) {
+    if (!searchTerm || !text) return { match: false, score: 0 };
+    
+    const search = searchTerm.toLowerCase();
+    const target = text.toLowerCase();
+    
+    // Exact match gets highest score
+    if (target === search) {
+        return { match: true, score: 1000 };
+    }
+    
+    // Substring match gets high score
+    if (target.includes(search)) {
+        const position = target.indexOf(search);
+        return { match: true, score: 500 - position }; // Earlier matches score higher
+    }
+    
+    // Fuzzy match: check if all characters appear in order
+    let searchIndex = 0;
+    let lastMatchIndex = -1;
+    let consecutiveMatches = 0;
+    let totalDistance = 0;
+    
+    for (let i = 0; i < target.length && searchIndex < search.length; i++) {
+        if (target[i] === search[searchIndex]) {
+            if (lastMatchIndex === -1 || i === lastMatchIndex + 1) {
+                consecutiveMatches++;
+            } else {
+                totalDistance += (i - lastMatchIndex - 1);
+            }
+            lastMatchIndex = i;
+            searchIndex++;
+        }
+    }
+    
+    // If all characters were found in order
+    if (searchIndex === search.length) {
+        // Score based on how close together the matches are
+        const score = 100 + consecutiveMatches * 10 - totalDistance;
+        return { match: true, score: Math.max(1, score) };
+    }
+    
+    return { match: false, score: 0 };
+}
+
+// Search colors with fuzzy matching
+function searchColors(searchTerm) {
+    if (!searchTerm || searchTerm.trim().length === 0) {
+        return allColors;
+    }
+    
+    const results = allColors.map(color => {
+        const name = color.name || '';
+        const brand = color.brand || '';
+        const id = color.id || '';
+        const hexcode = (color.hexcode || '').replace('#', '');
+        
+        // Get fuzzy match scores for each field
+        const nameMatch = fuzzySearch(searchTerm, name);
+        const brandMatch = fuzzySearch(searchTerm, brand);
+        const idMatch = fuzzySearch(searchTerm, id);
+        const hexcodeMatch = fuzzySearch(searchTerm, hexcode);
+        
+        // Get the best match score
+        const bestScore = Math.max(
+            nameMatch.score,
+            brandMatch.score,
+            idMatch.score,
+            hexcodeMatch.score
+        );
+        
+        // Check if any field matches
+        const matches = nameMatch.match || brandMatch.match || idMatch.match || hexcodeMatch.match;
+        
+        return {
+            color: color,
+            score: bestScore,
+            matches: matches
+        };
+    }).filter(result => result.matches)
+      .sort((a, b) => b.score - a.score) // Sort by score descending
+      .map(result => result.color); // Extract just the colors
+    
+    return results;
+}
 
 // Save liked colors to localStorage
 function saveLikedColors() {
@@ -403,6 +492,11 @@ function populateColumns(colors, containerSelector = '#main-view') {
         console.error('No columns found!');
         return;
     }
+    
+    // Clear existing content from all columns
+    columns.forEach(col => {
+        col.innerHTML = '';
+    });
     
     if (colors.length === 0) {
         console.warn('No colors to display!');
@@ -840,6 +934,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     
     // Load colors and populate columns
     const colors = await loadColors();
+    allColors = colors; // Store all colors globally
     populateColumns(colors);
     
     // Initialize scroll handlers for main view
@@ -934,13 +1029,119 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     
     // Action buttons functionality
-    const actionButtons = document.querySelectorAll('.action-button');
-    actionButtons.forEach((button, index) => {
-        button.addEventListener('click', () => {
-            console.log('Action button', index + 1, 'clicked');
-            // Add your action button functionality here
+    const filterButton = document.querySelector('[data-action="filter"]');
+    const searchButton = document.querySelector('[data-action="search"]');
+    const settingsButton = document.querySelector('[data-action="settings"]');
+    const actionButtonsContainer = document.querySelector('.action-buttons-container');
+    
+    // Search functionality
+    if (searchButton) {
+        searchButton.addEventListener('click', () => {
+            if (!isSearchActive) {
+                activateSearch();
+            }
         });
-    });
+    }
+    
+    function activateSearch() {
+        isSearchActive = true;
+        
+        // Hide filter and settings buttons
+        if (filterButton) filterButton.style.display = 'none';
+        if (settingsButton) settingsButton.style.display = 'none';
+        
+        // Get liked bar width for search input (will be defined later in DOMContentLoaded)
+        const likedBarForSearch = document.getElementById('liked-colors-bar');
+        const likedBarWidth = likedBarForSearch ? likedBarForSearch.offsetWidth : 1200;
+        const maxWidth = Math.min(likedBarWidth, 1200);
+        
+        // Create search input
+        const searchInput = document.createElement('input');
+        searchInput.type = 'text';
+        searchInput.className = 'search-input';
+        searchInput.placeholder = 'Search colors...';
+        searchInput.style.width = '0px';
+        searchInput.style.opacity = '0';
+        
+        // Create back arrow button
+        const backButton = document.createElement('button');
+        backButton.className = 'search-back-button';
+        backButton.innerHTML = '<span class="material-icons">arrow_back</span>';
+        backButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            deactivateSearch();
+        });
+        
+        // Create clear button (X)
+        const clearButton = document.createElement('button');
+        clearButton.className = 'search-clear-button';
+        clearButton.innerHTML = '<span class="material-icons">close</span>';
+        clearButton.style.display = 'none';
+        clearButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            searchInput.value = '';
+            clearButton.style.display = 'none';
+            // Reset to show all colors
+            populateColumns(allColors);
+        });
+        
+        // Replace search button content
+        searchButton.innerHTML = '';
+        searchButton.appendChild(backButton);
+        searchButton.appendChild(searchInput);
+        searchButton.appendChild(clearButton);
+        searchButton.classList.add('search-active');
+        
+        // Animate search input expansion
+        setTimeout(() => {
+            searchInput.style.width = `${maxWidth}px`;
+            searchInput.style.opacity = '1';
+            searchInput.focus();
+        }, 10);
+        
+        // Search functionality with fuzzy matching
+        searchInput.addEventListener('input', (e) => {
+            const searchTerm = e.target.value.trim();
+            
+            if (searchTerm.length > 0) {
+                clearButton.style.display = 'flex';
+                
+                // Use fuzzy search to filter and sort colors
+                const filteredColors = searchColors(searchTerm);
+                
+                // Re-populate columns with filtered colors (sorted by relevance)
+                populateColumns(filteredColors);
+            } else {
+                clearButton.style.display = 'none';
+                // Show all colors
+                populateColumns(allColors);
+            }
+        });
+        
+        // Close search on Escape key (optional - user can still use back button)
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                deactivateSearch();
+            }
+        });
+        
+        // Don't close search when clicking outside - keep search session open
+    }
+    
+    function deactivateSearch() {
+        isSearchActive = false;
+        
+        // Show filter and settings buttons
+        if (filterButton) filterButton.style.display = 'flex';
+        if (settingsButton) settingsButton.style.display = 'flex';
+        
+        // Reset search button
+        searchButton.innerHTML = '<span class="material-icons">search</span>';
+        searchButton.classList.remove('search-active');
+        
+        // Show all colors again
+        populateColumns(allColors);
+    }
     
     // Drag handle functionality to expand liked bar
     const dragHandle = document.querySelector('.drag-handle');
