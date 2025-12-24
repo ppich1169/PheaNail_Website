@@ -335,7 +335,7 @@ html, body {
     border-radius: 0.5rem 0.5rem 0 0;
     transition: opacity 0.3s ease, visibility 0.3s ease;
     overflow: hidden;
-    max-height: 10vh; /* Default height */
+    max-height: 80vh; /* Default height */
 }
 
 .liked-colors-bar.expanded {
@@ -1003,7 +1003,8 @@ html, body {
     max-width: 600px;
     margin: 0 auto;
     padding: 2rem 1rem;
-    padding-top: 100px; /* Account for header */
+    padding-top: 10vh; /* Account for header */
+    padding-bottom: 10vh;
 }
 
 .settings-title {
