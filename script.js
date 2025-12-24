@@ -23,7 +23,10 @@ async function loadColors() {
     try {
         console.log('Fetching JSON from:', jsonPath);
         console.log('Current location:', window.location.href);
-        const response = await fetch(jsonPath);
+        // Add cache-busting parameter to ensure fresh data
+        const cacheBuster = `t=${Date.now()}`;
+        const urlWithCache = jsonPath + (jsonPath.includes('?') ? '&' : '?') + cacheBuster;
+        const response = await fetch(urlWithCache);
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
         }
@@ -274,7 +277,11 @@ function createColorSquare(color, isLikedView = false) {
     // Store color data on the element
     square.colorData = color;
     
-    if (color.glitter === true) {
+    // Explicitly check for glitter === true (boolean true only)
+    // Handle cases where glitter might be undefined, null, false, or string values
+    const isGlitter = color.glitter === true && typeof color.glitter === 'boolean';
+    
+    if (isGlitter) {
         // For glitter colors, use the local downloaded image with 60% zoom
         const localImagePath = getLocalGlitterImagePath(color);
         square.style.backgroundImage = `url(${localImagePath})`;
@@ -513,7 +520,10 @@ function updateLikedColorsBar() {
             const color = latestColors[index];
             updatedSlot.classList.add('filled');
             
-            if (color.glitter === true) {
+            // Explicitly check for glitter === true (boolean true only)
+            const isGlitter = color.glitter === true && typeof color.glitter === 'boolean';
+            
+            if (isGlitter) {
                 // Use local image for glitter colors
                 const localImagePath = getLocalGlitterImagePath(color);
                 updatedSlot.style.backgroundImage = `url(${localImagePath})`;
@@ -1476,7 +1486,10 @@ document.addEventListener('DOMContentLoaded', async () => {
             gridItem.className = 'grid-color-item';
             gridItem.dataset.colorIndex = index;
             
-            if (color.glitter === true) {
+            // Explicitly check for glitter === true (boolean true only)
+            const isGlitter = color.glitter === true && typeof color.glitter === 'boolean';
+            
+            if (isGlitter) {
                 // Use local image for glitter colors
                 const localImagePath = getLocalGlitterImagePath(color);
                 gridItem.style.backgroundImage = `url(${localImagePath})`;
