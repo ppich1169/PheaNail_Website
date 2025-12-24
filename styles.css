@@ -76,8 +76,8 @@ html, body {
 }
 
 .action-button {
-    width: 20vw;
-    height: 20vw;
+    width: 5vw;
+    height: 5vw;
     background-color: #fff;
     border: none;
     border-radius: 0.5rem;
@@ -432,8 +432,8 @@ html, body {
 /* Scroll Items */
 .scroll-item {
     flex: 0 0 auto;
-    width: 70vw;
-    height: 70vw;
+    width: 30vw;
+    height: 30vw;
     max-width: 100%;
     aspect-ratio: 1;
     background: #ccc;
