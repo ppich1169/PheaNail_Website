@@ -66,8 +66,7 @@ let likedViewAutoScrollId = null;
 // Calculate and create dynamic slots based on screen size
 function createDynamicSlots() {
     const container = document.querySelector('.liked-slots-container');
-    const arrow = document.querySelector('.nav-arrow');
-    if (!container || !arrow) return;
+    if (!container) return;
     
     // Create a test slot to measure actual size
     const testSlot = document.createElement('div');
@@ -84,12 +83,11 @@ function createDynamicSlots() {
         // Calculate available width
         const bar = container.parentElement;
         const barWidth = bar.offsetWidth;
-        const arrowWidth = arrow.offsetWidth;
-        const containerPadding = parseFloat(window.getComputedStyle(container).paddingRight) || 0;
+        const containerPadding = parseFloat(window.getComputedStyle(container).paddingLeft) + parseFloat(window.getComputedStyle(container).paddingRight) || 0;
         const barPadding = parseFloat(window.getComputedStyle(bar).paddingLeft) + parseFloat(window.getComputedStyle(bar).paddingRight);
         
-        // Available width for slots (from left edge to arrow)
-        const availableWidth = barWidth - arrowWidth - containerPadding - barPadding - 20; // Extra margin
+        // Available width for slots (full width minus padding)
+        const availableWidth = barWidth - containerPadding - barPadding;
         
         // Calculate how many slots can fit
         // Formula: availableWidth = (numSlots * slotSize) + ((numSlots - 1) * gapSize)
@@ -103,7 +101,7 @@ function createDynamicSlots() {
         container.innerHTML = '';
         
         // Create slots (minimum 3, maximum based on calculation)
-        const slotsToCreate = Math.max(3, Math.min(numSlots, 20)); // Cap at 20 for very large screens
+        const slotsToCreate = Math.max(3, Math.min(numSlots, 30)); // Increased cap since we have full width
         
         for (let i = 0; i < slotsToCreate; i++) {
             const slot = document.createElement('div');
@@ -282,27 +280,58 @@ function toggleLikeColor(color, square) {
 function updateLikedColorsBar() {
     const slots = document.querySelectorAll('.liked-slot');
     slots.forEach((slot, index) => {
+        // Remove existing click handlers
+        const newSlot = slot.cloneNode(true);
+        slot.parentNode.replaceChild(newSlot, slot);
+        const updatedSlot = newSlot;
+        
         if (index < likedColors.length) {
             const color = likedColors[index];
-            slot.classList.add('filled');
+            updatedSlot.classList.add('filled');
             
             if (color.glitter) {
-                slot.style.backgroundImage = `url(${color.image_url})`;
-                slot.style.backgroundSize = '166.67%';
-                slot.style.backgroundPosition = 'center';
-                slot.style.backgroundRepeat = 'no-repeat';
-                slot.style.backgroundColor = color.hexcode;
+                updatedSlot.style.backgroundImage = `url(${color.image_url})`;
+                updatedSlot.style.backgroundSize = '166.67%';
+                updatedSlot.style.backgroundPosition = 'center';
+                updatedSlot.style.backgroundRepeat = 'no-repeat';
+                updatedSlot.style.backgroundColor = color.hexcode;
             } else {
-                slot.style.backgroundColor = color.hexcode;
-                slot.style.backgroundImage = 'none';
+                updatedSlot.style.backgroundColor = color.hexcode;
+                updatedSlot.style.backgroundImage = 'none';
             }
             
-            slot.title = `${color.name} (${color.brand})`;
+            updatedSlot.title = `${color.name} (${color.brand})`;
+            
+            // Add double-click handler to remove from liked
+            updatedSlot.addEventListener('dblclick', (e) => {
+                e.stopPropagation();
+                toggleLikeColor(color, updatedSlot);
+            });
+            
+            // Add click handler to show name
+            updatedSlot.addEventListener('click', () => {
+                // Remove any existing name display
+                const existingName = document.querySelector('.color-name-display');
+                if (existingName) {
+                    existingName.remove();
+                }
+                
+                // Create and show name
+                const nameDisplay = document.createElement('div');
+                nameDisplay.className = 'color-name-display';
+                nameDisplay.textContent = `${color.name} - ${color.brand} (${color.id})`;
+                document.body.appendChild(nameDisplay);
+                
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    nameDisplay.remove();
+                }, 3000);
+            });
         } else {
-            slot.classList.remove('filled');
-            slot.style.backgroundColor = '#f5f5f5';
-            slot.style.backgroundImage = 'none';
-            slot.title = '';
+            updatedSlot.classList.remove('filled');
+            updatedSlot.style.backgroundColor = '#f5f5f5';
+            updatedSlot.style.backgroundImage = 'none';
+            updatedSlot.title = '';
         }
     });
 }
@@ -887,16 +916,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         }, 100);
     }
     
-    if (navArrow) {
-        navArrow.addEventListener('click', () => {
-            if (!isLikedViewActive) {
-                switchToLikedView();
-            } else {
-                switchToMainView();
-            }
-        });
-    }
-    
     if (backButton) {
         backButton.addEventListener('click', () => {
             switchToMainView();
@@ -911,5 +930,240 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Add your action button functionality here
         });
     });
+    
+    // Drag handle functionality to expand liked bar
+    const dragHandle = document.querySelector('.drag-handle');
+    const likedBar = document.getElementById('liked-colors-bar');
+    const gridContainer = document.getElementById('liked-colors-grid-container');
+    let isDragging = false;
+    let startY = 0;
+    let dragDistance = 0;
+    let hasMoved = false;
+    
+    function populateGridView() {
+        if (!gridContainer || !likedBar) return;
+        
+        gridContainer.innerHTML = '';
+        
+        // Calculate how many rows and columns fit in the expanded view (250px boxes)
+        const containerHeight = likedBar.offsetHeight - 100; // Account for padding and drag handle
+        const containerWidth = likedBar.offsetWidth - 60; // Account for padding
+        const itemSize = 250; // User set this size
+        const gap = 12; // 0.75rem = 12px
+        const rowsPerView = Math.max(1, Math.floor((containerHeight + gap) / (itemSize + gap)));
+        const colsPerView = Math.max(1, Math.floor((containerWidth + gap) / (itemSize + gap)));
+        
+        // Show ALL liked colors (full history, not limited to maxSlots)
+        const totalLikedColors = likedColors.length;
+        
+        // Calculate how many rows we need to show all colors (vertical scrolling)
+        // Always show at least rowsPerView rows, but more if needed for all colors
+        const minRowsNeeded = Math.ceil(totalLikedColors / colsPerView);
+        const totalRows = Math.max(rowsPerView, minRowsNeeded);
+        const totalCols = colsPerView;
+        
+        // Calculate total slots in the entire grid (all rows)
+        const totalSlots = totalRows * totalCols;
+        
+        // Create grid items for all liked colors (show full history)
+        likedColors.forEach((color, index) => {
+            const gridItem = document.createElement('div');
+            gridItem.className = 'grid-color-item';
+            gridItem.dataset.colorIndex = index;
+            
+            if (color.glitter) {
+                gridItem.style.backgroundImage = `url(${color.image_url})`;
+                gridItem.style.backgroundSize = '166.67%';
+                gridItem.style.backgroundPosition = 'center';
+                gridItem.style.backgroundRepeat = 'no-repeat';
+                gridItem.style.backgroundColor = color.hexcode;
+            } else {
+                gridItem.style.backgroundColor = color.hexcode;
+            }
+            
+            gridItem.title = `${color.name} (${color.brand})`;
+            
+            // Add double-click handler to remove from liked
+            gridItem.addEventListener('dblclick', (e) => {
+                e.stopPropagation();
+                // Find the color in likedColors and remove it
+                const colorIndex = likedColors.findIndex(c => c.id === color.id);
+                if (colorIndex !== -1) {
+                    likedColors.splice(colorIndex, 1);
+                    // Update UI
+                    updateLikedColorsBar();
+                    populateGridView();
+                    // Update all squares with this color in main view
+                    const allSquares = document.querySelectorAll(`[data-color-id="${color.id}"]`);
+                    allSquares.forEach(sq => sq.classList.remove('liked'));
+                }
+            });
+            
+            // Add click handler to show name
+            gridItem.addEventListener('click', (e) => {
+                // Remove any existing name display
+                const existingName = document.querySelector('.color-name-display');
+                if (existingName) {
+                    existingName.remove();
+                }
+                
+                // Create and show name
+                const nameDisplay = document.createElement('div');
+                nameDisplay.className = 'color-name-display';
+                nameDisplay.textContent = `${color.name} - ${color.brand} (${color.id})`;
+                document.body.appendChild(nameDisplay);
+                
+                // Remove after 3 seconds
+                setTimeout(() => {
+                    nameDisplay.remove();
+                }, 3000);
+            });
+            
+            gridContainer.appendChild(gridItem);
+        });
+        
+        // Fill ALL remaining slots in the entire grid with empty squares (dotted borders)
+        // This shows the full grid structure with empty slots
+        const emptySlotsNeeded = Math.max(0, totalSlots - totalLikedColors);
+        for (let i = 0; i < emptySlotsNeeded; i++) {
+            const emptySlot = document.createElement('div');
+            emptySlot.className = 'grid-color-item empty-slot';
+            gridContainer.appendChild(emptySlot);
+        }
+        
+        // Set grid template to enable vertical scrolling with 250px boxes
+        gridContainer.style.gridTemplateColumns = `repeat(${totalCols}, ${itemSize}px)`;
+        gridContainer.style.gridTemplateRows = `repeat(${totalRows}, ${itemSize}px)`;
+        
+        // Start vertical auto-scroll
+        setTimeout(() => {
+            startVerticalScroll();
+        }, 100);
+    }
+    
+    // Vertical auto-scroll for grid
+    let verticalScrollId = null;
+    function startVerticalScroll() {
+        if (!gridContainer) return;
+        
+        // Stop any existing scroll
+        if (verticalScrollId) {
+            cancelAnimationFrame(verticalScrollId);
+        }
+        
+        let scrollPosition = 0;
+        const scrollSpeed = 0.3; // pixels per frame
+        
+        function scroll() {
+            if (!gridContainer || !likedBar.classList.contains('expanded')) {
+                verticalScrollId = null;
+                return;
+            }
+            
+            const maxScroll = gridContainer.scrollHeight - gridContainer.clientHeight;
+            
+            if (maxScroll > 0) {
+                scrollPosition += scrollSpeed;
+                
+                // Loop back to start when reaching the end
+                if (scrollPosition >= maxScroll) {
+                    scrollPosition = 0;
+                }
+                
+                gridContainer.scrollTop = scrollPosition;
+            }
+            
+            verticalScrollId = requestAnimationFrame(scroll);
+        }
+        
+        verticalScrollId = requestAnimationFrame(scroll);
+    }
+    
+    function stopVerticalScroll() {
+        if (verticalScrollId) {
+            cancelAnimationFrame(verticalScrollId);
+            verticalScrollId = null;
+        }
+    }
+    
+    if (dragHandle && likedBar) {
+        dragHandle.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            hasMoved = false;
+            dragDistance = 0;
+            startY = e.clientY;
+            e.preventDefault();
+        });
+        
+        dragHandle.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            hasMoved = false;
+            dragDistance = 0;
+            startY = e.touches[0].clientY;
+            e.preventDefault();
+        });
+        
+        document.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            
+            const deltaY = startY - e.clientY; // Positive when dragging up
+            dragDistance += Math.abs(deltaY);
+            if (Math.abs(deltaY) > 2) hasMoved = true;
+            
+            // If dragging up, expand with animation
+            if (deltaY > 10 && !likedBar.classList.contains('expanded')) {
+                likedBar.classList.add('expanded');
+                populateGridView();
+            }
+            // If dragging down from expanded, collapse
+            else if (deltaY < -10 && likedBar.classList.contains('expanded')) {
+                likedBar.classList.remove('expanded');
+                stopVerticalScroll();
+            }
+        });
+        
+        document.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            
+            const deltaY = startY - e.touches[0].clientY; // Positive when dragging up
+            dragDistance += Math.abs(deltaY);
+            if (Math.abs(deltaY) > 2) hasMoved = true;
+            
+            // If dragging up, expand with animation
+            if (deltaY > 10 && !likedBar.classList.contains('expanded')) {
+                likedBar.classList.add('expanded');
+                populateGridView();
+            }
+            // If dragging down from expanded, collapse
+            else if (deltaY < -10 && likedBar.classList.contains('expanded')) {
+                likedBar.classList.remove('expanded');
+                stopVerticalScroll();
+            }
+        });
+        
+        document.addEventListener('mouseup', () => {
+            isDragging = false;
+        });
+        
+        document.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+        
+        // Also allow click to toggle (only if not dragged)
+        dragHandle.addEventListener('click', (e) => {
+            // Only toggle if it was a click, not a drag
+            if (!hasMoved && dragDistance < 5) {
+                if (likedBar.classList.contains('expanded')) {
+                    likedBar.classList.remove('expanded');
+                    stopVerticalScroll();
+                } else {
+                    likedBar.classList.add('expanded');
+                    populateGridView();
+                }
+            }
+            hasMoved = false;
+            dragDistance = 0;
+        });
+    }
 });
 
