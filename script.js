@@ -63,6 +63,29 @@ let autoScrollSpeed = 0.15; // Very slow pixels per frame
 let mainViewAutoScrollId = null;
 let likedViewAutoScrollId = null;
 
+// Save liked colors to localStorage
+function saveLikedColors() {
+    try {
+        localStorage.setItem('likedColors', JSON.stringify(likedColors));
+    } catch (error) {
+        console.error('Error saving liked colors:', error);
+    }
+}
+
+// Load liked colors from localStorage
+function loadLikedColors() {
+    try {
+        const saved = localStorage.getItem('likedColors');
+        if (saved) {
+            likedColors = JSON.parse(saved);
+            return true;
+        }
+    } catch (error) {
+        console.error('Error loading liked colors:', error);
+    }
+    return false;
+}
+
 // Calculate and create dynamic slots based on screen size
 function createDynamicSlots() {
     const container = document.querySelector('.liked-slots-container');
@@ -231,62 +254,92 @@ function createColorSquare(color, isLikedView = false) {
 // Toggle like status of a color
 function toggleLikeColor(color, square) {
     const index = likedColors.findIndex(c => c.id === color.id);
-    const maxSlots = document.querySelectorAll('.liked-slot').length;
     
     if (index === -1) {
-        // Like the color
-        if (likedColors.length < maxSlots) {
-            likedColors.push(color);
-            square.classList.add('liked');
-            updateLikedColorsBar();
-            
-            // Update all squares with this color in main view
-            const allSquares = document.querySelectorAll(`[data-color-id="${color.id}"]`);
-            allSquares.forEach(sq => sq.classList.add('liked'));
-        } else {
-            // Replace the oldest liked color
-            const oldestColor = likedColors.shift();
-            const oldestSquare = document.querySelector(`[data-color-id="${oldestColor.id}"]`);
-            if (oldestSquare) {
-                oldestSquare.classList.remove('liked');
-            }
-            likedColors.push(color);
-            square.classList.add('liked');
-            updateLikedColorsBar();
-            
-            // Update all squares with this color in main view
-            const allSquares = document.querySelectorAll(`[data-color-id="${color.id}"]`);
-            allSquares.forEach(sq => sq.classList.add('liked'));
+        // Like the color - add to the end (most recent)
+        likedColors.push(color);
+        square.classList.add('liked');
+        
+        // Ensure heart icon exists (it might have been removed when unliked)
+        let heartIcon = square.querySelector('.heart-icon');
+        if (!heartIcon) {
+            heartIcon = document.createElement('div');
+            heartIcon.className = 'heart-icon';
+            heartIcon.innerHTML = '♥';
+            square.appendChild(heartIcon);
         }
-    } else {
-        // Unlike the color
-        likedColors.splice(index, 1);
-        square.classList.remove('liked');
+        
+        saveLikedColors(); // Save to localStorage
         updateLikedColorsBar();
         
         // Update all squares with this color in main view
         const allSquares = document.querySelectorAll(`[data-color-id="${color.id}"]`);
-        allSquares.forEach(sq => sq.classList.remove('liked'));
+        allSquares.forEach(sq => {
+            sq.classList.add('liked');
+            // Ensure heart icon exists
+            let heart = sq.querySelector('.heart-icon');
+            if (!heart) {
+                heart = document.createElement('div');
+                heart.className = 'heart-icon';
+                heart.innerHTML = '♥';
+                sq.appendChild(heart);
+            }
+        });
+    } else {
+        // Unlike the color
+        likedColors.splice(index, 1);
+        square.classList.remove('liked');
+        
+        // Remove heart icon from this square
+        const heartIcon = square.querySelector('.heart-icon');
+        if (heartIcon) {
+            heartIcon.remove();
+        }
+        
+        saveLikedColors(); // Save to localStorage
+        updateLikedColorsBar();
+        
+        // Update all squares with this color in main view
+        const allSquares = document.querySelectorAll(`[data-color-id="${color.id}"]`);
+        allSquares.forEach(sq => {
+            sq.classList.remove('liked');
+            // Remove heart icon from all squares with this color
+            const heart = sq.querySelector('.heart-icon');
+            if (heart) {
+                heart.remove();
+            }
+        });
         
         // If we're in liked view, refresh it
         const likedView = document.getElementById('liked-view');
         if (likedView && likedView.style.display !== 'none') {
             populateLikedView(); // This will restart auto-scroll
         }
+        
+        // Refresh expanded grid if open
+        const likedBar = document.getElementById('liked-colors-bar');
+        if (likedBar && likedBar.classList.contains('expanded')) {
+            populateGridView();
+        }
     }
 }
 
-// Update the liked colors bar
+// Update the liked colors bar - show only the latest colors
 function updateLikedColorsBar() {
     const slots = document.querySelectorAll('.liked-slot');
+    const maxSlots = slots.length;
+    
+    // Get only the latest colors (most recently liked)
+    const latestColors = likedColors.slice(-maxSlots);
+    
     slots.forEach((slot, index) => {
         // Remove existing click handlers
         const newSlot = slot.cloneNode(true);
         slot.parentNode.replaceChild(newSlot, slot);
         const updatedSlot = newSlot;
         
-        if (index < likedColors.length) {
-            const color = likedColors[index];
+        if (index < latestColors.length) {
+            const color = latestColors[index];
             updatedSlot.classList.add('filled');
             
             if (color.glitter) {
@@ -782,6 +835,9 @@ function initializeScrollHandlers(viewSelector) {
 
 // Smooth vertical scrolling with synchronized columns
 document.addEventListener('DOMContentLoaded', async () => {
+    // Load saved liked colors from localStorage
+    loadLikedColors();
+    
     // Load colors and populate columns
     const colors = await loadColors();
     populateColumns(colors);
@@ -828,7 +884,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     
     // Initialize liked colors bar with dynamic slots (wait for layout)
     setTimeout(() => {
-        createDynamicSlots();
+        createDynamicSlots(); // This already calls updateLikedColorsBar()
     }, 100);
     window.addEventListener('resize', handleResize);
     
@@ -938,6 +994,12 @@ document.addEventListener('DOMContentLoaded', async () => {
             
             gridItem.title = `${color.name} (${color.brand})`;
             
+            // Add heart icon to top-left
+            const heartIcon = document.createElement('div');
+            heartIcon.className = 'heart-icon expanded-grid-heart';
+            heartIcon.innerHTML = '♥';
+            gridItem.appendChild(heartIcon);
+            
             // Add double-click handler to remove from liked
             gridItem.addEventListener('dblclick', (e) => {
                 e.stopPropagation();
@@ -945,6 +1007,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 const colorIndex = likedColors.findIndex(c => c.id === color.id);
                 if (colorIndex !== -1) {
                     likedColors.splice(colorIndex, 1);
+                    saveLikedColors(); // Save to localStorage
                     // Update UI
                     updateLikedColorsBar();
                     populateGridView();
@@ -990,10 +1053,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         gridContainer.style.gridTemplateColumns = `repeat(${totalCols}, ${itemSize}px)`;
         gridContainer.style.gridTemplateRows = `repeat(${totalRows}, ${itemSize}px)`;
         
-        // Start vertical auto-scroll
-        setTimeout(() => {
-            startVerticalScroll();
-        }, 100);
+        // Don't auto-scroll - let user scroll manually
     }
     
     // Vertical auto-scroll for grid

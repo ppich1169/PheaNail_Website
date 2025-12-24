@@ -85,6 +85,16 @@ html, body {
     transition: all 0.3s ease;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    padding: 0;
+}
+
+.action-button .material-icons {
+    font-size: 2.5vw;
+    color: #333;
 }
 
 .action-button:hover {
@@ -432,8 +442,8 @@ html, body {
 /* Scroll Items */
 .scroll-item {
     flex: 0 0 auto;
-    width: 30vw;
-    height: 30vw;
+    width: 20vw;
+    height: 20vw;
     max-width: 100%;
     aspect-ratio: 1;
     background: #ccc;
@@ -465,6 +475,20 @@ html, body {
     z-index: 20;
     pointer-events: none;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Heart icon for liked bar - top left */
+.heart-icon.liked-bar-heart {
+    top: 8px;
+    left: 8px;
+    right: auto;
+}
+
+/* Heart icon for expanded grid - top left */
+.heart-icon.expanded-grid-heart {
+    top: 8px;
+    left: 8px;
+    right: auto;
 }
 
 .scroll-item.liked .heart-icon {
