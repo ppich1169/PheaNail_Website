@@ -666,55 +666,61 @@ function initializeScrollHandlers(viewSelector) {
             });
         });
         
-        // Touch scrolling - optimized for mobile smoothness
-        // Let native scrolling handle momentum, just sync columns smoothly
-        let touchStartY = 0;
-        let touchScrollTop = 0;
-        let isTouching = false;
-        let rafId = null;
+        // Touch scrolling - preserve native momentum
+        // Use scroll events to sync, but only when user is actively scrolling
+        let isUserScrolling = false;
+        let scrollTimeout = null;
+        let lastSyncScrollTop = container.scrollTop;
         
-        container.addEventListener('touchstart', (e) => {
-            isTouching = true;
-            touchStartY = e.touches[0].pageY;
-            touchScrollTop = container.scrollTop;
-            
-            // Cancel any pending animation
-            if (rafId) {
-                cancelAnimationFrame(rafId);
-                rafId = null;
-            }
+        // Detect when user starts scrolling
+        container.addEventListener('touchstart', () => {
+            isUserScrolling = true;
+            lastSyncScrollTop = container.scrollTop;
         }, { passive: true });
         
-        container.addEventListener('touchmove', (e) => {
-            if (!isTouching) return;
+        // Sync during active scroll
+        container.addEventListener('scroll', () => {
+            if (!isUserScrolling) return;
+            if (isSyncing) return;
             
-            const touchY = e.touches[0].pageY;
-            const diff = touchStartY - touchY;
-            const delta = diff;
+            const currentScrollTop = container.scrollTop;
+            const scrollDelta = currentScrollTop - lastSyncScrollTop;
             
-            // Use requestAnimationFrame for smooth syncing
-            if (rafId) cancelAnimationFrame(rafId);
+            // Clear any pending sync
+            if (scrollTimeout) clearTimeout(scrollTimeout);
             
-            rafId = requestAnimationFrame(() => {
-                scrollContainers.forEach((c, index) => {
-                    let scrollDelta = delta;
-                    
-                    // Left and right columns scroll 1.5x faster
+            // Sync immediately during active scroll
+            const containerIndex = Array.from(scrollContainers).indexOf(container);
+            scrollContainers.forEach((c, index) => {
+                if (c === container) return;
+                
+                let delta = scrollDelta;
+                if (containerIndex === 0 || containerIndex === 2) {
                     if (index === 0 || index === 2) {
-                        scrollDelta = delta * 1.5;
+                        delta = scrollDelta;
+                    } else {
+                        delta = scrollDelta / 1.5;
                     }
-                    
-                    c.scrollTop = touchScrollTop + scrollDelta;
-                });
+                } else {
+                    if (index === 0 || index === 2) {
+                        delta = scrollDelta * 1.5;
+                    }
+                }
+                
+                c.scrollTop = lastSyncScrollTop + delta;
             });
+            
+            lastSyncScrollTop = currentScrollTop;
+            
+            // Detect when scrolling stops (momentum ends)
+            scrollTimeout = setTimeout(() => {
+                isUserScrolling = false;
+            }, 150);
         }, { passive: true });
         
         container.addEventListener('touchend', () => {
-            isTouching = false;
-            if (rafId) {
-                cancelAnimationFrame(rafId);
-                rafId = null;
-            }
+            // Keep isUserScrolling true to allow momentum scrolling to sync
+            // It will be set to false after momentum ends (handled by scroll timeout)
         }, { passive: true });
         
         // Individual wheel on column - syncs all columns
@@ -897,50 +903,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
     
-    // Filter button functionality
-    const filterButton = document.getElementById('filter-button');
-    const filterDropdown = document.getElementById('filter-dropdown');
-    const filterOptions = document.querySelectorAll('.filter-option');
-    let currentFilter = null;
-    
-    if (filterButton && filterDropdown) {
-        // Toggle dropdown on button click
-        filterButton.addEventListener('click', (e) => {
-            e.stopPropagation();
-            filterDropdown.classList.toggle('show');
-            filterButton.classList.toggle('active');
+    // Action buttons functionality
+    const actionButtons = document.querySelectorAll('.action-button');
+    actionButtons.forEach((button, index) => {
+        button.addEventListener('click', () => {
+            console.log('Action button', index + 1, 'clicked');
+            // Add your action button functionality here
         });
-        
-        // Close dropdown when clicking outside
-        document.addEventListener('click', (e) => {
-            if (!filterButton.contains(e.target) && !filterDropdown.contains(e.target)) {
-                filterDropdown.classList.remove('show');
-                filterButton.classList.remove('active');
-            }
-        });
-        
-        // Handle filter option clicks
-        filterOptions.forEach(option => {
-            option.addEventListener('click', (e) => {
-                e.stopPropagation();
-                
-                // Remove active class from all options
-                filterOptions.forEach(opt => opt.classList.remove('active'));
-                
-                // Add active class to clicked option
-                option.classList.add('active');
-                
-                // Get filter value
-                currentFilter = option.dataset.filter;
-                
-                // Close dropdown
-                filterDropdown.classList.remove('show');
-                filterButton.classList.remove('active');
-                
-                // Here you can add filtering logic based on currentFilter
-                console.log('Filter selected:', currentFilter);
-            });
-        });
-    }
+    });
 });
 
