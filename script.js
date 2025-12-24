@@ -274,7 +274,7 @@ function createColorSquare(color, isLikedView = false) {
     // Store color data on the element
     square.colorData = color;
     
-    if (color.glitter) {
+    if (color.glitter === true) {
         // For glitter colors, use the local downloaded image with 60% zoom
         const localImagePath = getLocalGlitterImagePath(color);
         square.style.backgroundImage = `url(${localImagePath})`;
@@ -291,8 +291,12 @@ function createColorSquare(color, isLikedView = false) {
         };
         img.src = localImagePath;
     } else {
-        // For non-glitter colors, use the hexcode
+        // For non-glitter colors, use ONLY the hexcode (no images)
         square.style.backgroundColor = color.hexcode;
+        square.style.backgroundImage = 'none';
+        square.style.backgroundSize = 'auto';
+        square.style.backgroundPosition = 'center';
+        square.style.backgroundRepeat = 'no-repeat';
     }
     
     // Add heart icon (always visible in liked view, conditional in main view)
@@ -509,15 +513,28 @@ function updateLikedColorsBar() {
             const color = latestColors[index];
             updatedSlot.classList.add('filled');
             
-            if (color.glitter) {
-                updatedSlot.style.backgroundImage = `url(${color.image_url})`;
+            if (color.glitter === true) {
+                // Use local image for glitter colors
+                const localImagePath = getLocalGlitterImagePath(color);
+                updatedSlot.style.backgroundImage = `url(${localImagePath})`;
                 updatedSlot.style.backgroundSize = '166.67%';
                 updatedSlot.style.backgroundPosition = 'center';
                 updatedSlot.style.backgroundRepeat = 'no-repeat';
                 updatedSlot.style.backgroundColor = color.hexcode;
+                
+                // Fallback to original URL if local image fails
+                const img = new Image();
+                img.onerror = () => {
+                    updatedSlot.style.backgroundImage = `url(${color.image_url})`;
+                };
+                img.src = localImagePath;
             } else {
+                // For non-glitter colors, use ONLY the hexcode
                 updatedSlot.style.backgroundColor = color.hexcode;
                 updatedSlot.style.backgroundImage = 'none';
+                updatedSlot.style.backgroundSize = 'auto';
+                updatedSlot.style.backgroundPosition = 'center';
+                updatedSlot.style.backgroundRepeat = 'no-repeat';
             }
             
             updatedSlot.title = `${color.name} (${color.brand})`;
@@ -1237,7 +1254,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             
             switch(filterType) {
                 case 'glitter':
-                    return color.glitter === true;
+                    // Strictly check for boolean true only (not string "true" or truthy values)
+                    return color.glitter === true && typeof color.glitter === 'boolean';
                 
                 case 'creme':
                     // Check if name contains creme/cream or if it's a solid non-glitter color
@@ -1458,14 +1476,28 @@ document.addEventListener('DOMContentLoaded', async () => {
             gridItem.className = 'grid-color-item';
             gridItem.dataset.colorIndex = index;
             
-            if (color.glitter) {
-                gridItem.style.backgroundImage = `url(${color.image_url})`;
+            if (color.glitter === true) {
+                // Use local image for glitter colors
+                const localImagePath = getLocalGlitterImagePath(color);
+                gridItem.style.backgroundImage = `url(${localImagePath})`;
                 gridItem.style.backgroundSize = '166.67%';
                 gridItem.style.backgroundPosition = 'center';
                 gridItem.style.backgroundRepeat = 'no-repeat';
                 gridItem.style.backgroundColor = color.hexcode;
+                
+                // Fallback to original URL if local image fails
+                const img = new Image();
+                img.onerror = () => {
+                    gridItem.style.backgroundImage = `url(${color.image_url})`;
+                };
+                img.src = localImagePath;
             } else {
+                // For non-glitter colors, use ONLY the hexcode
                 gridItem.style.backgroundColor = color.hexcode;
+                gridItem.style.backgroundImage = 'none';
+                gridItem.style.backgroundSize = 'auto';
+                gridItem.style.backgroundPosition = 'center';
+                gridItem.style.backgroundRepeat = 'no-repeat';
             }
             
             gridItem.title = `${color.name} (${color.brand})`;
