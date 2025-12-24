@@ -15,7 +15,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_001.jpg?v=1762198965",
       "hexcode": "#14061F",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Earth Day",
@@ -23,7 +23,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_002.jpg?v=1762198963",
       "hexcode": "#090134",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Blue Violet",
@@ -31,7 +31,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_003.jpg?v=1762198963",
       "hexcode": "#842B9D",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Pink Lemonade",
@@ -39,7 +39,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/files/DC-004-DOT.png?v=1762198962",
       "hexcode": "#FE2F76",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Neon Pink",
@@ -47,7 +47,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_005.jpg?v=1762198962",
       "hexcode": "#FF0C44",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Deep Pink",
@@ -55,7 +55,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_006.jpg?v=1762198961",
       "hexcode": "#ED0340",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Canadian Maple",
@@ -63,7 +63,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_007.jpg?v=1762198961",
       "hexcode": "#FF1C27",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "NY Islanders",
@@ -71,7 +71,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/files/DC-008-DOT.png?v=1762198959",
       "hexcode": "#FF452F",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Carnation Pink",
@@ -79,7 +79,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_009_d2187b25-b9da-4c5c-ad53-8188608bf314.jpg?v=1762198959",
       "hexcode": "#FF3D4E",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Dutch Orange",
@@ -87,7 +87,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_010.jpg?v=1762198958",
       "hexcode": "#FF480F",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Pink Birthday",
@@ -95,7 +95,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_011.jpg?v=1762198958",
       "hexcode": "#FF0F40",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Peacock Pink",
@@ -103,7 +103,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_012.jpg?v=1762198957",
       "hexcode": "#FF2154",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Brilliant Pink",
@@ -111,7 +111,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/files/DC-013-DOT.png?v=1762198956",
       "hexcode": "#FD2673",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Tulip Pink",
@@ -119,7 +119,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/files/Dc-014-DOT.png?v=1762198955",
       "hexcode": "#FD356A",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Pink Daisy",
@@ -127,7 +127,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_015.jpg?v=1762198955",
       "hexcode": "#FF397A",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Darken Rose",
@@ -135,7 +135,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_016.jpg?v=1762198954",
       "hexcode": "#FF4F8D",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Pink Bubblegum",
@@ -143,7 +143,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_017.jpg?v=1762198954",
       "hexcode": "#FF7D97",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Violet Pink",
@@ -151,7 +151,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_018.jpg?v=1762198952",
       "hexcode": "#FE75B9",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Ultramarine",
@@ -159,7 +159,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_019.jpg?v=1762198953",
       "hexcode": "#2F0365",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Rebecca Purple",
@@ -167,7 +167,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_020.jpg?v=1762198951",
       "hexcode": "#770361",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Amethyst",
@@ -175,7 +175,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/files/DC-021-DOT.png?v=1762198951",
       "hexcode": "#94088E",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Magenta Rose",
@@ -183,7 +183,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_022.jpg?v=1762198950",
       "hexcode": "#BD026D",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Blossom Orchid",
@@ -191,7 +191,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/files/DC-023-DOT.png?v=1762198950",
       "hexcode": "#E61084",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Purple Flower",
@@ -199,7 +199,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_024.jpg?v=1762198948",
       "hexcode": "#891790",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Aztech Purple",
@@ -207,7 +207,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC-Crocus-Lavender-025.jpg?v=1762198949",
       "hexcode": "#B183CE",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Crocus Lavender",
@@ -215,7 +215,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC-Crocus-Lavender-026.jpg?v=1762198947",
       "hexcode": "#D5B8E6",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Pittsburgh Blue",
@@ -223,7 +223,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_027.jpg?v=1762198947",
       "hexcode": "#002D91",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Copen Blue",
@@ -231,7 +231,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_028.jpg?v=1762198946",
       "hexcode": "#007AB5",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Blue Tint",
@@ -239,7 +239,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_029.jpg?v=1762198946",
       "hexcode": "#008DBB",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Aqua Blue",
@@ -247,7 +247,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_030-1.jpg?v=1762198944",
       "hexcode": "#789ABA",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Milky Blue",
@@ -255,7 +255,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/files/DC-031-DOT.png?v=1762198945",
       "hexcode": "#AAD5EB",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Caribbean Island",
@@ -263,7 +263,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_427-5_27f50957-69bb-4b32-abba-9afe26ae8753.jpg?v=1762198943",
       "hexcode": "#8FD0D2",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Nile Green",
@@ -271,7 +271,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_033.jpg?v=1762198943",
       "hexcode": "#00BD9D",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Mint Green",
@@ -279,7 +279,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/duo_swatch_667.jpg?v=1762197919",
       "hexcode": "#67C1AA",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Lucky Jade",
@@ -295,7 +295,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dc_swatch_036.jpg?v=1762198942",
       "hexcode": "#008570",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Terr Pink",
@@ -1751,7 +1751,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC291dot-correct.jpg?v=1762198280",
       "hexcode": "#F5E5D8",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Hopscotch",
@@ -1759,7 +1759,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC292dot.jpg?v=1762198280",
       "hexcode": "#E1A571",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Tres Leches",
@@ -1767,7 +1767,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC293dot.jpg?v=1762198278",
       "hexcode": "#E7B290",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Sand Dance",
@@ -1775,7 +1775,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC294dot.jpg?v=1762198278",
       "hexcode": "#D3B4A0",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Milky Way",
@@ -1783,7 +1783,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC295dot.jpg?v=1762198277",
       "hexcode": "#EBC8C2",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Little Pink Me Up",
@@ -1791,7 +1791,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/dnd122-dc122-dnd-gel-pink-nail-polish-gel-nails.jpg?v=1762198277",
       "hexcode": "#F1DAE0",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Pink Bliss",
@@ -1799,7 +1799,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC297dot.jpg?v=1762198276",
       "hexcode": "#ECC4C2",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Genuine Pink",
@@ -1807,7 +1807,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC298dot.jpg?v=1762198276",
       "hexcode": "#E8CDD4",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Dream World",
@@ -1815,7 +1815,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC299dot.jpg?v=1762198274",
       "hexcode": "#EAD1D5",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Half Moon",
@@ -1823,7 +1823,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC301dot.jpg?v=1762198274",
       "hexcode": "#CEBAB9",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Blush Village",
@@ -1831,7 +1831,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC302dot.jpg?v=1762198273",
       "hexcode": "#CFAAA1",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Essential",
@@ -1839,7 +1839,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC303dot.jpg?v=1762198273",
       "hexcode": "#D1AD9F",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Ice Cream Sundae",
@@ -1847,7 +1847,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC304dot.jpg?v=1762198272",
       "hexcode": "#F4A296",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Bon Appetit",
@@ -1855,7 +1855,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC305dot.jpg?v=1762198271",
       "hexcode": "#F6BCA6",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Bittersweet",
@@ -1863,7 +1863,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC306dot.jpg?v=1762198270",
       "hexcode": "#F1AE83",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Cinnamon Craze",
@@ -1871,7 +1871,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC307dot-correct-cinnamon-craze.jpg?v=1762198270",
       "hexcode": "#CB8A78",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Nostalgia",
@@ -1879,7 +1879,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC308dot.jpg?v=1762198269",
       "hexcode": "#A1715B",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Kamikaze",
@@ -1887,7 +1887,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC309dot.jpg?v=1762198269",
       "hexcode": "#C1745D",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Confetti",
@@ -1895,7 +1895,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC310dot.jpg?v=1762198268",
       "hexcode": "#A46056",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Natural",
@@ -1903,7 +1903,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC311dot.jpg?v=1762198268",
       "hexcode": "#9B7261",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Freckle",
@@ -1911,7 +1911,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC312dot.jpg?v=1762198266",
       "hexcode": "#AC775E",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Coco Butter",
@@ -1919,7 +1919,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC313dot-coco-butter.jpg?v=1762198267",
       "hexcode": "#CCAB83",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Dusk Till Dawn",
@@ -1927,7 +1927,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC314dot.jpg?v=1762198265",
       "hexcode": "#896E65",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Foxy Gray",
@@ -1935,7 +1935,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/12356025-2983-46BA-AA27-9180DB58396E.jpg?v=1762198265",
       "hexcode": "#9A8F7E",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "S'mores",
@@ -1943,7 +1943,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC316-dot.jpg?v=1762198263",
       "hexcode": "#926745",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Cookie Chips",
@@ -1951,7 +1951,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/CORRECT-DC317dot.jpg?v=1762198263",
       "hexcode": "#89562B",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Cherry Pie",
@@ -1959,7 +1959,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/files/DC-318-DOT.png?v=1762198262",
       "hexcode": "#BB3325",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Coffee Bean",
@@ -1967,7 +1967,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC319dot.jpg?v=1762198262",
       "hexcode": "#41241E",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Cloud Castle",
@@ -1975,7 +1975,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC320dot-correct.jpg?v=1762198261",
       "hexcode": "#BBB3C0",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Goodie Bag",
@@ -1983,7 +1983,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/files/DC-321-DOT.png?v=1762198261",
       "hexcode": "#435376",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Playground",
@@ -1991,7 +1991,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC322dot-correct-1.jpg?v=1762198259",
       "hexcode": "#48837F",
-      "glitter": true
+      "glitter": false"glitter": false
     },
     {
       "name": "Vintage",
@@ -1999,7 +1999,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC323dot-copy.jpg?v=1762198259",
       "hexcode": "#59533B",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Safari",
@@ -2007,7 +2007,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/files/DC-324-DOT.png?v=1762198258",
       "hexcode": "#77894C",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Icon",
@@ -2015,7 +2015,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/products/DC325dot.jpg?v=1762198258",
       "hexcode": "#1C370A",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Nightrider",
@@ -2023,7 +2023,7 @@
       "brand": "DC",
       "image_url": "https://www.dndgel.com/cdn/shop/files/DC-326-DOT.png?v=1762198256",
       "hexcode": "#132719",
-      "glitter": true
+      "glitter": false
     },
     {
       "name": "Master Black",
