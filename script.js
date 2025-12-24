@@ -59,7 +59,9 @@ async function loadColors() {
 let likedColors = [];
 let showingInfoSquare = null;
 let autoScrollInterval = null;
-let autoScrollSpeed = 0.5; // pixels per frame
+let autoScrollSpeed = 0.15; // Very slow pixels per frame
+let mainViewAutoScrollId = null;
+let likedViewAutoScrollId = null;
 
 // Calculate and create dynamic slots based on screen size
 function createDynamicSlots() {
@@ -335,23 +337,17 @@ function populateColumns(colors, containerSelector = '#main-view') {
     });
     
     console.log('Finished populating columns');
+    
+    // Setup looping for main view
+    if (containerSelector === '#main-view') {
+        const scrollContainers = container.querySelectorAll('[data-scroll-container]');
+        setupLooping(scrollContainers);
+    }
 }
 
-// Auto-scroll function for liked view
-let autoScrollAnimationId = null;
-
-function startAutoScroll() {
-    // Stop any existing auto-scroll
-    stopAutoScroll();
-    
-    const likedView = document.getElementById('liked-view');
-    if (!likedView || likedView.style.display === 'none') return;
-    
-    const scrollContainers = likedView.querySelectorAll('[data-scroll-container]');
-    if (scrollContainers.length === 0) return;
-    
-    // Duplicate content for seamless looping
-    scrollContainers.forEach(container => {
+// Setup looping for scroll containers
+function setupLooping(containers) {
+    containers.forEach(container => {
         const content = container.querySelector('.scroll-content');
         if (!content) return;
         
@@ -361,21 +357,106 @@ function startAutoScroll() {
             existingClone.remove();
         }
         
-        // Clone the content and append it
+        // Clone the content and append it for seamless looping
         const clone = content.cloneNode(true);
         clone.classList.add('scroll-content-clone');
         content.parentElement.appendChild(clone);
+        
+        // Handle scroll events for reverse looping (only add once)
+        if (!container.dataset.loopHandlerAdded) {
+            let lastScrollTop = container.scrollTop;
+            container.addEventListener('scroll', function handleLoop() {
+                const originalHeight = content.scrollHeight;
+                const currentScrollTop = container.scrollTop;
+                
+                // Forward loop: if scrolled past original content, reset to beginning
+                if (currentScrollTop >= originalHeight) {
+                    container.scrollTop = currentScrollTop - originalHeight;
+                    lastScrollTop = container.scrollTop;
+                    return;
+                }
+                
+                // Reverse loop: if scrolled to top (or trying to scroll up past top), go to end
+                if (currentScrollTop <= 0 && originalHeight > 0) {
+                    // If we were scrolling up (lastScrollTop > currentScrollTop), jump to end
+                    if (lastScrollTop > currentScrollTop || currentScrollTop === 0) {
+                        container.scrollTop = originalHeight - 1;
+                    }
+                }
+                
+                lastScrollTop = container.scrollTop;
+            });
+            container.dataset.loopHandlerAdded = 'true';
+        }
     });
+}
+
+// Auto-scroll function for any view
+function startAutoScroll(viewSelector, animationIdVar) {
+    // Stop any existing auto-scroll first
+    if (animationIdVar === 'main' && mainViewAutoScrollId) {
+        cancelAnimationFrame(mainViewAutoScrollId);
+        mainViewAutoScrollId = null;
+    } else if (animationIdVar === 'liked' && likedViewAutoScrollId) {
+        cancelAnimationFrame(likedViewAutoScrollId);
+        likedViewAutoScrollId = null;
+    }
+    
+    const view = document.querySelector(viewSelector);
+    if (!view) {
+        return;
+    }
+    
+    // Check if view is visible
+    const isVisible = view.style.display !== 'none' && window.getComputedStyle(view).display !== 'none';
+    if (!isVisible) {
+        return;
+    }
+    
+    const scrollContainers = view.querySelectorAll('[data-scroll-container]');
+    if (scrollContainers.length === 0) {
+        return;
+    }
+    
+    // Setup looping
+    setupLooping(scrollContainers);
     
     // Auto-scroll animation loop
     function autoScroll() {
-        const likedView = document.getElementById('liked-view');
-        if (!likedView || likedView.style.display === 'none') {
-            stopAutoScroll();
+        const view = document.querySelector(viewSelector);
+        if (!view) {
+            if (animationIdVar === 'main') {
+                if (mainViewAutoScrollId) {
+                    cancelAnimationFrame(mainViewAutoScrollId);
+                    mainViewAutoScrollId = null;
+                }
+            } else {
+                if (likedViewAutoScrollId) {
+                    cancelAnimationFrame(likedViewAutoScrollId);
+                    likedViewAutoScrollId = null;
+                }
+            }
             return;
         }
         
-        const scrollContainers = likedView.querySelectorAll('[data-scroll-container]');
+        // Check if view is visible
+        const isVisible = view.style.display !== 'none' && window.getComputedStyle(view).display !== 'none';
+        if (!isVisible) {
+            if (animationIdVar === 'main') {
+                if (mainViewAutoScrollId) {
+                    cancelAnimationFrame(mainViewAutoScrollId);
+                    mainViewAutoScrollId = null;
+                }
+            } else {
+                if (likedViewAutoScrollId) {
+                    cancelAnimationFrame(likedViewAutoScrollId);
+                    likedViewAutoScrollId = null;
+                }
+            }
+            return;
+        }
+        
+        const scrollContainers = view.querySelectorAll('[data-scroll-container]');
         
         scrollContainers.forEach((container, index) => {
             const content = container.querySelector('.scroll-content');
@@ -387,33 +468,50 @@ function startAutoScroll() {
                 speed = autoScrollSpeed * 1.5;
             }
             
+            // Temporarily disable scroll event to prevent interference
+            const wasScrolling = container.scrollTop;
             container.scrollTop += speed;
             
-            // Check if we've scrolled past the original content
+            // Handle looping
             const originalHeight = content.scrollHeight;
             if (container.scrollTop >= originalHeight) {
-                // Reset to beginning for seamless loop
                 container.scrollTop = container.scrollTop - originalHeight;
             }
         });
         
-        autoScrollAnimationId = requestAnimationFrame(autoScroll);
+        // Continue animation
+        if (animationIdVar === 'main') {
+            mainViewAutoScrollId = requestAnimationFrame(autoScroll);
+        } else {
+            likedViewAutoScrollId = requestAnimationFrame(autoScroll);
+        }
     }
     
     // Start auto-scrolling
-    autoScrollAnimationId = requestAnimationFrame(autoScroll);
+    if (animationIdVar === 'main') {
+        mainViewAutoScrollId = requestAnimationFrame(autoScroll);
+    } else {
+        likedViewAutoScrollId = requestAnimationFrame(autoScroll);
+    }
 }
 
-function stopAutoScroll() {
-    if (autoScrollAnimationId) {
-        cancelAnimationFrame(autoScrollAnimationId);
-        autoScrollAnimationId = null;
+function stopAutoScroll(viewSelector) {
+    if (viewSelector === '#main-view') {
+        if (mainViewAutoScrollId) {
+            cancelAnimationFrame(mainViewAutoScrollId);
+            mainViewAutoScrollId = null;
+        }
+    } else {
+        if (likedViewAutoScrollId) {
+            cancelAnimationFrame(likedViewAutoScrollId);
+            likedViewAutoScrollId = null;
+        }
     }
     
     // Remove cloned content
-    const likedView = document.getElementById('liked-view');
-    if (likedView) {
-        const clones = likedView.querySelectorAll('.scroll-content-clone');
+    const view = document.querySelector(viewSelector);
+    if (view) {
+        const clones = view.querySelectorAll('.scroll-content-clone');
         clones.forEach(clone => clone.remove());
     }
 }
@@ -451,7 +549,7 @@ function populateLikedView() {
     
     // Start auto-scroll after a short delay to ensure content is rendered
     setTimeout(() => {
-        startAutoScroll();
+        startAutoScroll('#liked-view', 'liked');
     }, 100);
 }
 
@@ -461,7 +559,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     const colors = await loadColors();
     populateColumns(colors);
     
-    const scrollContainers = document.querySelectorAll('[data-scroll-container]');
+    // Only get scroll containers from main view initially
+    const mainViewElement = document.getElementById('main-view');
+    const scrollContainers = mainViewElement ? mainViewElement.querySelectorAll('[data-scroll-container]') : [];
     let isSyncing = false;
     
     // Function to sync all columns with different speeds for left/right columns
@@ -671,6 +771,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     }, 100);
     window.addEventListener('resize', handleResize);
     
+    // Start auto-scroll for main view after content is loaded
+    setTimeout(() => {
+        startAutoScroll('#main-view', 'main');
+    }, 1000);
+    
     // Navigation to liked colors view
     const navArrow = document.querySelector('.nav-arrow');
     const backButton = document.querySelector('.back-button');
@@ -680,6 +785,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     let isLikedViewActive = false;
     
     function switchToLikedView() {
+        stopAutoScroll('#main-view');
         mainView.style.display = 'none';
         likedView.style.display = 'block';
         isLikedViewActive = true;
@@ -688,11 +794,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     
     function switchToMainView() {
+        stopAutoScroll('#liked-view');
         likedView.style.display = 'none';
         mainView.style.display = 'block';
         isLikedViewActive = false;
         mainScreen.classList.remove('liked-view-active');
-        stopAutoScroll();
+        // Restart main view auto-scroll
+        setTimeout(() => {
+            startAutoScroll('#main-view', 'main');
+        }, 100);
     }
     
     if (navArrow) {
