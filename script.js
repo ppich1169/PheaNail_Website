@@ -666,39 +666,56 @@ function initializeScrollHandlers(viewSelector) {
             });
         });
         
-        // Touch scrolling with momentum (vertical) - syncs all columns
+        // Touch scrolling - optimized for mobile smoothness
+        // Let native scrolling handle momentum, just sync columns smoothly
         let touchStartY = 0;
         let touchScrollTop = 0;
         let isTouching = false;
+        let rafId = null;
         
         container.addEventListener('touchstart', (e) => {
             isTouching = true;
             touchStartY = e.touches[0].pageY;
             touchScrollTop = container.scrollTop;
-        });
+            
+            // Cancel any pending animation
+            if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+        }, { passive: true });
         
         container.addEventListener('touchmove', (e) => {
             if (!isTouching) return;
+            
             const touchY = e.touches[0].pageY;
             const diff = touchStartY - touchY;
             const delta = diff;
             
-            // Apply scroll with different speeds for each column
-            scrollContainers.forEach((c, index) => {
-                let scrollDelta = delta;
-                
-                // Left and right columns scroll 1.5x faster
-                if (index === 0 || index === 2) {
-                    scrollDelta = delta * 1.5;
-                }
-                
-                c.scrollTop = touchScrollTop + scrollDelta;
+            // Use requestAnimationFrame for smooth syncing
+            if (rafId) cancelAnimationFrame(rafId);
+            
+            rafId = requestAnimationFrame(() => {
+                scrollContainers.forEach((c, index) => {
+                    let scrollDelta = delta;
+                    
+                    // Left and right columns scroll 1.5x faster
+                    if (index === 0 || index === 2) {
+                        scrollDelta = delta * 1.5;
+                    }
+                    
+                    c.scrollTop = touchScrollTop + scrollDelta;
+                });
             });
-        });
+        }, { passive: true });
         
         container.addEventListener('touchend', () => {
             isTouching = false;
-        });
+            if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
+        }, { passive: true });
         
         // Individual wheel on column - syncs all columns
         container.addEventListener('wheel', (e) => {
@@ -877,6 +894,52 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (backButton) {
         backButton.addEventListener('click', () => {
             switchToMainView();
+        });
+    }
+    
+    // Filter button functionality
+    const filterButton = document.getElementById('filter-button');
+    const filterDropdown = document.getElementById('filter-dropdown');
+    const filterOptions = document.querySelectorAll('.filter-option');
+    let currentFilter = null;
+    
+    if (filterButton && filterDropdown) {
+        // Toggle dropdown on button click
+        filterButton.addEventListener('click', (e) => {
+            e.stopPropagation();
+            filterDropdown.classList.toggle('show');
+            filterButton.classList.toggle('active');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!filterButton.contains(e.target) && !filterDropdown.contains(e.target)) {
+                filterDropdown.classList.remove('show');
+                filterButton.classList.remove('active');
+            }
+        });
+        
+        // Handle filter option clicks
+        filterOptions.forEach(option => {
+            option.addEventListener('click', (e) => {
+                e.stopPropagation();
+                
+                // Remove active class from all options
+                filterOptions.forEach(opt => opt.classList.remove('active'));
+                
+                // Add active class to clicked option
+                option.classList.add('active');
+                
+                // Get filter value
+                currentFilter = option.dataset.filter;
+                
+                // Close dropdown
+                filterDropdown.classList.remove('show');
+                filterButton.classList.remove('active');
+                
+                // Here you can add filtering logic based on currentFilter
+                console.log('Filter selected:', currentFilter);
+            });
         });
     }
 });
