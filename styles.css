@@ -228,11 +228,10 @@ html, body {
 
 .liked-colors-bar.expanded .liked-colors-grid-container {
     display: grid !important;
-    grid-auto-rows: 250px; /* Matches itemSize */
     grid-auto-flow: row;
     justify-content: center;
     align-content: start;
-    /* Grid template columns will be set dynamically via JS */
+    /* Grid template columns and rows will be set dynamically via JS */
 }
 
 .liked-colors-grid-container::-webkit-scrollbar {
@@ -253,8 +252,8 @@ html, body {
 }
 
 .grid-color-item {
-    width: 250px; /* 10x bigger */
-    height: 250px; /* 10x bigger */
+    width: 100%;
+    height: 100%;
     aspect-ratio: 1;
     border-radius: 0.5rem;
     overflow: hidden;

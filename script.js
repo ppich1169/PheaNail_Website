@@ -956,22 +956,27 @@ document.addEventListener('DOMContentLoaded', async () => {
         
         gridContainer.innerHTML = '';
         
-        // Calculate how many rows and columns fit in the expanded view (250px boxes)
+        // Calculate grid with 4 columns and square items
         const containerHeight = likedBar.offsetHeight - 100; // Account for padding and drag handle
         const containerWidth = likedBar.offsetWidth - 60; // Account for padding
-        const itemSize = 250; // User set this size
         const gap = 12; // 0.75rem = 12px
+        const totalCols = 4; // Always use 4 columns
+        
+        // Calculate item size to fit 4 columns with gaps
+        // Formula: containerWidth = (4 * itemSize) + (3 * gap) + padding
+        // Solving for itemSize: itemSize = (containerWidth - 3 * gap) / 4
+        const itemSize = Math.floor((containerWidth - (3 * gap)) / 4);
+        
+        // Calculate how many rows fit in view
         const rowsPerView = Math.max(1, Math.floor((containerHeight + gap) / (itemSize + gap)));
-        const colsPerView = Math.max(1, Math.floor((containerWidth + gap) / (itemSize + gap)));
         
         // Show ALL liked colors (full history, not limited to maxSlots)
         const totalLikedColors = likedColors.length;
         
         // Calculate how many rows we need to show all colors (vertical scrolling)
         // Always show at least rowsPerView rows, but more if needed for all colors
-        const minRowsNeeded = Math.ceil(totalLikedColors / colsPerView);
+        const minRowsNeeded = Math.ceil(totalLikedColors / totalCols);
         const totalRows = Math.max(rowsPerView, minRowsNeeded);
-        const totalCols = colsPerView;
         
         // Calculate total slots in the entire grid (all rows)
         const totalSlots = totalRows * totalCols;
