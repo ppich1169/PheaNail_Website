@@ -1087,7 +1087,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Load colors and populate columns
     const colors = await loadColors();
     allColors = colors; // Store all colors globally
-    populateColumns(colors);
+    const sortedColors = sortColorsByGradient(colors);
+    populateColumns(sortedColors);
     
     // Main view now uses a single unified grid, no need for scroll handlers
     // initializeScrollHandlers('#main-view'); // Not needed for unified grid
@@ -1143,10 +1144,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Navigation to liked colors view
     const navArrow = document.querySelector('.nav-arrow');
     const backButton = document.querySelector('.back-button');
+    const settingsBackButton = document.querySelector('.settings-back-button');
     const mainView = document.getElementById('main-view');
     const likedView = document.getElementById('liked-view');
+    const settingsView = document.getElementById('settings-view');
     const mainScreen = document.querySelector('.main-screen');
     let isLikedViewActive = false;
+    let isSettingsViewActive = false;
     
     function switchToLikedView() {
         stopAutoScroll('#main-view');
@@ -1165,9 +1169,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     function switchToMainView() {
         stopAutoScroll('#liked-view');
         likedView.style.display = 'none';
+        if (settingsView) {
+            settingsView.style.display = 'none';
+        }
         mainView.style.display = 'block';
         isLikedViewActive = false;
+        isSettingsViewActive = false;
         mainScreen.classList.remove('liked-view-active');
+        mainScreen.classList.remove('settings-view-active');
         // Main view is now a unified grid, no auto-scroll needed
         // setTimeout(() => {
         //     startAutoScroll('#main-view', 'main');
@@ -1186,6 +1195,52 @@ document.addEventListener('DOMContentLoaded', async () => {
     const settingsButton = document.querySelector('[data-action="settings"]');
     const actionButtonsContainer = document.querySelector('.action-buttons-container');
     let isFilterDropdownOpen = false;
+    
+    // Settings button functionality
+    if (settingsButton) {
+        settingsButton.addEventListener('click', () => {
+            switchToSettingsView();
+        });
+    }
+    
+    function switchToSettingsView() {
+        stopAutoScroll('#main-view');
+        stopAutoScroll('#liked-view');
+        mainView.style.display = 'none';
+        likedView.style.display = 'none';
+        if (settingsView) {
+            settingsView.style.display = 'block';
+        }
+        isLikedViewActive = false;
+        isSettingsViewActive = true;
+        mainScreen.classList.add('settings-view-active');
+        updateAccountInfo();
+    }
+    
+    function updateAccountInfo() {
+        // Update liked colors count
+        const likedCountElement = document.getElementById('account-liked-count');
+        if (likedCountElement) {
+            const count = likedColors.length;
+            likedCountElement.textContent = `${count} ${count === 1 ? 'color' : 'colors'}`;
+        }
+        
+        // Update selected salon
+        const salonElement = document.getElementById('account-salon');
+        if (salonElement) {
+            if (selectedSalon) {
+                salonElement.textContent = selectedSalon.name;
+            } else {
+                salonElement.textContent = 'Not selected';
+            }
+        }
+    }
+    
+    if (settingsBackButton) {
+        settingsBackButton.addEventListener('click', () => {
+            switchToMainView();
+        });
+    }
     
     // Filter dropdown functionality
     if (filterButton) {
@@ -1264,6 +1319,60 @@ document.addEventListener('DOMContentLoaded', async () => {
             g: parseInt(result[2], 16),
             b: parseInt(result[3], 16)
         } : null;
+    }
+    
+    // Helper function to convert RGB to HSL
+    function rgbToHsl(r, g, b) {
+        r /= 255;
+        g /= 255;
+        b /= 255;
+        
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        let h, s, l = (max + min) / 2;
+        
+        if (max === min) {
+            h = s = 0; // achromatic
+        } else {
+            const d = max - min;
+            s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+            
+            switch (max) {
+                case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+                case g: h = ((b - r) / d + 2) / 6; break;
+                case b: h = ((r - g) / d + 4) / 6; break;
+            }
+        }
+        
+        return { h: h * 360, s: s * 100, l: l * 100 };
+    }
+    
+    // Helper function to get HSL from hex
+    function hexToHsl(hex) {
+        const rgb = hexToRgb(hex);
+        if (!rgb) return { h: 0, s: 0, l: 0 };
+        return rgbToHsl(rgb.r, rgb.g, rgb.b);
+    }
+    
+    // Helper function to sort colors by hexcode (gradient)
+    function sortColorsByGradient(colors) {
+        return [...colors].sort((a, b) => {
+            const hslA = hexToHsl(a.hexcode);
+            const hslB = hexToHsl(b.hexcode);
+            
+            // First sort by hue (0-360) for rainbow gradient
+            if (Math.abs(hslA.h - hslB.h) > 0.1) {
+                return hslA.h - hslB.h;
+            }
+            
+            // If hues are similar, sort by lightness
+            if (Math.abs(hslA.l - hslB.l) > 1) {
+                return hslA.l - hslB.l;
+            }
+            
+            // If lightness is similar, sort by saturation
+            return hslA.s - hslB.s;
+        });
     }
     
     // Helper function to calculate color lightness (0-1)
@@ -1845,7 +1954,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     
     function refreshMainGrid() {
         const filteredColors = getFilteredColors();
-        populateColumns(filteredColors);
+        const sortedColors = sortColorsByGradient(filteredColors);
+        populateColumns(sortedColors);
     }
     
     function selectSalon(salon) {

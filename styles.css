@@ -316,7 +316,7 @@ html, body {
 /* Liked Colors Bar */
 .liked-colors-bar {
     position: fixed;
-    bottom: 40px; /* Moved farther up from bottom */
+    bottom: 4vh; /* Moved farther up from bottom */
     left: 50%;
     transform: translateX(-50%);
     width: 80%;
@@ -335,7 +335,7 @@ html, body {
     border-radius: 0.5rem 0.5rem 0 0;
     transition: opacity 0.3s ease, visibility 0.3s ease;
     overflow: hidden;
-    max-height: 150px; /* Default height */
+    max-height: 10vh; /* Default height */
 }
 
 .liked-colors-bar.expanded {
@@ -995,5 +995,108 @@ html, body {
     text-align: center;
     color: #999;
     font-size: 1rem;
+}
+
+/* Settings/Account Page */
+.settings-container {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+    padding-top: 100px; /* Account for header */
+}
+
+.settings-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.account-section {
+    background-color: #fff;
+    border-radius: 0.5rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.account-info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.account-info-item:last-child {
+    border-bottom: none;
+}
+
+.account-info-label {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+    color: #666;
+    font-weight: 500;
+}
+
+.account-info-label .material-icons {
+    font-size: 1.25rem;
+    color: #999;
+}
+
+.account-info-value {
+    font-size: 1rem;
+    color: #333;
+    font-weight: 500;
+    text-align: right;
+}
+
+.settings-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.settings-action-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    background-color: #fff;
+    border: 2px solid #e0e0e0;
+    border-radius: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.settings-action-button:hover {
+    background-color: #f5f5f5;
+    border-color: #ccc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.settings-action-button:active {
+    transform: translateY(0);
+}
+
+.settings-action-button .material-icons {
+    font-size: 1.25rem;
+}
+
+.settings-back-button {
+    position: fixed;
+    top: 80px; /* Adjusted to be below header */
+    left: 20px;
+    z-index: 1001;
 }
 

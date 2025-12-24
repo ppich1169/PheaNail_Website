@@ -89,6 +89,73 @@
                 </div>
             </div>
         </div>
+        
+        <!-- Settings/Account View -->
+        <div class="view-container" id="settings-view" style="display: none;">
+            <!-- Back Button -->
+            <button class="back-button settings-back-button">←</button>
+            
+            <div class="settings-container">
+                <h1 class="settings-title">Account Settings</h1>
+                
+                <div class="account-section">
+                    <div class="account-info-item">
+                        <div class="account-info-label">
+                            <span class="material-icons">person</span>
+                            <span>Name</span>
+                        </div>
+                        <div class="account-info-value" id="account-name">User Name</div>
+                    </div>
+                    
+                    <div class="account-info-item">
+                        <div class="account-info-label">
+                            <span class="material-icons">email</span>
+                            <span>Email</span>
+                        </div>
+                        <div class="account-info-value" id="account-email">user@example.com</div>
+                    </div>
+                    
+                    <div class="account-info-item">
+                        <div class="account-info-label">
+                            <span class="material-icons">phone</span>
+                            <span>Phone</span>
+                        </div>
+                        <div class="account-info-value" id="account-phone">(555) 123-4567</div>
+                    </div>
+                    
+                    <div class="account-info-item">
+                        <div class="account-info-label">
+                            <span class="material-icons">location_on</span>
+                            <span>Preferred Salon</span>
+                        </div>
+                        <div class="account-info-value" id="account-salon">Not selected</div>
+                    </div>
+                    
+                    <div class="account-info-item">
+                        <div class="account-info-label">
+                            <span class="material-icons">favorite</span>
+                            <span>Liked Colors</span>
+                        </div>
+                        <div class="account-info-value" id="account-liked-count">0 colors</div>
+                    </div>
+                </div>
+                
+                <div class="settings-actions">
+                    <button class="settings-action-button" id="edit-profile-button">
+                        <span class="material-icons">edit</span>
+                        <span>Edit Profile</span>
+                    </button>
+                    <button class="settings-action-button" id="change-password-button">
+                        <span class="material-icons">lock</span>
+                        <span>Change Password</span>
+                    </button>
+                    <button class="settings-action-button" id="logout-button">
+                        <span class="material-icons">logout</span>
+                        <span>Log Out</span>
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
 
     <!-- Salon Search Modal -->
