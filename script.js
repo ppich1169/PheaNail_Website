@@ -358,9 +358,9 @@ function populateColumns(colors, containerSelector = '#main-view') {
     
     const isLikedView = containerSelector === '#liked-view';
     
-    // Distribute colors across columns
+    // Distribute colors in rows (so squares align horizontally)
     colors.forEach((color, index) => {
-        const columnIndex = index % numColumns;
+        const columnIndex = index % numColumns; // This creates rows: 0,1,2,3 → row 0, 4,5,6,7 → row 1, etc.
         const square = createColorSquare(color, isLikedView);
         columns[columnIndex].appendChild(square);
     });
@@ -491,11 +491,8 @@ function startAutoScroll(viewSelector, animationIdVar) {
             const content = container.querySelector('.scroll-content');
             if (!content) return;
             
-            // Get scroll speed (left and right columns scroll faster)
+            // All columns scroll at the same speed
             let speed = autoScrollSpeed;
-            if (index === 0 || index === 2) {
-                speed = autoScrollSpeed * 1.5;
-            }
             
             // Temporarily disable scroll event to prevent interference
             const wasScrolling = container.scrollTop;
@@ -558,19 +555,20 @@ function populateLikedView() {
     // Get max slots from the liked bar
     const maxSlots = document.querySelectorAll('.liked-slot').length;
     
-    // Create squares for liked colors
+    // Create squares for liked colors - distribute in rows for alignment
+    const numColumns = columns.length;
     likedColors.forEach((color, index) => {
-        const columnIndex = index % 3; // Distribute across 3 columns
+        const columnIndex = index % numColumns; // Distribute across columns in rows
         const square = createColorSquare(color, true);
         columns[columnIndex].appendChild(square);
     });
     
-    // Fill remaining slots with empty boxes
+    // Fill remaining slots with empty boxes - distribute in rows
     const totalLiked = likedColors.length;
     const emptySlotsNeeded = Math.max(0, maxSlots - totalLiked);
     
     for (let i = 0; i < emptySlotsNeeded; i++) {
-        const columnIndex = (totalLiked + i) % 3;
+        const columnIndex = (totalLiked + i) % numColumns;
         const emptySlot = document.createElement('div');
         emptySlot.className = 'scroll-item empty-slot';
         columns[columnIndex].appendChild(emptySlot);
@@ -592,23 +590,14 @@ function initializeScrollHandlers(viewSelector) {
     
     let isSyncing = false;
     
-    // Function to sync all columns with different speeds for left/right columns
+    // Function to sync all columns at the same speed (for row alignment)
     const syncScroll = (baseScrollTop) => {
         if (isSyncing) return;
         isSyncing = true;
         
-        scrollContainers.forEach((container, index) => {
-            let scrollTop = baseScrollTop;
-            
-            // Left column (index 0) and right column (index 2) scroll faster
-            // Middle column (index 1) scrolls at normal speed
-            if (index === 0 || index === 2) {
-                // Left and right columns scroll 1.5x faster
-                scrollTop = baseScrollTop * 1.5;
-            }
-            
-            // Direct assignment for smoother performance
-            container.scrollTop = scrollTop;
+        scrollContainers.forEach((container) => {
+            // All columns scroll at the same speed to maintain row alignment
+            container.scrollTop = baseScrollTop;
         });
         
         requestAnimationFrame(() => {
@@ -633,16 +622,9 @@ function initializeScrollHandlers(viewSelector) {
                 const newScrollTop = firstContainer.scrollTop + delta;
                 lastScrollTop = newScrollTop;
                 
-                // Apply scroll with different speeds for each column
-                scrollContainers.forEach((container, index) => {
-                    let scrollDelta = delta;
-                    
-                    // Left and right columns scroll 1.5x faster
-                    if (index === 0 || index === 2) {
-                        scrollDelta = delta * 1.5;
-                    }
-                    
-                    container.scrollTop += scrollDelta;
+                // Apply scroll to all columns at the same speed (for row alignment)
+                scrollContainers.forEach((container) => {
+                    container.scrollTop += delta;
                 });
             }
         }
@@ -682,16 +664,9 @@ function initializeScrollHandlers(viewSelector) {
             const walk = (y - startY) * 1.5; // Smooth scroll speed multiplier
             const delta = -walk;
             
-            // Apply scroll with different speeds for each column
-            scrollContainers.forEach((c, index) => {
-                let scrollDelta = delta;
-                
-                // Left and right columns scroll 1.5x faster
-                if (index === 0 || index === 2) {
-                    scrollDelta = delta * 1.5;
-                }
-                
-                c.scrollTop = scrollTop + scrollDelta;
+            // Apply scroll to all columns at the same speed (for row alignment)
+            scrollContainers.forEach((c) => {
+                c.scrollTop = scrollTop + delta;
             });
         });
         
@@ -718,25 +693,10 @@ function initializeScrollHandlers(viewSelector) {
             // Clear any pending sync
             if (scrollTimeout) clearTimeout(scrollTimeout);
             
-            // Sync immediately during active scroll
-            const containerIndex = Array.from(scrollContainers).indexOf(container);
-            scrollContainers.forEach((c, index) => {
+            // Sync immediately during active scroll - all columns at same speed for row alignment
+            scrollContainers.forEach((c) => {
                 if (c === container) return;
-                
-                let delta = scrollDelta;
-                if (containerIndex === 0 || containerIndex === 2) {
-                    if (index === 0 || index === 2) {
-                        delta = scrollDelta;
-                    } else {
-                        delta = scrollDelta / 1.5;
-                    }
-                } else {
-                    if (index === 0 || index === 2) {
-                        delta = scrollDelta * 1.5;
-                    }
-                }
-                
-                c.scrollTop = lastSyncScrollTop + delta;
+                c.scrollTop = lastSyncScrollTop + scrollDelta;
             });
             
             lastSyncScrollTop = currentScrollTop;
@@ -752,19 +712,14 @@ function initializeScrollHandlers(viewSelector) {
             // It will be set to false after momentum ends (handled by scroll timeout)
         }, { passive: true });
         
-        // Individual wheel on column - syncs all columns
+        // Individual wheel on column - syncs all columns at same speed for row alignment
         container.addEventListener('wheel', (e) => {
             if (e.deltaY !== 0) {
                 e.preventDefault();
-                const columnIndex = Array.from(scrollContainers).indexOf(container);
                 const delta = e.deltaY * 0.8;
                 
-                scrollContainers.forEach((c, index) => {
-                    let scrollDelta = delta;
-                    if (index === 0 || index === 2) {
-                        scrollDelta = delta * 1.5;
-                    }
-                    c.scrollTop += scrollDelta;
+                scrollContainers.forEach((c) => {
+                    c.scrollTop += delta;
                 });
             }
         }, { passive: false });
