@@ -553,15 +553,14 @@ function populateLikedView() {
     }, 100);
 }
 
-// Smooth vertical scrolling with synchronized columns
-document.addEventListener('DOMContentLoaded', async () => {
-    // Load colors and populate columns
-    const colors = await loadColors();
-    populateColumns(colors);
+// Initialize scroll handlers for a view
+function initializeScrollHandlers(viewSelector) {
+    const view = document.querySelector(viewSelector);
+    if (!view) return;
     
-    // Only get scroll containers from main view initially
-    const mainViewElement = document.getElementById('main-view');
-    const scrollContainers = mainViewElement ? mainViewElement.querySelectorAll('[data-scroll-container]') : [];
+    const scrollContainers = view.querySelectorAll('[data-scroll-container]');
+    if (scrollContainers.length === 0) return;
+    
     let isSyncing = false;
     
     // Function to sync all columns with different speeds for left/right columns
@@ -591,8 +590,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Global wheel event to sync all columns with smooth scrolling
     let lastScrollTop = 0;
     
-    document.addEventListener('wheel', (e) => {
+    // Remove existing wheel listener if any (by using a namespaced handler)
+    const wheelHandler = (e) => {
         if (e.deltaY !== 0) {
+            // Only handle if the event is for this view's containers
+            const target = e.target.closest(viewSelector);
+            if (!target) return;
+            
             e.preventDefault();
             const firstContainer = scrollContainers[0];
             if (firstContainer) {
@@ -613,7 +617,10 @@ document.addEventListener('DOMContentLoaded', async () => {
                 });
             }
         }
-    }, { passive: false });
+    };
+    
+    // Add wheel listener to the view container
+    view.addEventListener('wheel', wheelHandler, { passive: false });
     
     // Individual column interactions
     scrollContainers.forEach(container => {
@@ -697,17 +704,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         container.addEventListener('wheel', (e) => {
             if (e.deltaY !== 0) {
                 e.preventDefault();
+                const columnIndex = Array.from(scrollContainers).indexOf(container);
                 const delta = e.deltaY * 0.8;
                 
-                // Apply scroll with different speeds for each column
                 scrollContainers.forEach((c, index) => {
                     let scrollDelta = delta;
-                    
-                    // Left and right columns scroll 1.5x faster
                     if (index === 0 || index === 2) {
                         scrollDelta = delta * 1.5;
                     }
-                    
                     c.scrollTop += scrollDelta;
                 });
             }
@@ -736,7 +740,57 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
     
     // Keyboard navigation - syncs all columns
+    const keyHandler = (e) => {
+        const firstContainer = scrollContainers[0];
+        if (!firstContainer) return;
+        
+        if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            const delta = -300;
+            
+            scrollContainers.forEach((container, index) => {
+                let scrollDelta = delta;
+                if (index === 0 || index === 2) {
+                    scrollDelta = delta * 1.5;
+                }
+                container.scrollTop += scrollDelta;
+            });
+        } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            const delta = 300;
+            
+            scrollContainers.forEach((container, index) => {
+                let scrollDelta = delta;
+                if (index === 0 || index === 2) {
+                    scrollDelta = delta * 1.5;
+                }
+                container.scrollTop += scrollDelta;
+            });
+        }
+    };
+    
+    // Only add keyboard handler once globally (it will work for active view)
+    // We'll handle this in the main initialization
+}
+
+// Smooth vertical scrolling with synchronized columns
+document.addEventListener('DOMContentLoaded', async () => {
+    // Load colors and populate columns
+    const colors = await loadColors();
+    populateColumns(colors);
+    
+    // Initialize scroll handlers for main view
+    initializeScrollHandlers('#main-view');
+    
+    // Global keyboard navigation (works for active view)
     document.addEventListener('keydown', (e) => {
+        const mainView = document.getElementById('main-view');
+        const likedView = document.getElementById('liked-view');
+        const activeView = mainView && mainView.style.display !== 'none' ? mainView : likedView;
+        
+        if (!activeView) return;
+        
+        const scrollContainers = activeView.querySelectorAll('[data-scroll-container]');
         const firstContainer = scrollContainers[0];
         if (!firstContainer) return;
         
@@ -791,6 +845,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         isLikedViewActive = true;
         mainScreen.classList.add('liked-view-active');
         populateLikedView();
+        
+        // Initialize scroll handlers for liked view
+        setTimeout(() => {
+            initializeScrollHandlers('#liked-view');
+        }, 100);
     }
     
     function switchToMainView() {
