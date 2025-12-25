@@ -229,6 +229,16 @@
         
         .similar-colors-section .color-item.enlarged:hover {
         }
+
+        /* Brief glow when releasing after a hold-like */
+        .similar-colors-section .color-item.like-release {
+            animation: likeReleaseGlow 220ms ease-out;
+        }
+
+        @keyframes likeReleaseGlow {
+            0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.45); }
+            100% { box-shadow: 0 0 0 14px rgba(255, 107, 107, 0); }
+        }
         
         .color-info-overlay {
             position: absolute;
@@ -465,6 +475,7 @@
         const uploadedImageContainer = document.getElementById('uploaded-image-container');
         const canvas = document.getElementById('color-canvas');
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        const HOLD_MS = window.LIKE_HOLD_MS || 1500; // inherit global hold time
 
         // Keep the camera grid items perfectly square at 4 columns
         function updateCameraGridRowHeight() {
@@ -609,10 +620,33 @@
                 colorDiv.dataset.hexcode = color.hexcode;
                 colorDiv.dataset.name = color.name;
                 colorDiv.dataset.brand = color.brand;
+                let holdTimer = null;
+                let holdStart = 0;
+                let holdTriggered = false;
+                let stopOverlay = null;
                 
-                // Add click handler to toggle enlarged state with 1 second delay
+                const clearHold = () => {
+                    if (holdTimer) {
+                        clearTimeout(holdTimer);
+                        holdTimer = null;
+                    }
+                };
+                
+                const triggerReleaseAnimation = () => {
+                    colorDiv.classList.remove('like-release');
+                    // force reflow to restart animation
+                    void colorDiv.offsetWidth;
+                    colorDiv.classList.add('like-release');
+                    setTimeout(() => colorDiv.classList.remove('like-release'), 260);
+                };
+                
+                // Single click to toggle enlarged state (no delay)
                 colorDiv.addEventListener('click', function(e) {
                     e.stopPropagation();
+                    if (colorDiv.dataset.holdLiked === 'true') {
+                        delete colorDiv.dataset.holdLiked;
+                        return;
+                    }
                     
                     // Toggle enlarged state
                     const isEnlarged = colorDiv.classList.contains('enlarged');
@@ -637,46 +671,63 @@
                             existingInfo.remove();
                         }
                     } else {
-                        // Add 1 second delay before expanding so user can double-click to like
-                        setTimeout(() => {
-                            colorDiv.classList.add('enlarged');
-                            
-                            // Create info overlay inside the box
-                            const infoOverlay = document.createElement('div');
-                            infoOverlay.className = 'color-info-overlay';
-                            infoOverlay.innerHTML = `
-                                <div class="color-info-name">${color.name}</div>
-                                <div class="color-info-brand">${color.brand}</div>
-                                <div class="color-info-id">ID: ${color.id}</div>
-                            `;
-                            colorDiv.appendChild(infoOverlay);
-                        }, 1000);
+                        colorDiv.classList.add('enlarged');
+                        
+                        // Create info overlay inside the box
+                        const infoOverlay = document.createElement('div');
+                        infoOverlay.className = 'color-info-overlay';
+                        infoOverlay.innerHTML = `
+                            <div class="color-info-name">${color.name}</div>
+                            <div class="color-info-brand">${color.brand}</div>
+                            <div class="color-info-id">ID: ${color.id}</div>
+                        `;
+                        colorDiv.appendChild(infoOverlay);
                     }
                 });
                 
-                // Add double-click to like
-                colorDiv.addEventListener('dblclick', async function(e) {
-                    e.stopPropagation();
-                    if (window.toggleLikeColor) {
-                        await window.toggleLikeColor(color);
-                        
-                        // Toggle heart icon after like status is updated
-                        const existingHeart = colorDiv.querySelector('.heart-icon');
-                        if (existingHeart) {
-                            existingHeart.remove();
-                        } else {
-                            const heartIcon = document.createElement('span');
-                            heartIcon.className = 'heart-icon';
-                            heartIcon.innerHTML = '♥';
-                            colorDiv.appendChild(heartIcon);
+                // Press-and-hold to like (triggers on release after 2.2s)
+                colorDiv.addEventListener('pointerdown', (e) => {
+                    holdStart = Date.now();
+                    holdTriggered = false;
+                    clearHold();
+                    if (stopOverlay) stopOverlay();
+                    if (window.startHoldOverlay) {
+                        stopOverlay = window.startHoldOverlay(colorDiv, HOLD_MS);
+                    }
+                    holdTimer = setTimeout(() => {
+                        holdTriggered = true;
+                    }, HOLD_MS);
+                });
+
+                const handleHoldRelease = async (e) => {
+                    if (!holdStart) return;
+                    const duration = Date.now() - holdStart;
+                    const shouldLike = holdTriggered || duration >= HOLD_MS;
+                    clearHold();
+                    holdStart = 0;
+                    if (stopOverlay) {
+                        stopOverlay();
+                        stopOverlay = null;
+                    }
+                    if (shouldLike && window.toggleLikeColor) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        const wasLiked = (window.likedColors || []).some(c => c.id === color.id);
+                        if (window.showHoldCompleteIcon) {
+                            window.showHoldCompleteIcon(colorDiv, !wasLiked);
                         }
-                        
-                        // Update the liked colors bar on camera screen
+                        colorDiv.dataset.holdLiked = 'true';
+                        await window.toggleLikeColor(color);
+                        triggerReleaseAnimation();
                         if (typeof updateLikedColorsBar === 'function') {
                             updateLikedColorsBar();
                         }
                     }
-                });
+                };
+
+                colorDiv.addEventListener('pointerup', handleHoldRelease);
+                colorDiv.addEventListener('pointercancel', () => { clearHold(); holdStart = 0; holdTriggered = false; if (stopOverlay) { stopOverlay(); stopOverlay = null; } });
+                colorDiv.addEventListener('pointerleave', () => { clearHold(); holdStart = 0; holdTriggered = false; if (stopOverlay) { stopOverlay(); stopOverlay = null; } });
                 
                 // Add heart icon if liked - use global likedColors variable
                 if (typeof likedColors !== 'undefined' && likedColors && likedColors.find(c => c.id === color.id)) {

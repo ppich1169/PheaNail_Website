@@ -461,6 +461,51 @@ async function loadSalons() {
 }
 
 // Store liked colors
+const LIKE_HOLD_MS = 1500; // 1.5 second press to like/unlike
+
+function ensureHoldOverlay(el) {
+    let overlay = el.querySelector('.hold-overlay');
+    if (!overlay) {
+        overlay = document.createElement('div');
+        overlay.className = 'hold-overlay';
+        el.appendChild(overlay);
+    }
+    return overlay;
+}
+
+function startHoldOverlay(el, duration = LIKE_HOLD_MS) {
+    const overlay = ensureHoldOverlay(el);
+    let rafId = null;
+    overlay.style.transform = 'scaleY(0)';
+    const start = performance.now();
+    const step = (now) => {
+        const pct = Math.min(1, (now - start) / duration);
+        overlay.style.transform = `scaleY(${pct})`;
+        if (pct < 1) rafId = requestAnimationFrame(step);
+    };
+    rafId = requestAnimationFrame(step);
+    return () => {
+        if (rafId) cancelAnimationFrame(rafId);
+        overlay.style.transform = 'scaleY(0)';
+    };
+}
+
+// Expose overlay helper globally for camera page
+window.startHoldOverlay = startHoldOverlay;
+
+function showHoldCompleteIcon(el, willLike = true) {
+    let icon = el.querySelector('.hold-complete-icon');
+    if (!icon) {
+        icon = document.createElement('div');
+        icon.className = 'hold-complete-icon';
+        el.appendChild(icon);
+    }
+    icon.textContent = willLike ? '♥' : '✕';
+    icon.classList.remove('show');
+    void icon.offsetWidth;
+    icon.classList.add('show');
+    setTimeout(() => icon.classList.remove('show'), 420);
+}
 let likedColors = [];
 let allColors = []; // Store all colors for search functionality
 let allSalons = []; // Store all salons for search functionality
@@ -732,19 +777,35 @@ function createColorSquare(color, isLikedView = false) {
         square.appendChild(heartIcon);
     }
     
+    let holdTimer = null;
+    let holdStart = 0;
+    let holdTriggered = false;
+    let stopOverlay = null;
+
+    const clearHold = () => {
+        if (holdTimer) {
+            clearTimeout(holdTimer);
+            holdTimer = null;
+        }
+    };
+
+    const triggerReleaseAnimation = () => {
+        square.classList.remove('like-release');
+        void square.offsetWidth; // restart animation
+        square.classList.add('like-release');
+        setTimeout(() => square.classList.remove('like-release'), 260);
+    };
+
     // Single click to expand square (only in main view)
     if (!isLikedView) {
-        let expandTimer = null;
         square.addEventListener('click', (e) => {
-            // Don't trigger if clicking on heart icon
+            // Don't trigger if clicking on heart icon or if a hold like just fired
             if (e.target.classList.contains('heart-icon')) {
                 return;
             }
-            
-            // Clear any pending expansion
-            if (expandTimer) {
-                clearTimeout(expandTimer);
-                expandTimer = null;
+            if (square.dataset.holdLiked === 'true') {
+                delete square.dataset.holdLiked;
+                return;
             }
             
             // If already expanded, collapse immediately
@@ -765,23 +826,20 @@ function createColorSquare(color, isLikedView = false) {
                 }
             });
             
-            // Add 1 second delay before expanding
-            expandTimer = setTimeout(() => {
-                // Toggle expansion
-                square.classList.add('expanded');
-                
-                // Create expanded info display
-                const expandedInfo = document.createElement('div');
-                expandedInfo.className = 'expanded-info';
-                expandedInfo.innerHTML = `
-                    <div class="expanded-info-content">
-                        <div class="expanded-name">${color.name}</div>
-                        <div class="expanded-brand">${color.brand}</div>
-                        <div class="expanded-id">ID: ${color.id}</div>
-                    </div>
-                `;
-                square.appendChild(expandedInfo);
-            }, 250);
+            // Instant expand (no delay)
+            square.classList.add('expanded');
+            
+            // Create expanded info display
+            const expandedInfo = document.createElement('div');
+            expandedInfo.className = 'expanded-info';
+            expandedInfo.innerHTML = `
+                <div class="expanded-info-content">
+                    <div class="expanded-name">${color.name}</div>
+                    <div class="expanded-brand">${color.brand}</div>
+                    <div class="expanded-id">ID: ${color.id}</div>
+                </div>
+            `;
+            square.appendChild(expandedInfo);
         });
     } else {
         // Liked view: single click to show info
@@ -789,6 +847,10 @@ function createColorSquare(color, isLikedView = false) {
         square.addEventListener('click', (e) => {
             // Don't trigger if clicking on heart icon in liked view
             if (e.target.classList.contains('heart-icon')) {
+                return;
+            }
+            if (square.dataset.holdLiked === 'true') {
+                delete square.dataset.holdLiked;
                 return;
             }
             
@@ -816,32 +878,42 @@ function createColorSquare(color, isLikedView = false) {
         });
     }
     
-    // Double click to like (only in main view)
-    if (!isLikedView) {
-        square.addEventListener('dblclick', async (e) => {
+    // Press-and-hold to like/unlike
+    square.addEventListener('pointerdown', () => {
+        holdStart = Date.now();
+        holdTriggered = false;
+        clearHold();
+        if (stopOverlay) stopOverlay();
+        stopOverlay = startHoldOverlay(square, LIKE_HOLD_MS);
+        holdTimer = setTimeout(() => {
+            holdTriggered = true;
+        }, LIKE_HOLD_MS);
+    });
+
+    const handleHoldRelease = async (e) => {
+        if (!holdStart) return;
+        const duration = Date.now() - holdStart;
+        const shouldToggle = holdTriggered || duration >= LIKE_HOLD_MS;
+        clearHold();
+        holdStart = 0;
+        if (stopOverlay) {
+            stopOverlay();
+            stopOverlay = null;
+        }
+        if (shouldToggle) {
             e.preventDefault();
             e.stopPropagation();
+            const wasLiked = likedColors.some(c => c.id === color.id);
+            showHoldCompleteIcon(square, !wasLiked);
+            square.dataset.holdLiked = 'true';
             await toggleLikeColor(color, square);
-        });
-    } else {
-        // In liked view, double-click heart to unlike
-        heartIcon.addEventListener('dblclick', async (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            e.stopImmediatePropagation();
-            await toggleLikeColor(color, square);
-            // Remove from liked view and refresh
-            populateLikedView();
-        });
-        
-        // Also allow double-click on the square itself in liked view
-        square.addEventListener('dblclick', async (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            await toggleLikeColor(color, square);
-            populateLikedView();
-        });
-    }
+            triggerReleaseAnimation();
+        }
+    };
+
+    square.addEventListener('pointerup', handleHoldRelease);
+    square.addEventListener('pointercancel', () => { clearHold(); holdStart = 0; holdTriggered = false; if (stopOverlay) { stopOverlay(); stopOverlay = null; } });
+    square.addEventListener('pointerleave', () => { clearHold(); holdStart = 0; holdTriggered = false; if (stopOverlay) { stopOverlay(); stopOverlay = null; } });
     
     return square;
 }
@@ -2140,27 +2212,71 @@ document.addEventListener('DOMContentLoaded', async () => {
             heartIcon.className = 'heart-icon expanded-grid-heart';
             heartIcon.innerHTML = '♥';
             gridItem.appendChild(heartIcon);
-            
-            // Add double-click handler to remove from liked
-            gridItem.addEventListener('dblclick', (e) => {
-                e.stopPropagation();
-                // Find the color in likedColors and remove it
-                const colorIndex = likedColors.findIndex(c => c.id === color.id);
-                if (colorIndex !== -1) {
-                    likedColors.splice(colorIndex, 1);
-                    saveLikedColors(); // Save to localStorage
-                    // Update UI
-                    updateLikedColorsBar();
-                    populateGridView();
-                    // Update all squares with this color in main view
-                    const allSquares = document.querySelectorAll(`[data-color-id="${color.id}"]`);
-                    allSquares.forEach(sq => sq.classList.remove('liked'));
+
+            let holdTimer = null;
+            let holdStart = 0;
+            let holdTriggered = false;
+            let stopOverlay = null;
+
+            const clearHold = () => {
+                if (holdTimer) {
+                    clearTimeout(holdTimer);
+                    holdTimer = null;
                 }
+            };
+
+            const triggerReleaseAnimation = () => {
+                gridItem.classList.remove('like-release');
+                void gridItem.offsetWidth;
+                gridItem.classList.add('like-release');
+                setTimeout(() => gridItem.classList.remove('like-release'), 260);
+            };
+
+            // Press-and-hold to unlike from expanded grid
+            gridItem.addEventListener('pointerdown', () => {
+                holdStart = Date.now();
+                holdTriggered = false;
+                clearHold();
+                if (stopOverlay) stopOverlay();
+                stopOverlay = startHoldOverlay(gridItem, LIKE_HOLD_MS);
+                holdTimer = setTimeout(() => {
+                    holdTriggered = true;
+                }, LIKE_HOLD_MS);
             });
+
+            const handleGridHoldRelease = async (e) => {
+                if (!holdStart) return;
+                const duration = Date.now() - holdStart;
+                const shouldToggle = holdTriggered || duration >= LIKE_HOLD_MS;
+                clearHold();
+                holdStart = 0;
+                if (stopOverlay) {
+                    stopOverlay();
+                    stopOverlay = null;
+                }
+                if (shouldToggle) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const wasLiked = likedColors.some(c => c.id === color.id);
+                    showHoldCompleteIcon(gridItem, !wasLiked);
+                    gridItem.dataset.holdLiked = 'true';
+                    await toggleLikeColor(color, gridItem);
+                    triggerReleaseAnimation();
+                    populateGridView();
+                }
+            };
+
+            gridItem.addEventListener('pointerup', handleGridHoldRelease);
+            gridItem.addEventListener('pointercancel', () => { clearHold(); holdStart = 0; holdTriggered = false; if (stopOverlay) { stopOverlay(); stopOverlay = null; } });
+            gridItem.addEventListener('pointerleave', () => { clearHold(); holdStart = 0; holdTriggered = false; if (stopOverlay) { stopOverlay(); stopOverlay = null; } });
             
             // Add click handler to toggle enlarged state
             gridItem.addEventListener('click', (e) => {
                 e.stopPropagation();
+                if (gridItem.dataset.holdLiked === 'true') {
+                    delete gridItem.dataset.holdLiked;
+                    return;
+                }
                 
                 // Toggle enlarged state
                 const isEnlarged = gridItem.classList.contains('enlarged');

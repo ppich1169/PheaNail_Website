@@ -497,6 +497,16 @@ html, body {
     background-color: #f9f9f9;
 }
 
+.grid-color-item.like-release,
+.scroll-item.like-release {
+    animation: likeReleaseGlow 220ms ease-out;
+}
+
+@keyframes likeReleaseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.45); }
+    100% { box-shadow: 0 0 0 14px rgba(255, 107, 107, 0); }
+}
+
 /* X button for removing liked colors */
 .remove-like-button {
     position: absolute;
@@ -766,6 +776,37 @@ html, body {
 
 .scroll-item.liked .heart-icon {
     display: block;
+}
+
+.hold-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    pointer-events: none;
+    transform: scaleY(0);
+    transform-origin: center bottom;
+    transition: none;
+}
+
+.hold-complete-icon {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: #ff6b6b;
+    opacity: 0;
+    transform: scale(0.7);
+    pointer-events: none;
+    transition: opacity 0.12s ease, transform 0.12s ease;
+    text-shadow: 0 2px 6px rgba(0,0,0,0.35);
+}
+
+.hold-complete-icon.show {
+    opacity: 1;
+    transform: scale(1);
 }
 
 .scroll-item:not(.liked) .heart-icon {

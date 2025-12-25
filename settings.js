@@ -1,302 +1,302 @@
-// ------------------------------------------------
-// SUPABASE INITIALIZATION
-// ------------------------------------------------
+    // ------------------------------------------------
+    // SUPABASE INITIALIZATION
+    // ------------------------------------------------
 
-const SUPABASE_URL = 'https://rgpulmdddddiqghywjru.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_KyeelcK5jHgrRJENADF99A_Pimquomh';
-const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const SUPABASE_URL = 'https://rgpulmdddddiqghywjru.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_KyeelcK5jHgrRJENADF99A_Pimquomh';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// ------------------------------------------------
-// SUPABASE AUTH & DATA FUNCTIONS
-// ------------------------------------------------
+    // ------------------------------------------------
+    // SUPABASE AUTH & DATA FUNCTIONS
+    // ------------------------------------------------
 
-async function getCurrentUser() {
-    const { data: { user } } = await supabaseClient.auth.getUser();
-    return user;
-}
-
-async function getCurrentUserProfile() {
-    const user = await getCurrentUser();
-    if (!user) return null;
-
-    const { data, error } = await supabaseClient
-        .from('profiles')
-        .select('*')
-        .eq('id', user.id)
-        .single();
-
-    if (error) {
-        console.error('Error fetching profile:', error.message);
-        return null;
+    async function getCurrentUser() {
+        const { data: { user } } = await supabaseClient.auth.getUser();
+        return user;
     }
-    return data;
-}
 
-async function signOut() {
-    const { error } = await supabaseClient.auth.signOut();
-    if (error) {
-        console.error('Error signing out:', error.message);
-    } else {
-        // Redirect to main page after logout
-        window.location.href = 'index.html';
-    }
-}
+    async function getCurrentUserProfile() {
+        const user = await getCurrentUser();
+        if (!user) return null;
 
-function updateAccountInfo(profile, user) {
-    const nameEl = document.getElementById('account-name');
-    const emailEl = document.getElementById('account-email');
-    const phoneEl = document.getElementById('account-phone');
-    const salonEl = document.getElementById('account-salon');
-    const likedCountEl = document.getElementById('account-liked-count');
+        const { data, error } = await supabaseClient
+            .from('profiles')
+            .select('*')
+            .eq('id', user.id)
+            .single();
 
-    if (user && profile) {
-        nameEl.textContent = profile.name || 'N/A';
-        emailEl.textContent = user.email || 'N/A';
-        phoneEl.textContent = profile.phone || 'N/A';
-        salonEl.textContent = profile.preferred_salon || 'Not selected';
-        const likedCount = profile.liked_colors?.length || 0;
-        likedCountEl.textContent = `${likedCount} ${likedCount === 1 ? 'color' : 'colors'}`;
-    } else {
-        nameEl.textContent = 'User Name';
-        emailEl.textContent = 'user@example.com';
-        phoneEl.textContent = '(555) 123-4567';
-        salonEl.textContent = 'Not selected';
-        likedCountEl.textContent = '0 colors';
-    }
-}
-
-// ------------------------------------------------
-// PAGE INITIALIZATION
-// ------------------------------------------------
-
-let allSalons = [];
-let currentProfile = null;
-
-document.addEventListener('DOMContentLoaded', async () => {
-    // Check if user is logged in
-    const currentUser = await getCurrentUser();
-    const loginButton = document.getElementById('login-button');
-    const salonLocationButton = document.getElementById('salon-location-button');
-    
-    if (currentUser) {
-        console.log('User logged in:', currentUser.email);
-        const profile = await getCurrentUserProfile();
-        currentProfile = profile;
-        console.log('Profile loaded:', profile);
-        console.log('Phone:', profile?.phone);
-        console.log('Preferred Salon:', profile?.preferred_salon);
-        updateAccountInfo(profile, currentUser);
-        
-        // Update salon location button with preferred salon
-        if (profile?.preferred_salon && salonLocationButton) {
-            salonLocationButton.innerHTML = `
-                <span class="material-icons location-icon">location_on</span>
-                <span>${profile.preferred_salon}</span>
-            `;
+        if (error) {
+            console.error('Error fetching profile:', error.message);
+            return null;
         }
-        
-        // Hide login button if user is already logged in
-        if (loginButton) {
-            loginButton.style.display = 'none';
+        return data;
+    }
+
+    async function signOut() {
+        const { error } = await supabaseClient.auth.signOut();
+        if (error) {
+            console.error('Error signing out:', error.message);
+        } else {
+            // Redirect to main page after logout
+            window.location.href = 'index.html';
         }
-    } else {
-        console.log('No user logged in, redirecting to index.html');
-        // Redirect to main page if not logged in
-        window.location.href = 'index.html';
     }
 
-    // Load salons for dropdown
-    loadAllSalons();
+    function updateAccountInfo(profile, user) {
+        const nameEl = document.getElementById('account-name');
+        const emailEl = document.getElementById('account-email');
+        const phoneEl = document.getElementById('account-phone');
+        const salonEl = document.getElementById('account-salon');
+        const likedCountEl = document.getElementById('account-liked-count');
 
-    // Logout button
-    const logoutButton = document.getElementById('logout-button');
-    if (logoutButton) {
-        logoutButton.addEventListener('click', signOut);
+        if (user && profile) {
+            nameEl.textContent = profile.name || 'N/A';
+            emailEl.textContent = user.email || 'N/A';
+            phoneEl.textContent = profile.phone || 'N/A';
+            salonEl.textContent = profile.preferred_salon || 'Not selected';
+            const likedCount = profile.liked_colors?.length || 0;
+            likedCountEl.textContent = `${likedCount} ${likedCount === 1 ? 'color' : 'colors'}`;
+        } else {
+            nameEl.textContent = 'User Name';
+            emailEl.textContent = 'user@example.com';
+            phoneEl.textContent = '(555) 123-4567';
+            salonEl.textContent = 'Not selected';
+            likedCountEl.textContent = '0 colors';
+        }
     }
 
-    // Edit Profile button and modal
-    const editProfileButton = document.getElementById('edit-profile-button');
-    const editProfileModal = document.getElementById('edit-profile-modal');
-    const editProfileCancel = document.getElementById('edit-profile-cancel');
-    const editProfileForm = document.getElementById('edit-profile-form');
+    // ------------------------------------------------
+    // PAGE INITIALIZATION
+    // ------------------------------------------------
 
-    if (editProfileButton) {
-        editProfileButton.addEventListener('click', () => {
-            // Populate form with current values
-            document.getElementById('edit-name').value = currentProfile?.name || '';
-            document.getElementById('edit-phone').value = currentProfile?.phone || '';
-            document.getElementById('edit-salon').value = currentProfile?.preferred_salon || '';
-            editProfileModal.classList.add('show');
-        });
-    }
+    let allSalons = [];
+    let currentProfile = null;
 
-    if (editProfileCancel) {
-        editProfileCancel.addEventListener('click', () => {
-            editProfileModal.classList.remove('show');
-        });
-    }
-
-    if (editProfileForm) {
-        editProfileForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            await saveProfileChanges();
-        });
-    }
-
-    // Change Password button and modal
-    const changePasswordButton = document.getElementById('change-password-button');
-    const changePasswordModal = document.getElementById('change-password-modal');
-    const changePasswordCancel = document.getElementById('change-password-cancel');
-    const changePasswordForm = document.getElementById('change-password-form');
-
-    if (changePasswordButton) {
-        changePasswordButton.addEventListener('click', () => {
-            changePasswordModal.classList.add('show');
-        });
-    }
-
-    if (changePasswordCancel) {
-        changePasswordCancel.addEventListener('click', () => {
-            changePasswordModal.classList.remove('show');
-        });
-    }
-
-    if (changePasswordForm) {
-        changePasswordForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            await handleChangePassword();
-        });
-    }
-
-    // Salon search in edit profile
-    const salonInput = document.getElementById('edit-salon');
-    if (salonInput) {
-        salonInput.addEventListener('input', async (e) => {
-            const searchTerm = e.target.value.trim();
-            if (searchTerm.length > 0) {
-                const results = await searchSalons(searchTerm);
-                displaySalonDropdown(results, 'edit-salon-dropdown');
-            } else {
-                document.getElementById('edit-salon-dropdown').innerHTML = '';
-            }
-        });
-    }
-});
-
-async function loadAllSalons() {
-    const { data, error } = await supabaseClient
-        .from('salons')
-        .select('*')
-        .order('name');
-
-    if (error) {
-        console.error('Error loading salons:', error.message);
-    } else {
-        allSalons = data || [];
-    }
-}
-
-async function searchSalons(searchTerm) {
-    const filtered = allSalons.filter(salon =>
-        salon.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        salon.city?.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        salon.address?.toLowerCase().includes(searchTerm.toLowerCase())
-    );
-    return filtered.slice(0, 10);
-}
-
-function displaySalonDropdown(salons, dropdownId) {
-    const dropdown = document.getElementById(dropdownId);
-    dropdown.innerHTML = '';
-
-    salons.forEach(salon => {
-        const item = document.createElement('div');
-        item.className = 'dropdown-item';
-        item.textContent = `${salon.name}${salon.city ? ` - ${salon.city}` : ''}`;
-        item.addEventListener('click', () => {
-            document.getElementById('edit-salon').value = salon.name;
-            dropdown.innerHTML = '';
-        });
-        dropdown.appendChild(item);
-    });
-}
-
-async function saveProfileChanges() {
-    const name = document.getElementById('edit-name').value.trim();
-    const phone = document.getElementById('edit-phone').value.trim();
-    const preferredSalon = document.getElementById('edit-salon').value.trim();
-
-    if (!name) {
-        alert('Name is required');
-        return;
-    }
-
-    const user = await getCurrentUser();
-    if (!user) {
-        alert('User not logged in');
-        return;
-    }
-
-    const { error } = await supabaseClient
-        .from('profiles')
-        .update({
-            name,
-            phone,
-            preferred_salon: preferredSalon || null
-        })
-        .eq('id', user.id);
-
-    if (error) {
-        alert(`Error saving profile: ${error.message}`);
-        console.error('Error:', error);
-    } else {
-        alert('Profile updated successfully!');
-        // Reload profile and close modal
-        currentProfile = await getCurrentUserProfile();
+    document.addEventListener('DOMContentLoaded', async () => {
+        // Check if user is logged in
         const currentUser = await getCurrentUser();
-        updateAccountInfo(currentProfile, currentUser);
-        document.getElementById('edit-profile-modal').classList.remove('show');
-    }
-}
+        const loginButton = document.getElementById('login-button');
+        const salonLocationButton = document.getElementById('salon-location-button');
+        
+        if (currentUser) {
+            console.log('User logged in:', currentUser.email);
+            const profile = await getCurrentUserProfile();
+            currentProfile = profile;
+            console.log('Profile loaded:', profile);
+            console.log('Phone:', profile?.phone);
+            console.log('Preferred Salon:', profile?.preferred_salon);
+            updateAccountInfo(profile, currentUser);
+            
+            // Update salon location button with preferred salon
+            if (profile?.preferred_salon && salonLocationButton) {
+                salonLocationButton.innerHTML = `
+                    <span class="material-icons location-icon">location_on</span>
+                    <span>${profile.preferred_salon}</span>
+                `;
+            }
+            
+            // Hide login button if user is already logged in
+            if (loginButton) {
+                loginButton.style.display = 'none';
+            }
+        } else {
+            console.log('No user logged in, redirecting to index.html');
+            // Redirect to main page if not logged in
+            window.location.href = 'index.html';
+        }
 
-async function handleChangePassword() {
-    const currentPassword = document.getElementById('current-password').value;
-    const newPassword = document.getElementById('new-password').value;
-    const confirmPassword = document.getElementById('confirm-password').value;
+        // Load salons for dropdown
+        loadAllSalons();
 
-    if (!currentPassword || !newPassword || !confirmPassword) {
-        alert('All fields are required');
-        return;
-    }
+        // Logout button
+        const logoutButton = document.getElementById('logout-button');
+        if (logoutButton) {
+            logoutButton.addEventListener('click', signOut);
+        }
 
-    if (newPassword !== confirmPassword) {
-        alert('New passwords do not match');
-        return;
-    }
+        // Edit Profile button and modal
+        const editProfileButton = document.getElementById('edit-profile-button');
+        const editProfileModal = document.getElementById('edit-profile-modal');
+        const editProfileCancel = document.getElementById('edit-profile-cancel');
+        const editProfileForm = document.getElementById('edit-profile-form');
 
-    if (newPassword.length < 6) {
-        alert('New password must be at least 6 characters');
-        return;
-    }
+        if (editProfileButton) {
+            editProfileButton.addEventListener('click', () => {
+                // Populate form with current values
+                document.getElementById('edit-name').value = currentProfile?.name || '';
+                document.getElementById('edit-phone').value = currentProfile?.phone || '';
+                document.getElementById('edit-salon').value = currentProfile?.preferred_salon || '';
+                editProfileModal.classList.add('show');
+            });
+        }
 
-    const user = await getCurrentUser();
-    if (!user) {
-        alert('User not logged in');
-        return;
-    }
+        if (editProfileCancel) {
+            editProfileCancel.addEventListener('click', () => {
+                editProfileModal.classList.remove('show');
+            });
+        }
 
-    // Update password
-    const { error } = await supabaseClient.auth.updateUser({
-        password: newPassword
+        if (editProfileForm) {
+            editProfileForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await saveProfileChanges();
+            });
+        }
+
+        // Change Password button and modal
+        const changePasswordButton = document.getElementById('change-password-button');
+        const changePasswordModal = document.getElementById('change-password-modal');
+        const changePasswordCancel = document.getElementById('change-password-cancel');
+        const changePasswordForm = document.getElementById('change-password-form');
+
+        if (changePasswordButton) {
+            changePasswordButton.addEventListener('click', () => {
+                changePasswordModal.classList.add('show');
+            });
+        }
+
+        if (changePasswordCancel) {
+            changePasswordCancel.addEventListener('click', () => {
+                changePasswordModal.classList.remove('show');
+            });
+        }
+
+        if (changePasswordForm) {
+            changePasswordForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                await handleChangePassword();
+            });
+        }
+
+        // Salon search in edit profile
+        const salonInput = document.getElementById('edit-salon');
+        if (salonInput) {
+            salonInput.addEventListener('input', async (e) => {
+                const searchTerm = e.target.value.trim();
+                if (searchTerm.length > 0) {
+                    const results = await searchSalons(searchTerm);
+                    displaySalonDropdown(results, 'edit-salon-dropdown');
+                } else {
+                    document.getElementById('edit-salon-dropdown').innerHTML = '';
+                }
+            });
+        }
     });
 
-    if (error) {
-        alert(`Error changing password: ${error.message}`);
-        console.error('Error:', error);
-    } else {
-        alert('Password changed successfully!');
-        // Clear form and close modal
-        document.getElementById('change-password-form').reset();
-        document.getElementById('change-password-modal').classList.remove('show');
+    async function loadAllSalons() {
+        const { data, error } = await supabaseClient
+            .from('salons')
+            .select('*')
+            .order('name');
+
+        if (error) {
+            console.error('Error loading salons:', error.message);
+        } else {
+            allSalons = data || [];
+        }
     }
-}
+
+    async function searchSalons(searchTerm) {
+        const filtered = allSalons.filter(salon =>
+            salon.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            salon.city?.toLowerCase().includes(searchTerm.toLowerCase()) ||
+            salon.address?.toLowerCase().includes(searchTerm.toLowerCase())
+        );
+        return filtered.slice(0, 10);
+    }
+
+    function displaySalonDropdown(salons, dropdownId) {
+        const dropdown = document.getElementById(dropdownId);
+        dropdown.innerHTML = '';
+
+        salons.forEach(salon => {
+            const item = document.createElement('div');
+            item.className = 'dropdown-item';
+            item.textContent = `${salon.name}${salon.city ? ` - ${salon.city}` : ''}`;
+            item.addEventListener('click', () => {
+                document.getElementById('edit-salon').value = salon.name;
+                dropdown.innerHTML = '';
+            });
+            dropdown.appendChild(item);
+        });
+    }
+
+    async function saveProfileChanges() {
+        const name = document.getElementById('edit-name').value.trim();
+        const phone = document.getElementById('edit-phone').value.trim();
+        const preferredSalon = document.getElementById('edit-salon').value.trim();
+
+        if (!name) {
+            alert('Name is required');
+            return;
+        }
+
+        const user = await getCurrentUser();
+        if (!user) {
+            alert('User not logged in');
+            return;
+        }
+
+        const { error } = await supabaseClient
+            .from('profiles')
+            .update({
+                name,
+                phone,
+                preferred_salon: preferredSalon || null
+            })
+            .eq('id', user.id);
+
+        if (error) {
+            alert(`Error saving profile: ${error.message}`);
+            console.error('Error:', error);
+        } else {
+            alert('Profile updated successfully!');
+            // Reload profile and close modal
+            currentProfile = await getCurrentUserProfile();
+            const currentUser = await getCurrentUser();
+            updateAccountInfo(currentProfile, currentUser);
+            document.getElementById('edit-profile-modal').classList.remove('show');
+        }
+    }
+
+    async function handleChangePassword() {
+        const currentPassword = document.getElementById('current-password').value;
+        const newPassword = document.getElementById('new-password').value;
+        const confirmPassword = document.getElementById('confirm-password').value;
+
+        if (!currentPassword || !newPassword || !confirmPassword) {
+            alert('All fields are required');
+            return;
+        }
+
+        if (newPassword !== confirmPassword) {
+            alert('New passwords do not match');
+            return;
+        }
+
+        if (newPassword.length < 6) {
+            alert('New password must be at least 6 characters');
+            return;
+        }
+
+        const user = await getCurrentUser();
+        if (!user) {
+            alert('User not logged in');
+            return;
+        }
+
+        // Update password
+        const { error } = await supabaseClient.auth.updateUser({
+            password: newPassword
+        });
+
+        if (error) {
+            alert(`Error changing password: ${error.message}`);
+            console.error('Error:', error);
+        } else {
+            alert('Password changed successfully!');
+            // Clear form and close modal
+            document.getElementById('change-password-form').reset();
+            document.getElementById('change-password-modal').classList.remove('show');
+        }
+    }
