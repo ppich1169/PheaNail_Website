@@ -5,6 +5,8 @@
   "main": "screenshot_glitter_colors.js",
   "scripts": {
     "download": "node screenshot_glitter_colors.js"
+  },
+  "dependencies": {
+    "live-server": "^1.2.2"
   }
 }
-

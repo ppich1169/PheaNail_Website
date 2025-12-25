@@ -1,3 +1,172 @@
+// ------------------------------------------------
+// SUPABASE INITIALIZATION
+// ------------------------------------------------
+
+// Replace with your Supabase project's URL and anon key
+const SUPABASE_URL = 'https://rgpulmdddddiqghywjru.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_KyeelcK5jHgrRJENADF99A_Pimquomh';
+
+// IMPORTANT: this assumes supabase-js is loaded globally (window.supabase)
+// Use a unique client variable name to avoid clashing with the global `supabase` UMD export
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+// ------------------------------------------------
+
+
+// ------------------------------------------------
+// SUPABASE AUTH & DATA FUNCTIONS
+// ------------------------------------------------
+
+/**
+ * Signs up a new user and creates their profile.
+ * @param {string} email
+ * @param {string} password
+ * @param {string} name
+ * @param {string} phone
+ * @returns {Promise<object>} The user object or an error.
+ */
+async function signUp(email, password, name, phone) {
+    const { data: { user }, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+            data: {
+                name,
+                phone,
+            }
+        }
+    });
+
+    if (error) {
+        console.error('Error signing up:', error.message);
+        return { error };
+    }
+
+    // Create a profile entry for the new user
+    const { error: profileError } = await supabaseClient
+        .from('profiles')
+        .insert([
+            { id: user.id, name, phone, liked_colors: [] }
+        ]);
+
+    if (profileError) {
+        console.error('Error creating profile:', profileError.message);
+        return { error: profileError };
+    }
+
+    return { user };
+}
+
+/**
+ * Signs in an existing user.
+ * @param {string} email
+ * @param {string} password
+ * @returns {Promise<object>} The user session object or an error.
+ */
+async function signIn(email, password) {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password,
+    });
+
+    if (error) {
+        console.error('Error signing in:', error.message);
+        return { error };
+    }
+    return data;
+}
+
+/**
+ * Signs out the current user.
+ */
+async function signOut() {
+    const { error } = await supabaseClient.auth.signOut();
+    if (error) {
+        console.error('Error signing out:', error.message);
+    }
+}
+
+/**
+ * Gets the current authenticated user.
+ * @returns {Promise<object|null>} The user object or null.
+ */
+async function getCurrentUser() {
+    const { data: { user } } = await supabaseClient.auth.getUser();
+    return user;
+}
+
+/**
+ * Gets the profile for the current authenticated user.
+ * @returns {Promise<object|null>} The user profile object or null.
+ */
+async function getCurrentUserProfile() {
+    const user = await getCurrentUser();
+    if (!user) return null;
+
+    const { data, error } = await supabaseClient
+        .from('profiles')
+        .select('*')
+        .eq('id', user.id)
+        .single();
+
+    if (error) {
+        console.error('Error fetching profile:', error.message);
+        return null;
+    }
+    return data;
+}
+
+/**
+ * Updates the current user's profile.
+ * @param {object} updates - An object with the fields to update.
+ * @returns {Promise<object>} The updated profile data or an error.
+ */
+async function updateUserProfile(updates) {
+    const user = await getCurrentUser();
+    if (!user) return { error: { message: 'No user logged in.' } };
+
+    const { data, error } = await supabaseClient
+        .from('profiles')
+        .update(updates)
+        .eq('id', user.id)
+        .select()
+        .single();
+
+    if (error) {
+        console.error('Error updating profile:', error.message);
+    }
+    return { data, error };
+}
+
+/**
+ * Handles changes in authentication state (login/logout).
+ */
+async function handleAuthStateChange() {
+    supabaseClient.auth.onAuthStateChange(async (event, session) => {
+        if (event === 'SIGNED_IN') {
+            console.log('User signed in:', session.user.email);
+            // Fetch profile and update UI
+            const profile = await getCurrentUserProfile();
+            if (profile) {
+                // Assuming `likedColors` is the global variable for liked colors
+                likedColors = profile.liked_colors || [];
+                updateLikedColorsBar();
+                updateAccountInfo(profile, session.user);
+            }
+        } else if (event === 'SIGNED_OUT') {
+            console.log('User signed out.');
+            // Clear local data and UI
+            likedColors = [];
+            updateLikedColorsBar();
+            updateAccountInfo(null, null);
+        }
+    });
+}
+
+
+// ------------------------------------------------
+// END SUPABASE AUTH & DATA FUNCTIONS
+// ------------------------------------------------
+
 // Load and populate color data
 async function loadColors() {
     // Determine the correct path based on the current location
@@ -312,14 +481,13 @@ function createColorSquare(color, isLikedView = false) {
     square.colorData = color;
     
     // Explicitly check for glitter === true (boolean true only)
-    // Handle cases where glitter might be undefined, null, false, or string values
     const isGlitter = color.glitter === true && typeof color.glitter === 'boolean';
     
     if (isGlitter) {
         // For glitter colors, use the local downloaded image with 60% zoom
         const localImagePath = getLocalGlitterImagePath(color);
         square.style.backgroundImage = `url(${localImagePath})`;
-        square.style.backgroundSize = '166.67%'; // 100% / 0.6 = 166.67% to show 60% of image
+        square.style.backgroundSize = '166.67%';
         square.style.backgroundPosition = 'center';
         square.style.backgroundRepeat = 'no-repeat';
         // Fallback to hexcode in case image fails to load
@@ -332,7 +500,7 @@ function createColorSquare(color, isLikedView = false) {
         };
         img.src = localImagePath;
     } else {
-        // For non-glitter colors, use ONLY the hexcode (no images)
+        // For non-glitter colors, use ONLY the hexcode
         square.style.backgroundColor = color.hexcode;
         square.style.backgroundImage = 'none';
         square.style.backgroundSize = 'auto';
@@ -1079,8 +1247,10 @@ function initializeScrollHandlers(viewSelector) {
     // We'll handle this in the main initialization
 }
 
-// Smooth vertical scrolling with synchronized columns
 document.addEventListener('DOMContentLoaded', async () => {
+    // Initialize Supabase auth state handling
+    handleAuthStateChange();
+
     // Load saved liked colors from localStorage
     loadLikedColors();
     
@@ -1203,42 +1373,54 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
     
-    function switchToSettingsView() {
-        stopAutoScroll('#main-view');
-        stopAutoScroll('#liked-view');
-        mainView.style.display = 'none';
-        likedView.style.display = 'none';
-        if (settingsView) {
-            settingsView.style.display = 'block';
-        }
-        isLikedViewActive = false;
-        isSettingsViewActive = true;
-        mainScreen.classList.add('settings-view-active');
-        updateAccountInfo();
-    }
-    
-    function updateAccountInfo() {
-        // Update liked colors count
-        const likedCountElement = document.getElementById('account-liked-count');
-        if (likedCountElement) {
-            const count = likedColors.length;
-            likedCountElement.textContent = `${count} ${count === 1 ? 'color' : 'colors'}`;
-        }
-        
-        // Update selected salon
-        const salonElement = document.getElementById('account-salon');
-        if (salonElement) {
-            if (selectedSalon) {
-                salonElement.textContent = selectedSalon.name;
-            } else {
-                salonElement.textContent = 'Not selected';
+    async function switchToSettingsView() {
+            stopAutoScroll('#main-view');
+            stopAutoScroll('#liked-view');
+            mainView.style.display = 'none';
+            likedView.style.display = 'none';
+            if (settingsView) {
+                settingsView.style.display = 'block';
             }
-        }
-    }
+            isLikedViewActive = false;
+            isSettingsViewActive = true;
+            mainScreen.classList.add('settings-view-active');
     
+            // Fetch and update account info
+            const user = await getCurrentUser();
+            const profile = await getCurrentUserProfile();
+            updateAccountInfo(profile, user);
+        }
+    
+        function updateAccountInfo(profile, user) {
+            const nameEl = document.getElementById('account-name');
+            const emailEl = document.getElementById('account-email');
+            const phoneEl = document.getElementById('account-phone');
+            const likedCountEl = document.getElementById('account-liked-count');
+    
+            if (user && profile) {
+                nameEl.textContent = profile.name || 'N/A';
+                emailEl.textContent = user.email || 'N/A';
+                phoneEl.textContent = profile.phone || 'N/A';
+                const likedCount = profile.liked_colors?.length || 0;
+                likedCountEl.textContent = `${likedCount} ${likedCount === 1 ? 'color' : 'colors'}`;
+            } else {
+                nameEl.textContent = 'User Name';
+                emailEl.textContent = 'user@example.com';
+                phoneEl.textContent = '(555) 123-4567';
+                likedCountEl.textContent = '0 colors';
+            }
+        }    
     if (settingsBackButton) {
         settingsBackButton.addEventListener('click', () => {
             switchToMainView();
+        });
+    }
+
+    // Logout button
+    const logoutButton = document.getElementById('logout-button');
+    if (logoutButton) {
+        logoutButton.addEventListener('click', () => {
+            signOut();
         });
     }
     
@@ -1813,19 +1995,92 @@ document.addEventListener('DOMContentLoaded', async () => {
         // Also allow click to toggle (only if not dragged)
         dragHandle.addEventListener('click', (e) => {
             // Only toggle if it was a click, not a drag
-            if (!hasMoved && dragDistance < 5) {
-                if (likedBar.classList.contains('expanded')) {
-                    likedBar.classList.remove('expanded');
-                    stopVerticalScroll();
-                } else {
-                    likedBar.classList.add('expanded');
-                    populateGridView();
-                }
+            if (hasMoved) {
+                return;
             }
-            hasMoved = false;
-            dragDistance = 0;
+            
+            likedBar.classList.toggle('expanded');
+            
+            if (likedBar.classList.contains('expanded')) {
+                populateGridView();
+            } else {
+                stopVerticalScroll();
+            }
         });
     }
+
+    // Auth Modal Functionality
+    const authModal = document.getElementById('auth-modal');
+    const loginButton = document.getElementById('login-button');
+    const closeModalButton = document.getElementById('auth-modal-close');
+
+    const signInForm = document.getElementById('sign-in-form');
+    const signUpForm = document.getElementById('sign-up-form');
+
+    const showSignUpLink = document.getElementById('show-sign-up');
+    const showSignInLink = document.getElementById('show-sign-in');
+    const authTitle = document.getElementById('auth-title');
+
+    function showAuthModal() {
+        authModal.classList.add('show');
+    }
+
+    function hideAuthModal() {
+        authModal.classList.remove('show');
+    }
+
+    loginButton.addEventListener('click', showAuthModal);
+    closeModalButton.addEventListener('click', hideAuthModal);
+    authModal.addEventListener('click', (e) => {
+        if (e.target === authModal) {
+            hideAuthModal();
+        }
+    });
+
+    showSignUpLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        signInForm.style.display = 'none';
+        signUpForm.style.display = 'flex';
+        authTitle.textContent = 'Sign Up';
+    });
+
+    showSignInLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        signUpForm.style.display = 'none';
+        signInForm.style.display = 'flex';
+        authTitle.textContent = 'Sign In';
+    });
+
+    signInForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('sign-in-email').value;
+        const password = document.getElementById('sign-in-password').value;
+        const { error } = await signIn(email, password);
+        if (error) {
+            alert(`Error signing in: ${error.message}`);
+        } else {
+            hideAuthModal();
+        }
+    });
+
+    signUpForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('sign-up-name')?.value?.trim() ?? '';
+        const email = document.getElementById('sign-up-email')?.value?.trim() ?? '';
+        const phone = document.getElementById('sign-up-phone')?.value?.trim() ?? '';
+        const password = document.getElementById('sign-up-password')?.value ?? '';
+
+        const { error } = await signUp(email, password, name, phone);
+
+        if (error) {
+            alert(`Error signing up: ${error.message}`);
+        } else {
+            alert('Sign up successful! Please check your email to confirm your account.');
+            hideAuthModal();
+        }
+    });
+
     
     // Salon functionality
     const salonLocationButton = document.getElementById('salon-location-button');
@@ -1998,5 +2253,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (salonResults && allSalons.length > 0) {
         displaySalons(allSalons);
     }
+    
+    // Show auth modal on page load
+    showAuthModal();
 });
-
