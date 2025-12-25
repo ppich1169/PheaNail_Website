@@ -907,7 +907,7 @@ async function toggleLikeColor(color, square) {
             // Ensure heart icon exists
             let heart = sq.querySelector('.heart-icon');
             if (!heart) {
-                heart = document.createElement('div');
+                heart = document.createElement('span');
                 heart.className = 'heart-icon';
                 heart.innerHTML = '♥';
                 sq.appendChild(heart);
@@ -935,7 +935,7 @@ async function toggleLikeColor(color, square) {
         await updateUserProfile({ liked_colors: likedColors });
         
         // Update all squares with this color in main view
-        const allSquares = document.querySelectorAll(`[data-color-id="${color.id}"]`);
+        const allSquares = document.querySelectorAll(`[data-color-id="${colorObj.id}"]`);
         allSquares.forEach(sq => {
             sq.classList.remove('liked');
             // Remove heart icon from all squares with this color

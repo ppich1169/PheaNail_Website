@@ -199,7 +199,7 @@
             padding: 0;
             margin: 0;
             display: grid !important;
-            grid-template-columns: repeat(4, 1fr);
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             grid-auto-rows: 1fr;
             gap: 2px;
             width: 100%;
@@ -207,28 +207,27 @@
         
         .similar-colors-section .color-item {
             width: 100%;
-            height: 100%;
+            height: auto;
+            min-width: 0;
+            min-height: 0;
             aspect-ratio: 1;
             position: relative;
             cursor: pointer;
-            transition: transform 0.2s, grid-column 0.3s ease 0.2s, grid-row 0.3s ease 0.2s;
+            transition: box-shadow 0.2s, grid-column 0.3s ease 0.2s, grid-row 0.3s ease 0.2s;
         }
         
         .similar-colors-section .color-item.enlarged {
             grid-column: span 2;
             grid-row: span 2;
             z-index: 10;
-            transform: scale(1);
             box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
         }
         
         .similar-colors-section .color-item:hover {
-            transform: scale(1.05);
-            z-index: 10;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
         }
         
         .similar-colors-section .color-item.enlarged:hover {
-            transform: scale(1);
         }
         
         .color-info-overlay {
@@ -467,6 +466,19 @@
         const canvas = document.getElementById('color-canvas');
         const ctx = canvas.getContext('2d', { willReadFrequently: true });
 
+        // Keep the camera grid items perfectly square at 4 columns
+        function updateCameraGridRowHeight() {
+            const grid = document.querySelector('.similar-colors-section .main-grid-container');
+            if (!grid) return;
+            const styles = window.getComputedStyle(grid);
+            const gap = parseFloat(styles.gap) || 0;
+            const cols = 4;
+            const width = grid.clientWidth;
+            if (!width) return;
+            const cellSize = (width - gap * (cols - 1)) / cols;
+            grid.style.gridAutoRows = `${cellSize}px`;
+        }
+
         // Dynamic scroll threshold based on displayed image height
         let scrollThreshold = 200; // fallback
         function computeScrollThreshold() {
@@ -683,6 +695,8 @@
             });
             
             console.log('[Camera] Added', workingColors.length, 'colors to grid');
+            // Ensure squares after rendering
+            updateCameraGridRowHeight();
             
             // Show the section
             const section = document.getElementById('similar-colors-section');
@@ -775,7 +789,11 @@
         window.addEventListener('resize', function() {
             scrollThreshold = computeScrollThreshold();
             console.log('[Camera] Scroll threshold updated (resize):', Math.round(scrollThreshold), 'px');
+            updateCameraGridRowHeight();
         });
+
+        // Initial sizing for the grid (in case grid is present on load)
+        updateCameraGridRowHeight();
         
         let lastPickedHex = null;
         canvas.addEventListener('click', function(e) {
