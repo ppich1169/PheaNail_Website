@@ -571,29 +571,58 @@ function searchColors(searchTerm, colorsToSearch = null) {
     if (!searchTerm || searchTerm.trim().length === 0) {
         return baseColors;
     }
+
+    const term = searchTerm.trim().toLowerCase();
+
+    const getColorKeywords = (color) => {
+        const keywords = [];
+        const hsl = hexToHsl(color.hexcode || '#000000');
+        const hue = hsl.h;
+        const light = hsl.l;
+        if (light < 18) {
+            keywords.push('black');
+            return keywords;
+        }
+        // broad hue buckets
+        if ((hue >= 350 && hue <= 360) || (hue >= 0 && hue < 15)) keywords.push('red');
+        else if (hue >= 15 && hue < 50) keywords.push('orange');
+        else if (hue >= 50 && hue < 70) keywords.push('yellow');
+        else if (hue >= 70 && hue < 170) keywords.push('green');
+        else if (hue >= 170 && hue < 220) keywords.push('blue');
+        else if (hue >= 220 && hue < 255) keywords.push('purple');
+        else if (hue >= 255 && hue < 310) keywords.push('purple');
+        else if (hue >= 310 && hue < 350) keywords.push('pink');
+        return keywords;
+    };
     
     const results = baseColors.map(color => {
         const name = color.name || '';
         const brand = color.brand || '';
         const id = color.id || '';
         const hexcode = (color.hexcode || '').replace('#', '');
+        const keywords = getColorKeywords(color);
+        const keywordString = keywords.join(' ');
         
         // Get fuzzy match scores for each field
         const nameMatch = fuzzySearch(searchTerm, name);
         const brandMatch = fuzzySearch(searchTerm, brand);
         const idMatch = fuzzySearch(searchTerm, id);
         const hexcodeMatch = fuzzySearch(searchTerm, hexcode);
+        const keywordMatch = fuzzySearch(searchTerm, keywordString);
+        const directKeywordHit = keywords.includes(term);
         
         // Get the best match score
         const bestScore = Math.max(
             nameMatch.score,
             brandMatch.score,
             idMatch.score,
-            hexcodeMatch.score
+            hexcodeMatch.score,
+            keywordMatch.score,
+            directKeywordHit ? 300 : 0
         );
         
         // Check if any field matches
-        const matches = nameMatch.match || brandMatch.match || idMatch.match || hexcodeMatch.match;
+        const matches = nameMatch.match || brandMatch.match || idMatch.match || hexcodeMatch.match || keywordMatch.match || directKeywordHit;
         
         return {
             color: color,

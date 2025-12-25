@@ -47,6 +47,16 @@ html, body {
     object-fit: contain;
 }
 
+.header-logo-button {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+}
+
 .header-subtitle {
     display: flex;
     align-items: center;
@@ -54,6 +64,32 @@ html, body {
     font-size: 0.9rem;
     color: #333;
     font-weight: 500;
+}
+
+#login-button {
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid #ddd;
+    background: linear-gradient(145deg, #fdfdfd, #f2f2f2);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+#login-button:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    border-color: #ccc;
+}
+
+#login-button:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    border-color: #bbb;
+}
+
+#login-button .material-icons {
+    font-size: 1.1rem;
+    color: #333;
 }
 
 .salon-location-button {
@@ -350,6 +386,29 @@ html, body {
     transition: opacity 0.3s ease, visibility 0.3s ease;
     overflow: hidden;
     max-height: 10vh; /* Default height */
+
+}
+
+.liked-colors-bar .drag-handle {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    border: 1px solid #e2e2e2;
+    background: linear-gradient(145deg, #fdfdfd, #f2f2f2);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.liked-colors-bar .drag-handle:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    border-color: #d4d4d4;
+}
+
+.liked-colors-bar .drag-handle:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+    border-color: #c9c9c9;
 }
 
 .liked-colors-bar.expanded {
