@@ -117,11 +117,25 @@ html, body {
     padding-top: 80px; /* Add padding to account for header (60px logo + 20px padding) */
 }
 
+/* Allow scrolling when settings view is active */
+.main-screen.settings-view-active {
+    overflow: visible;
+}
+
+.main-screen.settings-view-active .view-container {
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: calc(100vh - 80px);
+}
+
 /* View Container */
 .view-container {
     width: 100%;
-    height: 100%;
+    flex: 1;
     position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
 }
 
 /* Back Button */
@@ -998,12 +1012,23 @@ html, body {
 }
 
 /* Settings/Account Page */
+.settings-screen {
+    width: 100vw;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    padding-top: 80px; /* Account for header */
+    background-color: #fff;
+}
+
 .settings-container {
     width: 100%;
     max-width: 600px;
     margin: 0 auto;
     padding: 2rem 1rem;
-    padding-top: 100px; /* Account for header */
+    padding-top: 2rem; /* Reduced since back button is fixed */
+    padding-bottom: 4rem; /* Extra padding at bottom for buttons */
 }
 
 .settings-title {
@@ -1170,6 +1195,20 @@ html, body {
     color: #333;
 }
 
+.auth-info-message {
+    padding: 1rem 1.5rem 0.5rem;
+    background-color: #f0f8ff;
+    border-left: 4px solid #007aff;
+    margin: 0;
+}
+
+.auth-info-message p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #0051ba;
+    line-height: 1.4;
+}
+
 .auth-modal-close .material-icons {
     font-size: 1.5rem;
 }
@@ -1238,3 +1277,110 @@ html, body {
     text-decoration: underline;
 }
 
+/* Salon selection in signup form */
+.signup-salon-section {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    position: relative;
+}
+
+.signup-salon-section label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #333;
+}
+
+.signup-salon-search {
+    padding: 0.75rem !important;
+    border: 1px solid #ddd !important;
+    border-radius: 0.375rem !important;
+    font-size: 1rem !important;
+    font-family: inherit !important;
+    position: relative;
+    z-index: 1;
+}
+
+.signup-salon-dropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 0.375rem;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.signup-salon-dropdown.hidden {
+    display: none;
+}
+
+.signup-salon-item {
+    padding: 0.75rem 1rem;
+    cursor: pointer;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.9rem;
+}
+
+.signup-salon-item:hover {
+    background-color: #f5f5f5;
+}
+
+.signup-salon-item:last-child {
+    border-bottom: none;
+}
+
+.signup-selected-salon-display {
+    min-height: 2.5rem;
+    padding: 0.75rem;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 0.375rem;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    color: #666;
+}
+
+.signup-selected-salon-display.selected {
+    color: #333;
+    font-weight: 500;
+    background-color: #fff;
+}
+
+/* Mobile-specific auth modal styles */
+@media (max-width: 640px) {
+    .auth-modal {
+        padding: 1rem;
+        z-index: 3000;
+    }
+
+    .auth-modal-content {
+        width: 100%;
+        max-width: calc(100vw - 2rem);
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .auth-forms {
+        padding: 1.5rem 1rem;
+    }
+
+    .auth-form input {
+        padding: 0.75rem 0.875rem;
+        font-size: 16px; /* Prevents zoom on iOS */
+    }
+
+    .auth-modal-header h2 {
+        font-size: 1.1rem;
+    }
+
+    .auth-modal-header {
+        padding: 1rem 1rem;
+    }
+}

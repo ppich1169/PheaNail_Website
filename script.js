@@ -9,6 +9,41 @@ const SUPABASE_KEY = 'sb_publishable_KyeelcK5jHgrRJENADF99A_Pimquomh';
 // IMPORTANT: this assumes supabase-js is loaded globally (window.supabase)
 // Use a unique client variable name to avoid clashing with the global `supabase` UMD export
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// ------------------------------------------------
+// Handle email confirmation link from confirmation email
+// ------------------------------------------------
+async function handleEmailConfirmation() {
+    const hash = window.location.hash.substring(1);
+    const params = new URLSearchParams(hash);
+    const type = params.get('type');
+    const tokenHash = params.get('token_hash');
+
+    if (type === 'recovery' && tokenHash) {
+        console.log('Email confirmation detected, verifying...');
+        
+        try {
+            const { data, error } = await supabaseClient.auth.verifyOtp({
+                token_hash: tokenHash,
+                type: 'email'
+            });
+
+            if (error) {
+                console.error('Error confirming email:', error.message);
+                alert('Error confirming email. Please try again.');
+            } else {
+                console.log('Email confirmed successfully!');
+                // Clear the hash from URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+        } catch (err) {
+            console.error('Unexpected error during email confirmation:', err);
+        }
+    }
+}
+
+// Run email confirmation handler immediately on page load
+handleEmailConfirmation();
 // ------------------------------------------------
 
 
@@ -22,9 +57,10 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
  * @param {string} password
  * @param {string} name
  * @param {string} phone
+ * @param {string} preferredSalon - Optional salon name
  * @returns {Promise<object>} The user object or an error.
  */
-async function signUp(email, password, name, phone) {
+async function signUp(email, password, name, phone, preferredSalon = null) {
     const { data: { user }, error } = await supabaseClient.auth.signUp({
         email,
         password,
@@ -41,16 +77,15 @@ async function signUp(email, password, name, phone) {
         return { error };
     }
 
-    // Create a profile entry for the new user
-    const { error: profileError } = await supabaseClient
-        .from('profiles')
-        .insert([
-            { id: user.id, name, phone, liked_colors: [] }
-        ]);
-
-    if (profileError) {
-        console.error('Error creating profile:', profileError.message);
-        return { error: profileError };
+    // Store signup data in localStorage - we'll update profile when user authenticates
+    if (user) {
+        localStorage.setItem('pendingProfileUpdate', JSON.stringify({
+            userId: user.id,
+            name: name || '',
+            phone: phone || '',
+            preferred_salon: preferredSalon || null
+        }));
+        console.log('Signup data stored in localStorage, waiting for email confirmation...');
     }
 
     return { user };
@@ -138,26 +173,182 @@ async function updateUserProfile(updates) {
 }
 
 /**
+ * Updates the account info display with user profile data.
+ * @param {object} profile - The user profile object or null
+ * @param {object} user - The user object or null
+ */
+function updateAccountInfo(profile, user) {
+    const nameEl = document.getElementById('account-name');
+    const emailEl = document.getElementById('account-email');
+    const phoneEl = document.getElementById('account-phone');
+    const likedCountEl = document.getElementById('account-liked-count');
+
+    if (user && profile) {
+        nameEl.textContent = profile.name || 'N/A';
+        emailEl.textContent = user.email || 'N/A';
+        phoneEl.textContent = profile.phone || 'N/A';
+        const likedCount = profile.liked_colors?.length || 0;
+        likedCountEl.textContent = `${likedCount} ${likedCount === 1 ? 'color' : 'colors'}`;
+    } else {
+        nameEl.textContent = 'User Name';
+        emailEl.textContent = 'user@example.com';
+        phoneEl.textContent = '(555) 123-4567';
+        likedCountEl.textContent = '0 colors';
+    }
+}
+
+// Helper function to convert hex to RGB
+function hexToRgb(hex) {
+    const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+    return result ? {
+        r: parseInt(result[1], 16),
+        g: parseInt(result[2], 16),
+        b: parseInt(result[3], 16)
+    } : null;
+}
+
+// Helper function to convert RGB to HSL
+function rgbToHsl(r, g, b) {
+    r /= 255;
+    g /= 255;
+    b /= 255;
+    
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    let h, s, l = (max + min) / 2;
+    
+    if (max === min) {
+        h = s = 0;
+    } else {
+        const d = max - min;
+        s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+        switch (max) {
+            case r: h = (g - b) / d + (g < b ? 6 : 0); break;
+            case g: h = (b - r) / d + 2; break;
+            case b: h = (r - g) / d + 4; break;
+        }
+        h /= 6;
+    }
+    
+    return { h: h * 360, s: s * 100, l: l * 100 };
+}
+
+// Helper function to get HSL from hex
+function hexToHsl(hex) {
+    const rgb = hexToRgb(hex);
+    if (!rgb) return { h: 0, s: 0, l: 0 };
+    return rgbToHsl(rgb.r, rgb.g, rgb.b);
+}
+
+// Helper function to sort colors by hexcode (gradient)
+function sortColorsByGradient(colors) {
+    return [...colors].sort((a, b) => {
+        const hslA = hexToHsl(a.hexcode);
+        const hslB = hexToHsl(b.hexcode);
+        
+        // First sort by hue (0-360) for rainbow gradient
+        if (Math.abs(hslA.h - hslB.h) > 0.1) {
+            return hslA.h - hslB.h;
+        }
+        
+        // If hues are similar, sort by lightness
+        if (Math.abs(hslA.l - hslB.l) > 1) {
+            return hslA.l - hslB.l;
+        }
+        
+        // If lightness is similar, sort by saturation
+        return hslA.s - hslB.s;
+    });
+}
+
+/**
  * Handles changes in authentication state (login/logout).
  */
 async function handleAuthStateChange() {
     supabaseClient.auth.onAuthStateChange(async (event, session) => {
+        const loginButton = document.getElementById('login-button');
+        const authModal = document.getElementById('auth-modal');
+        
         if (event === 'SIGNED_IN') {
             console.log('User signed in:', session.user.email);
+            
+            // Close the auth modal if it's open
+            if (authModal) {
+                authModal.classList.remove('show');
+            }
+            
+            // Check if there's pending profile data from signup to apply
+            const pendingUpdate = localStorage.getItem('pendingProfileUpdate');
+            if (pendingUpdate) {
+                const { name, phone, preferred_salon: preferredSalon } = JSON.parse(pendingUpdate);
+                console.log('Applying pending profile update:', { name, phone, preferredSalon });
+                
+                // Wait a moment for trigger to ensure profile exists
+                await new Promise(resolve => setTimeout(resolve, 500));
+                
+                const { error: updateError } = await supabaseClient
+                    .from('profiles')
+                    .update({ 
+                        name,
+                        phone,
+                        preferred_salon: preferredSalon
+                    })
+                    .eq('id', session.user.id);
+                
+                if (updateError) {
+                    console.error('Error applying pending profile update:', updateError.message);
+                } else {
+                    console.log('Pending profile update applied successfully');
+                    localStorage.removeItem('pendingProfileUpdate');
+                }
+            }
+            
             // Fetch profile and update UI
             const profile = await getCurrentUserProfile();
             if (profile) {
-                // Assuming `likedColors` is the global variable for liked colors
+                // Load liked colors from Supabase profile
                 likedColors = profile.liked_colors || [];
                 updateLikedColorsBar();
                 updateAccountInfo(profile, session.user);
+                
+                // Load preferred salon if set
+                if (profile.preferred_salon) {
+                    // Find the salon from allSalons and set it
+                    const foundSalon = allSalons.find(s => s.name === profile.preferred_salon);
+                    if (foundSalon) {
+                        selectedSalon = foundSalon;
+                        updateHeaderSalonDisplay();
+                    }
+                }
+                
+                // Hide login button when logged in
+                if (loginButton) {
+                    loginButton.style.display = 'none';
+                }
+                
+                // Refresh the main grid to update heart icons
+                if (allColors && allColors.length > 0) {
+                    const sortedColors = sortColorsByGradient(allColors);
+                    populateColumns(sortedColors);
+                }
             }
         } else if (event === 'SIGNED_OUT') {
             console.log('User signed out.');
-            // Clear local data and UI
+            // Clear liked colors from memory
             likedColors = [];
             updateLikedColorsBar();
             updateAccountInfo(null, null);
+            
+            // Show login button when logged out
+            if (loginButton) {
+                loginButton.style.display = 'flex';
+            }
+            
+            // Refresh the main grid to remove all heart icons
+            if (allColors && allColors.length > 0) {
+                const sortedColors = sortColorsByGradient(allColors);
+                populateColumns(sortedColors);
+            }
         }
     });
 }
@@ -508,12 +699,6 @@ function createColorSquare(color, isLikedView = false) {
         square.style.backgroundRepeat = 'no-repeat';
     }
     
-    // Add heart icon (always visible in liked view, conditional in main view)
-    const heartIcon = document.createElement('div');
-    heartIcon.className = 'heart-icon';
-    heartIcon.innerHTML = '♥';
-    square.appendChild(heartIcon);
-    
     // Add color info overlay
     const infoDiv = document.createElement('div');
     infoDiv.className = 'color-info';
@@ -527,13 +712,33 @@ function createColorSquare(color, isLikedView = false) {
     const isLiked = likedColors.some(c => c.id === color.id);
     if (isLiked) {
         square.classList.add('liked');
+        // Add heart icon only if liked
+        const heartIcon = document.createElement('div');
+        heartIcon.className = 'heart-icon';
+        heartIcon.innerHTML = '♥';
+        square.appendChild(heartIcon);
     }
     
     // Single click to expand square (only in main view)
     if (!isLikedView) {
+        let expandTimer = null;
         square.addEventListener('click', (e) => {
             // Don't trigger if clicking on heart icon
             if (e.target.classList.contains('heart-icon')) {
+                return;
+            }
+            
+            // Clear any pending expansion
+            if (expandTimer) {
+                clearTimeout(expandTimer);
+                expandTimer = null;
+            }
+            
+            // If already expanded, collapse immediately
+            if (square.classList.contains('expanded')) {
+                square.classList.remove('expanded');
+                const expandedInfo = square.querySelector('.expanded-info');
+                if (expandedInfo) expandedInfo.remove();
                 return;
             }
             
@@ -547,10 +752,11 @@ function createColorSquare(color, isLikedView = false) {
                 }
             });
             
-            // Toggle expansion
-            square.classList.toggle('expanded');
-            
-            if (square.classList.contains('expanded')) {
+            // Add 1 second delay before expanding
+            expandTimer = setTimeout(() => {
+                // Toggle expansion
+                square.classList.add('expanded');
+                
                 // Create expanded info display
                 const expandedInfo = document.createElement('div');
                 expandedInfo.className = 'expanded-info';
@@ -562,11 +768,7 @@ function createColorSquare(color, isLikedView = false) {
                     </div>
                 `;
                 square.appendChild(expandedInfo);
-            } else {
-                // Remove expanded info
-                const expandedInfo = square.querySelector('.expanded-info');
-                if (expandedInfo) expandedInfo.remove();
-            }
+            }, 250);
         });
     } else {
         // Liked view: single click to show info
@@ -603,27 +805,27 @@ function createColorSquare(color, isLikedView = false) {
     
     // Double click to like (only in main view)
     if (!isLikedView) {
-        square.addEventListener('dblclick', (e) => {
+        square.addEventListener('dblclick', async (e) => {
             e.preventDefault();
             e.stopPropagation();
-            toggleLikeColor(color, square);
+            await toggleLikeColor(color, square);
         });
     } else {
         // In liked view, double-click heart to unlike
-        heartIcon.addEventListener('dblclick', (e) => {
+        heartIcon.addEventListener('dblclick', async (e) => {
             e.preventDefault();
             e.stopPropagation();
             e.stopImmediatePropagation();
-            toggleLikeColor(color, square);
+            await toggleLikeColor(color, square);
             // Remove from liked view and refresh
             populateLikedView();
         });
         
         // Also allow double-click on the square itself in liked view
-        square.addEventListener('dblclick', (e) => {
+        square.addEventListener('dblclick', async (e) => {
             e.preventDefault();
             e.stopPropagation();
-            toggleLikeColor(color, square);
+            await toggleLikeColor(color, square);
             populateLikedView();
         });
     }
@@ -632,7 +834,23 @@ function createColorSquare(color, isLikedView = false) {
 }
 
 // Toggle like status of a color
-function toggleLikeColor(color, square) {
+async function toggleLikeColor(color, square) {
+    // Check if user is logged in
+    const currentUser = await getCurrentUser();
+    if (!currentUser) {
+        // User not logged in - show login modal
+        const authModal = document.getElementById('auth-modal');
+        authModal.classList.add('show');
+        return;
+    }
+
+    // Check if a salon is selected
+    if (!selectedSalon) {
+        // No salon selected - show alert
+        alert('Please select a salon first before liking colors.');
+        return;
+    }
+
     const index = likedColors.findIndex(c => c.id === color.id);
     
     if (index === -1) {
@@ -651,6 +869,9 @@ function toggleLikeColor(color, square) {
         
         saveLikedColors(); // Save to localStorage
         updateLikedColorsBar();
+        
+        // Save liked colors to Supabase
+        await updateUserProfile({ liked_colors: likedColors });
         
         // Update all squares with this color in main view
         const allSquares = document.querySelectorAll(`[data-color-id="${color.id}"]`);
@@ -678,6 +899,12 @@ function toggleLikeColor(color, square) {
         
         saveLikedColors(); // Save to localStorage
         updateLikedColorsBar();
+        
+        // Save liked colors to Supabase
+        await updateUserProfile({ liked_colors: likedColors });
+        
+        // Save liked colors to Supabase
+        await updateUserProfile({ liked_colors: likedColors });
         
         // Update all squares with this color in main view
         const allSquares = document.querySelectorAll(`[data-color-id="${color.id}"]`);
@@ -752,9 +979,9 @@ function updateLikedColorsBar() {
             updatedSlot.title = `${color.name} (${color.brand})`;
             
             // Add double-click handler to remove from liked
-            updatedSlot.addEventListener('dblclick', (e) => {
+            updatedSlot.addEventListener('dblclick', async (e) => {
                 e.stopPropagation();
-                toggleLikeColor(color, updatedSlot);
+                await toggleLikeColor(color, updatedSlot);
             });
             
             // Add click handler to show name
@@ -1251,8 +1478,44 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Initialize Supabase auth state handling
     handleAuthStateChange();
 
-    // Load saved liked colors from localStorage
-    loadLikedColors();
+    // Check if user is already logged in and load their liked colors from Supabase
+    const currentUser = await getCurrentUser();
+    const loginButton = document.getElementById('login-button');
+    
+    if (currentUser) {
+        const profile = await getCurrentUserProfile();
+        if (profile) {
+            // Load liked colors from Supabase for logged-in user
+            likedColors = profile.liked_colors || [];
+            
+            // Load preferred salon if set
+            if (profile.preferred_salon) {
+                // Find the salon from allSalons and set it
+                const foundSalon = allSalons.find(s => s.name === profile.preferred_salon);
+                if (foundSalon) {
+                    selectedSalon = foundSalon;
+                    updateHeaderSalonDisplay();
+                }
+            }
+        }
+        updateAccountInfo(profile, currentUser);
+        
+        // Hide login button if user is already logged in
+        if (loginButton) {
+            loginButton.style.display = 'none';
+        }
+    } else {
+        // No user logged in - start with empty liked colors
+        likedColors = [];
+        
+        // Clear the liked colors bar display
+        updateLikedColorsBar();
+        
+        // Show login button if not logged in
+        if (loginButton) {
+            loginButton.style.display = 'flex';
+        }
+    }
     
     // Load colors and populate columns
     const colors = await loadColors();
@@ -1369,7 +1632,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Settings button functionality
     if (settingsButton) {
         settingsButton.addEventListener('click', () => {
-            switchToSettingsView();
+            window.location.href = 'settings.html';
         });
     }
     
@@ -1391,26 +1654,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             updateAccountInfo(profile, user);
         }
     
-        function updateAccountInfo(profile, user) {
-            const nameEl = document.getElementById('account-name');
-            const emailEl = document.getElementById('account-email');
-            const phoneEl = document.getElementById('account-phone');
-            const likedCountEl = document.getElementById('account-liked-count');
-    
-            if (user && profile) {
-                nameEl.textContent = profile.name || 'N/A';
-                emailEl.textContent = user.email || 'N/A';
-                phoneEl.textContent = profile.phone || 'N/A';
-                const likedCount = profile.liked_colors?.length || 0;
-                likedCountEl.textContent = `${likedCount} ${likedCount === 1 ? 'color' : 'colors'}`;
-            } else {
-                nameEl.textContent = 'User Name';
-                emailEl.textContent = 'user@example.com';
-                phoneEl.textContent = '(555) 123-4567';
-                likedCountEl.textContent = '0 colors';
-            }
-        }    
-    if (settingsBackButton) {
+        if (settingsBackButton) {
         settingsBackButton.addEventListener('click', () => {
             switchToMainView();
         });
@@ -2011,8 +2255,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     // Auth Modal Functionality
     const authModal = document.getElementById('auth-modal');
-    const loginButton = document.getElementById('login-button');
     const closeModalButton = document.getElementById('auth-modal-close');
+
+    if (!closeModalButton) {
+        console.error('Close modal button not found. Check auth-modal-close element ID.');
+    }
 
     const signInForm = document.getElementById('sign-in-form');
     const signUpForm = document.getElementById('sign-up-form');
@@ -2029,8 +2276,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         authModal.classList.remove('show');
     }
 
-    loginButton.addEventListener('click', showAuthModal);
-    closeModalButton.addEventListener('click', hideAuthModal);
+    const loginBtn = document.getElementById('login-button');
+    if (loginBtn) {
+        loginBtn.addEventListener('click', showAuthModal);
+    }
+    if (closeModalButton) {
+        closeModalButton.addEventListener('click', hideAuthModal);
+    }
     authModal.addEventListener('click', (e) => {
         if (e.target === authModal) {
             hideAuthModal();
@@ -2070,8 +2322,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         const email = document.getElementById('sign-up-email')?.value?.trim() ?? '';
         const phone = document.getElementById('sign-up-phone')?.value?.trim() ?? '';
         const password = document.getElementById('sign-up-password')?.value ?? '';
+        const selectedSalon = document.getElementById('signup-selected-salon')?.value ?? '';
 
-        const { error } = await signUp(email, password, name, phone);
+        console.log('Signup data:', { name, email, phone, selectedSalon });
+
+        const { error } = await signUp(email, password, name, phone, selectedSalon || null);
 
         if (error) {
             alert(`Error signing up: ${error.message}`);
@@ -2080,6 +2335,111 @@ document.addEventListener('DOMContentLoaded', async () => {
             hideAuthModal();
         }
     });
+
+    // Signup form salon selection functionality
+    const signupSalonSearch = document.getElementById('signup-salon-search');
+    const signupSalonDropdown = document.getElementById('signup-salon-dropdown');
+    const signupSelectedSalon = document.getElementById('signup-selected-salon');
+    const signupSelectedSalonDisplay = document.getElementById('signup-selected-salon-display');
+    
+    // Function to search salons from Supabase with fuzzy matching
+    async function searchSignupSalons(searchTerm) {
+        try {
+            // Get all salons from Supabase
+            const { data: salons, error } = await supabaseClient
+                .from('salons')
+                .select('*');
+            
+            if (error) {
+                console.error('Error fetching salons from Supabase:', error.message);
+                return [];
+            }
+            
+            if (!searchTerm || searchTerm.trim() === '') {
+                return salons || [];
+            }
+            
+            // Apply fuzzy search to results
+            const results = (salons || []).map(salon => {
+                const nameMatch = fuzzySearch(searchTerm, salon.name);
+                const addressMatch = fuzzySearch(searchTerm, salon.address);
+                const cityMatch = fuzzySearch(searchTerm, salon.city);
+                
+                const bestScore = Math.max(
+                    nameMatch.score,
+                    addressMatch.score,
+                    cityMatch.score
+                );
+                
+                const matches = nameMatch.match || addressMatch.match || cityMatch.match;
+                
+                return {
+                    salon: salon,
+                    score: bestScore,
+                    matches: matches
+                };
+            }).filter(result => result.matches)
+              .sort((a, b) => b.score - a.score)
+              .map(result => result.salon);
+            
+            return results;
+        } catch (error) {
+            console.error('Error searching salons:', error);
+            return [];
+        }
+    }
+    
+    if (signupSalonSearch) {
+        signupSalonSearch.addEventListener('focus', async () => {
+            // Show all salons when focused
+            const allSignupSalons = await searchSignupSalons('');
+            displaySignupSalons(allSignupSalons);
+        });
+        
+        signupSalonSearch.addEventListener('input', async (e) => {
+            const searchTerm = e.target.value.toLowerCase().trim();
+            const results = await searchSignupSalons(searchTerm);
+            displaySignupSalons(results);
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            if (e.target !== signupSalonSearch && !signupSalonDropdown.contains(e.target)) {
+                signupSalonDropdown.style.display = 'none';
+            }
+        });
+    }
+    
+    function displaySignupSalons(salons) {
+        if (!signupSalonDropdown) return;
+        
+        if (salons.length === 0) {
+            signupSalonDropdown.innerHTML = '<div style="padding: 1rem; text-align: center; color: #999;">No salons found</div>';
+            signupSalonDropdown.style.display = 'block';
+            return;
+        }
+        
+        signupSalonDropdown.innerHTML = salons.map(salon => `
+            <div class="signup-salon-item" data-salon-name="${salon.name}" data-salon-address="${salon.address}">
+                <div style="font-weight: 500;">${salon.name}</div>
+                <div style="font-size: 0.85rem; color: #666;">${salon.address}</div>
+            </div>
+        `).join('');
+        
+        signupSalonDropdown.style.display = 'block';
+        
+        // Add click handlers
+        signupSalonDropdown.querySelectorAll('.signup-salon-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const salonName = item.getAttribute('data-salon-name');
+                signupSelectedSalon.value = salonName;
+                signupSalonSearch.value = '';
+                signupSalonDropdown.style.display = 'none';
+                signupSelectedSalonDisplay.textContent = salonName;
+                signupSelectedSalonDisplay.classList.add('selected');
+            });
+        });
+    }
 
     
     // Salon functionality
@@ -2218,6 +2578,25 @@ document.addEventListener('DOMContentLoaded', async () => {
         updateHeaderSalonDisplay();
         salonModal.style.display = 'none';
         refreshMainGrid(); // Update the grid with filtered colors
+        
+        // Save selected salon to Supabase
+        saveSalonToProfile(salon);
+    }
+    
+    async function saveSalonToProfile(salon) {
+        const user = await getCurrentUser();
+        if (user) {
+            const { error } = await supabaseClient
+                .from('profiles')
+                .update({ preferred_salon: salon.name })
+                .eq('id', user.id);
+            
+            if (error) {
+                console.error('Error saving salon preference:', error.message);
+            } else {
+                console.log('Salon preference saved:', salon.name);
+            }
+        }
     }
     
     function updateHeaderSalonDisplay() {
@@ -2254,6 +2633,8 @@ document.addEventListener('DOMContentLoaded', async () => {
         displaySalons(allSalons);
     }
     
-    // Show auth modal on page load
-    showAuthModal();
+    // Show auth modal on page load only if user is not logged in
+    if (!currentUser) {
+        showAuthModal();
+    }
 });

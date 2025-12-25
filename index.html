@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scrolling Framework</title>
+    <link rel="icon" type="image/png" href="Website Graphics/Favicon.png">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
     <link rel="stylesheet" href="styles.css">
@@ -172,6 +173,9 @@
                     <span class="material-icons">close</span>
                 </button>
             </div>
+            <div class="auth-info-message">
+                <p>Create an account to like colors and save them to your profile. Your liked colors will be saved and available every time you log in!</p>
+            </div>
             <div class="auth-forms">
                 <!-- Sign In Form -->
                 <form class="auth-form" id="sign-in-form">
@@ -186,6 +190,18 @@
                     <input type="email" id="sign-up-email" placeholder="Email" required>
                     <input type="tel" id="sign-up-phone" placeholder="Phone Number">
                     <input type="password" id="sign-up-password" placeholder="Password" required>
+                    
+                    <!-- Salon Selection -->
+                    <div class="signup-salon-section">
+                        <label for="signup-salon-search">Preferred Salon</label>
+                        <input type="text" id="signup-salon-search" placeholder="Search for a salon..." class="signup-salon-search">
+                        <div id="signup-salon-dropdown" class="signup-salon-dropdown" style="display: none;">
+                            <!-- Salons will be populated dynamically -->
+                        </div>
+                        <input type="hidden" id="signup-selected-salon" value="">
+                        <div id="signup-selected-salon-display" class="signup-selected-salon-display"></div>
+                    </div>
+                    
                     <button type="submit">Sign Up</button>
                     <p class="auth-switch">Already have an account? <a href="#" id="show-sign-in">Sign In</a></p>
                 </form>
