@@ -381,8 +381,8 @@ async function loadColors() {
     // If we're on GitHub Pages (not file://), use absolute path
     if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
         const pathname = window.location.pathname;
-        // Remove index.html if present
-        const basePath = pathname.replace(/\/index\.html$/, '') || '/';
+        // Remove any .html file from the path (index.html, camera.html, etc.)
+        const basePath = pathname.replace(/\/[^/]+\.html$/, '') || '/';
         // If we're in a subdirectory (not root), include it in the path
         if (basePath !== '/') {
             jsonPath = basePath + (basePath.endsWith('/') ? '' : '/') + 'Nail_Colors.json';
@@ -436,7 +436,8 @@ async function loadSalons() {
     // If we're on GitHub Pages (not file://), use absolute path
     if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
         const pathname = window.location.pathname;
-        const basePath = pathname.replace(/\/index\.html$/, '') || '/';
+        // Remove any .html file from the path (index.html, camera.html, settings.html, etc.)
+        const basePath = pathname.replace(/\/[^/]+\.html$/, '') || '/';
         if (basePath !== '/') {
             jsonPath = basePath + (basePath.endsWith('/') ? '' : '/') + 'Salons.json';
         } else {
@@ -941,6 +942,9 @@ async function toggleLikeColor(color, square) {
         }
     }
 }
+
+// Make toggleLikeColor globally accessible for camera.html
+window.toggleLikeColor = toggleLikeColor;
 
 // Update the liked colors bar - show only the latest colors
 function updateLikedColorsBar() {
@@ -1498,12 +1502,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.log('[Page Load] Loading colors...');
     const colors = await loadColors();
     allColors = colors;
+    window.allColors = colors; // Make globally accessible for camera.html
     console.log('[Page Load] Colors loaded:', colors?.length);
 
     // Load salons before checking auth (needed for salon display)
     console.log('[Page Load] Loading salons...');
     const { data: salonsData } = await supabaseClient.from('salons').select('*');
     allSalons = salonsData || [];
+    window.likedColors = likedColors; // Make globally accessible
     console.log('[Page Load] Salons loaded:', allSalons?.length);
 
     // Initialize Supabase auth state handling
@@ -2299,7 +2305,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const closeModalButton = document.getElementById('auth-modal-close');
 
     if (!closeModalButton) {
-        console.error('Close modal button not found. Check auth-modal-close element ID.');
+        console.log('Auth modal close button not found (may be using different modal structure).');
     }
 
     const signInForm = document.getElementById('sign-in-form');
@@ -2310,11 +2316,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     const authTitle = document.getElementById('auth-title');
 
     function showAuthModal() {
-        authModal.classList.add('show');
+        if (authModal) authModal.classList.add('show');
     }
 
     function hideAuthModal() {
-        authModal.classList.remove('show');
+        if (authModal) authModal.classList.remove('show');
     }
 
     const loginBtn = document.getElementById('login-button');
@@ -2324,58 +2330,68 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (closeModalButton) {
         closeModalButton.addEventListener('click', hideAuthModal);
     }
-    authModal.addEventListener('click', (e) => {
-        if (e.target === authModal) {
-            hideAuthModal();
-        }
-    });
+    if (authModal) {
+        authModal.addEventListener('click', (e) => {
+            if (e.target === authModal) {
+                hideAuthModal();
+            }
+        });
+    }
 
-    showSignUpLink.addEventListener('click', (e) => {
-        e.preventDefault();
-        signInForm.style.display = 'none';
-        signUpForm.style.display = 'flex';
-        authTitle.textContent = 'Sign Up';
-    });
+    if (showSignUpLink) {
+        showSignUpLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (signInForm) signInForm.style.display = 'none';
+            if (signUpForm) signUpForm.style.display = 'flex';
+            if (authTitle) authTitle.textContent = 'Sign Up';
+        });
+    }
 
-    showSignInLink.addEventListener('click', (e) => {
-        e.preventDefault();
-        signUpForm.style.display = 'none';
-        signInForm.style.display = 'flex';
-        authTitle.textContent = 'Sign In';
-    });
+    if (showSignInLink) {
+        showSignInLink.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (signUpForm) signUpForm.style.display = 'none';
+            if (signInForm) signInForm.style.display = 'flex';
+            if (authTitle) authTitle.textContent = 'Sign In';
+        });
+    }
 
-    signInForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        const email = document.getElementById('sign-in-email').value;
-        const password = document.getElementById('sign-in-password').value;
-        const { error } = await signIn(email, password);
-        if (error) {
-            alert(`Error signing in: ${error.message}`);
-        } else {
-            hideAuthModal();
-        }
-    });
+    if (signInForm) {
+        signInForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('sign-in-email').value;
+            const password = document.getElementById('sign-in-password').value;
+            const { error } = await signIn(email, password);
+            if (error) {
+                alert(`Error signing in: ${error.message}`);
+            } else {
+                hideAuthModal();
+            }
+        });
+    }
 
-    signUpForm.addEventListener('submit', async (e) => {
-        e.preventDefault();
+    if (signUpForm) {
+        signUpForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
 
-        const name = document.getElementById('sign-up-name')?.value?.trim() ?? '';
-        const email = document.getElementById('sign-up-email')?.value?.trim() ?? '';
-        const phone = document.getElementById('sign-up-phone')?.value?.trim() ?? '';
-        const password = document.getElementById('sign-up-password')?.value ?? '';
-        const selectedSalon = document.getElementById('signup-selected-salon')?.value ?? '';
+            const name = document.getElementById('sign-up-name')?.value?.trim() ?? '';
+            const email = document.getElementById('sign-up-email')?.value?.trim() ?? '';
+            const phone = document.getElementById('sign-up-phone')?.value?.trim() ?? '';
+            const password = document.getElementById('sign-up-password')?.value ?? '';
+            const selectedSalon = document.getElementById('signup-selected-salon')?.value ?? '';
 
-        console.log('Signup data:', { name, email, phone, selectedSalon });
+            console.log('Signup data:', { name, email, phone, selectedSalon });
 
-        const { error } = await signUp(email, password, name, phone, selectedSalon || null);
+            const { error } = await signUp(email, password, name, phone, selectedSalon || null);
 
-        if (error) {
-            alert(`Error signing up: ${error.message}`);
-        } else {
-            alert('Sign up successful! Please check your email to confirm your account.');
-            hideAuthModal();
-        }
-    });
+            if (error) {
+                alert(`Error signing up: ${error.message}`);
+            } else {
+                alert('Sign up successful! Please check your email to confirm your account.');
+                hideAuthModal();
+            }
+        });
+    }
 
     // Signup form salon selection functionality
     const signupSalonSearch = document.getElementById('signup-salon-search');
@@ -2674,8 +2690,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         displaySalons(allSalons);
     }
     
-    // Show auth modal on page load only if user is not logged in
-    if (!currentUser) {
+    // Show auth modal on page load only if user is not logged in (only on index.html, not camera.html or settings.html)
+    const isIndexPage = !window.location.pathname.includes('camera.html') && !window.location.pathname.includes('settings.html');
+    if (!currentUser && isIndexPage) {
         showAuthModal();
     }
 });

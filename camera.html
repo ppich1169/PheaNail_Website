@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Color - Phea Nails</title>
+    <link rel="icon" type="image/png" href="Website Graphics/Favicon.png">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=move_item" />
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings:
+            'FILL' 0,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24;
+        }
+        
+        .camera-view {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            pointer-events: auto;
+        }
+
+        .camera-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 8px;
+            text-align: center;
+        }
+        .camera-icon {
+            font-size: 48px;
+            color: #555;
+        }
+        .camera-text {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .upload-button:hover {
+            background: #e0e0e0;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .file-input-hidden {
+            display: none;
+        }
+        
+        .image-upload-area {
+            width: 100%;
+            max-width: 100%;
+            padding: 20px;
+            background: white;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+        }
+        
+        #upload-prompt {
+            width: 100% !important;
+            max-width: none !important;
+            margin-left: -20px;
+            margin-right: -20px;
+            margin-bottom: -20px;
+            padding: 20px !important;
+            box-sizing: border-box;
+        }
+        
+        #uploaded-image-container {
+            width: 100%;
+            max-width: 100%;
+            display: none;
+            position: relative;
+            text-align: center;
+            transition: opacity 0.3s, height 0.3s;
+        }
+        
+        #uploaded-image-container.hidden {
+            opacity: 0;
+            height: 0;
+            overflow: hidden;
+            padding: 0 !important;
+            margin: 0 !important;
+            pointer-events: none;
+        }
+        
+        #color-canvas {
+            width: auto;
+            max-height: 50vh;
+            max-width: 100%;
+            display: block;
+            cursor: crosshair;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin: 0 auto;
+        }
+        
+        .color-picker-info {
+            display: none;
+        }
+        
+        .picked-color-bar {
+            width: 100%;
+            height: 60px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .picked-color-bar.show {
+            display: flex;
+        }
+        
+        .picked-color-bar.sticky {
+            position: fixed;
+            left: 0;
+            right: 0;
+            top: 70px; /* will be updated dynamically in JS to header height */
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Toggle below the picked color bar */
+        .color-bar-toggle {
+            display: none;
+            width: 100%;
+            text-align: center;
+            background: transparent;
+            padding: 6px 0;
+        }
+        .color-bar-toggle.show {
+            display: block;
+        }
+        .color-bar-toggle.sticky {
+            position: fixed;
+            left: 0;
+            right: 0;
+            z-index: 999;
+        }
+        #color-bar-toggle-btn {
+            background: #fff;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 20px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+            cursor: pointer;
+        }
+        
+        .picked-color-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+            background: rgba(0, 0, 0, 0.2);
+            padding: 8px 16px;
+            border-radius: 6px;
+        }
+        
+        .similar-colors-section {
+            padding: 20px;
+            background: #f5f5f5;
+            width: 100%;
+            min-height: 100vh;
+            display: none;
+        }
+        
+        .similar-colors-section.active {
+            display: block !important;
+        }
+        
+        .similar-colors-section .main-grid-container {
+            padding: 0;
+            margin: 0;
+            display: grid !important;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 2px;
+            width: 100%;
+        }
+        
+        .similar-colors-section .color-item {
+            width: 100%;
+            height: 100px;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        
+        .similar-colors-section .color-item:hover {
+            transform: scale(1.05);
+            z-index: 10;
+        }
+        
+        .similar-colors-section .heart-icon {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            font-size: 20px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+        
+        #camera-view {
+            display: block;
+            width: 100%;
+            min-height: 100vh;
+        }
+        
+        .similar-colors-title {
+            display: none;
+        }
+        
+        .camera-action-buttons {
+            display: block;
+            padding: 10px 0;
+            background: white;
+        }
+        
+        .similar-color-info {
+            padding: 10px;
+            text-align: center;
+        }
+        
+        .similar-color-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .similar-color-brand {
+            font-size: 10px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Header Bar -->
+    <header class="top-header">
+        <div class="header-content">
+            <img src="Website Graphics/Logo.png" alt="Phea Logo" class="header-logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+            <button class="header-subtitle salon-location-button" id="salon-location-button">
+                <span class="material-icons location-icon">location_on</span>
+                <span>Salon Location</span>
+            </button>
+            <button class="header-subtitle" id="login-button">
+                <span class="material-icons">login</span>
+                <span>Login</span>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Main Screen Container -->
+    <div class="main-screen">
+        <!-- Image Upload Area -->
+        <div class="image-upload-area">
+            <div id="uploaded-image-container">
+                <canvas id="color-canvas"></canvas>
+            </div>
+            <div id="upload-prompt" class="camera-view" onclick="document.getElementById('file-upload-input').click()" style="height: 400px; border-radius: 8px; border: 2px dashed #ddd;">
+                <div class="camera-content">
+                    <span class="material-symbols-outlined camera-icon">move_item</span>
+                    <div class="camera-text">Upload File</div>
+                    <button class="upload-button" type="button">Choose Image</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Picked Color Bar (Sticky when scrolling) -->
+        <div class="picked-color-bar" id="picked-color-bar">
+            <div class="picked-color-text" id="picked-color-text">Pick a color from image</div>
+        </div>
+        <div class="color-bar-toggle" id="color-bar-toggle">
+            <button id="color-bar-toggle-btn" aria-label="Toggle color bar position">
+                <span class="material-icons" id="color-bar-toggle-icon">arrow_drop_down</span>
+            </button>
+        </div>
+        
+        <!-- Action Buttons (shown after color pick) -->
+        <div class="camera-action-buttons" id="camera-action-buttons">
+            <div class="action-buttons-container">
+                <button class="action-button" data-action="filter" aria-label="Filter">
+                    <span class="material-icons">filter_list</span>
+                </button>
+                <button class="action-button" data-action="search" aria-label="Search">
+                    <span class="material-icons">search</span>
+                </button>
+                <button class="action-button" data-action="camera" aria-label="Camera Color" onclick="window.location.href='camera.html'">
+                    <span class="material-icons">camera</span>
+                </button>
+                <button class="action-button" data-action="settings" aria-label="Settings">
+                    <span class="material-icons">settings</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Liked Colors Bar -->
+        <div class="liked-colors-bar" id="liked-colors-bar">
+            <div class="drag-handle"></div>
+            <div class="liked-slots-container">
+                <!-- Slots will be populated dynamically -->
+            </div>
+            <div class="liked-colors-grid-container" id="liked-colors-grid-container">
+                <!-- Grid will be populated dynamically when expanded -->
+            </div>
+        </div>
+        
+        <!-- Camera View -->
+        <div class="view-container" id="camera-view">
+            <div class="similar-colors-section" id="similar-colors-section" style="display: none;">
+                <div class="main-grid-container" id="camera-grid-container">
+                    <!-- Similar colors will be populated here in main grid format -->
+                </div>
+            </div>
+            <input type="file" id="file-upload-input" class="file-input-hidden" accept="image/*">
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-modal-content">
+            <div class="auth-modal-header">
+                <h2 id="auth-title">Sign In</h2>
+                <button class="auth-modal-close" id="auth-modal-close">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="auth-info-message">
+                <p>Create an account to like colors and save them to your profile. Your liked colors will be saved and available every time you log in!</p>
+            </div>
+            <div class="auth-forms">
+                <!-- Sign In Form -->
+                <form class="auth-form" id="sign-in-form">
+                    <input type="email" id="sign-in-email" placeholder="Email" required>
+                    <input type="password" id="sign-in-password" placeholder="Password" required>
+                    <button type="submit">Sign In</button>
+                    <p class="auth-switch">Don't have an account? <a href="#" id="show-sign-up">Sign Up</a></p>
+                </form>
+                <!-- Sign Up Form -->
+                <form class="auth-form" id="sign-up-form" style="display: none;">
+                    <input type="text" id="sign-up-name" placeholder="Full Name" required>
+                    <input type="email" id="sign-up-email" placeholder="Email" required>
+                    <input type="tel" id="sign-up-phone" placeholder="Phone Number">
+                    <input type="password" id="sign-up-password" placeholder="Password" required>
+                    
+                    <!-- Salon Selection -->
+                    <div class="signup-salon-section">
+                        <label for="signup-salon-search">Preferred Salon</label>
+                        <input type="text" id="signup-salon-search" placeholder="Search for a salon..." class="signup-salon-search">
+                        <div id="signup-salon-dropdown" class="signup-salon-dropdown" style="display: none;">
+                            <!-- Salons will be populated dynamically -->
+                        </div>
+                        <input type="hidden" id="signup-selected-salon" value="">
+                        <div id="signup-selected-salon-display" class="signup-selected-salon-display"></div>
+                    </div>
+                    
+                    <button type="submit">Sign Up</button>
+                    <p class="auth-switch">Already have an account? <a href="#" id="show-sign-in">Sign In</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Salon Location Modal -->
+    <div class="modal" id="salon-location-modal">
+        <div class="modal-content">
+            <h2>Salon Location</h2>
+            <p id="salon-location-display"></p>
+            <button class="btn-secondary" id="change-salon-button">Change Salon</button>
+            <button class="btn-secondary" onclick="document.getElementById('salon-location-modal').classList.remove('show')">Close</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        const fileInput = document.getElementById('file-upload-input');
+        const uploadPrompt = document.getElementById('upload-prompt');
+        const uploadedImageContainer = document.getElementById('uploaded-image-container');
+        const canvas = document.getElementById('color-canvas');
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+        // Dynamic scroll threshold based on displayed image height
+        let scrollThreshold = 200; // fallback
+        function computeScrollThreshold() {
+            const topHeader = document.querySelector('.top-header');
+            const topBarHeight = topHeader ? topHeader.offsetHeight : 70;
+            const imageContainer = document.getElementById('uploaded-image-container');
+            const canvasEl = document.getElementById('color-canvas');
+            if (!imageContainer || !canvasEl) return 200;
+            const imageHeight = canvasEl.getBoundingClientRect().height;
+            const offsetTop = imageContainer.offsetTop;
+            // Hide/stick when scrolled past ~50% of the image height
+            return Math.max(0, offsetTop + (imageHeight * 0.5) - topBarHeight);
+        }
+        const pickedColorDisplay = document.getElementById('picked-color-display');
+        const similarColorsSection = document.getElementById('similar-colors-section');
+        
+        // Use allColors from script.js (already loaded globally)
+        
+        fileInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                const img = new Image();
+                img.onload = function() {
+                    // Set canvas dimensions to match image
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    
+                    // Draw image on canvas
+                    ctx.drawImage(img, 0, 0);
+                    
+                    // Show canvas, hide upload prompt
+                    uploadPrompt.style.display = 'none';
+                    uploadedImageContainer.style.display = 'block';
+
+                    // Compute initial scroll threshold now that image is visible
+                    scrollThreshold = computeScrollThreshold();
+                    console.log('[Camera] Scroll threshold set to', Math.round(scrollThreshold), 'px');
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+        
+        // Convert hex to RGB
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? {
+                r: parseInt(result[1], 16),
+                g: parseInt(result[2], 16),
+                b: parseInt(result[3], 16)
+            } : null;
+        }
+        
+        // Calculate color distance (Euclidean distance in RGB space)
+        function colorDistance(color1, color2) {
+            const c1 = hexToRgb(color1);
+            const c2 = hexToRgb(color2);
+            if (!c1 || !c2) return Infinity;
+            
+            return Math.sqrt(
+                Math.pow(c1.r - c2.r, 2) +
+                Math.pow(c1.g - c2.g, 2) +
+                Math.pow(c1.b - c2.b, 2)
+            );
+        }
+        
+        // Find and display similar colors
+        function findSimilarColors(targetHex) {
+            console.log('[Camera] findSimilarColors called with:', targetHex);
+            // Check if allColors is loaded
+            if (!window.allColors || window.allColors.length === 0) {
+                console.error('Colors not loaded yet');
+                return;
+            }
+            
+            console.log('[Camera] Processing', window.allColors.length, 'colors');
+            
+            // Calculate distances for all colors
+            const colorDistances = window.allColors.map(color => ({
+                ...color,
+                distance: colorDistance(targetHex, color.hexcode)
+            }));
+            
+            // Sort by distance (closest first)
+            const similarColorsSorted = colorDistances
+                .sort((a, b) => a.distance - b.distance);
+            
+            // Show only the top 10% of closest matches
+            const total = similarColorsSorted.length;
+            const showCount = Math.max(1, Math.ceil(total * 0.10));
+            const displayedColors = similarColorsSorted.slice(0, showCount);
+            
+            console.log('[Camera] Found', total, 'similar colors');
+            console.log(`[Camera] Showing top 10%: ${showCount} of ${total}`);
+            
+            // Display similar colors in main grid format
+            const gridContainer = document.getElementById('camera-grid-container');
+            if (!gridContainer) {
+                console.error('[Camera] Grid container not found!');
+                return;
+            }
+            gridContainer.innerHTML = '';
+            
+            console.log('[Camera] Creating color divs...');
+            
+            // Apply current filter and search (if active) to the displayed subset
+            let workingColors = displayedColors;
+            if (typeof currentFilter !== 'undefined' && currentFilter) {
+                if (typeof filterColors === 'function') {
+                    workingColors = filterColors(workingColors, currentFilter);
+                }
+            }
+            if (typeof isSearchActive !== 'undefined' && isSearchActive) {
+                const searchInputEl = document.querySelector('.search-input');
+                if (searchInputEl && searchInputEl.value.trim() && typeof searchColors === 'function') {
+                    workingColors = searchColors(searchInputEl.value.trim(), workingColors);
+                }
+            }
+
+            workingColors.forEach(color => {
+                const colorDiv = document.createElement('div');
+                colorDiv.className = 'color-item';
+                colorDiv.style.backgroundColor = color.hexcode;
+                colorDiv.dataset.colorId = color.id;
+                colorDiv.dataset.hexcode = color.hexcode;
+                colorDiv.dataset.name = color.name;
+                colorDiv.dataset.brand = color.brand;
+                
+                // Add double-click to like
+                colorDiv.addEventListener('dblclick', async function() {
+                    if (window.toggleLikeColor) {
+                        await window.toggleLikeColor(color.id);
+                    }
+                });
+                
+                // Add heart icon if liked
+                if (window.likedColors && window.likedColors.includes(color.id)) {
+                    const heartIcon = document.createElement('span');
+                    heartIcon.className = 'heart-icon';
+                    heartIcon.innerHTML = '❤️';
+                    colorDiv.appendChild(heartIcon);
+                }
+                
+                gridContainer.appendChild(colorDiv);
+            });
+            
+            console.log('[Camera] Added', workingColors.length, 'colors to grid');
+            
+            // Show the section
+            const section = document.getElementById('similar-colors-section');
+            if (section) {
+                section.classList.add('active');
+                section.style.display = 'block';
+                console.log('[Camera] Similar colors section displayed');
+                console.log('[Camera] Section classes:', section.className);
+                console.log('[Camera] Section display:', window.getComputedStyle(section).display);
+            } else {
+                console.error('[Camera] Similar colors section not found!');
+            }
+            
+            const actionButtons = document.getElementById('camera-action-buttons');
+            if (actionButtons) {
+                // Always visible by CSS now
+                console.log('[Camera] Action buttons ready');
+            }
+        }
+        
+        // Scroll handling - hide image and stick color bar under header based on dynamic threshold
+        let lastScrollTop = 0;
+        let isCompressed = false; // manual toggle state
+
+        function setCompressedState(compress) {
+            const imageContainer = document.getElementById('uploaded-image-container');
+            const pickedColorBar = document.getElementById('picked-color-bar');
+            const toggleEl = document.getElementById('color-bar-toggle');
+            const toggleIcon = document.getElementById('color-bar-toggle-icon');
+            const section = document.getElementById('similar-colors-section');
+            const headerEl = document.querySelector('.top-header');
+            const headerHeight = headerEl ? headerEl.offsetHeight : 70;
+
+            isCompressed = !!compress;
+
+            if (isCompressed) {
+                if (imageContainer) imageContainer.classList.add('hidden');
+                // stick bar
+                pickedColorBar.classList.add('sticky');
+                pickedColorBar.style.top = `${headerHeight}px`;
+                // stick toggle under bar
+                if (toggleEl) {
+                    toggleEl.classList.add('sticky');
+                    toggleEl.style.top = `${headerHeight + pickedColorBar.offsetHeight}px`;
+                }
+                // flip icon up
+                if (toggleIcon) toggleIcon.textContent = 'arrow_drop_up';
+                // push grid below
+                if (section) section.style.marginTop = `${pickedColorBar.offsetHeight + (toggleEl ? toggleEl.offsetHeight : 0)}px`;
+            } else {
+                if (imageContainer) imageContainer.classList.remove('hidden');
+                pickedColorBar.classList.remove('sticky');
+                pickedColorBar.style.top = '';
+                if (toggleEl) {
+                    toggleEl.classList.remove('sticky');
+                    toggleEl.style.top = '';
+                }
+                if (toggleIcon) toggleIcon.textContent = 'arrow_drop_down';
+                if (section) section.style.marginTop = '';
+            }
+        }
+
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            const imageContainer = document.getElementById('uploaded-image-container');
+            const pickedColorBar = document.getElementById('picked-color-bar');
+            const section = document.getElementById('similar-colors-section');
+
+            // Only apply behavior once a color is picked (bar is shown)
+            if (pickedColorBar && pickedColorBar.classList.contains('show')) {
+                // If manual compressed toggle is active, skip auto scroll behavior
+                if (isCompressed) {
+                    lastScrollTop = scrollTop;
+                    return;
+                }
+                if (scrollTop > scrollThreshold) {
+                    // Scrolling down: hide the main image and stick the color bar
+                    setCompressedState(true);
+                } else {
+                    // Scrolling up: show the image and unstick the color bar
+                    setCompressedState(false);
+                }
+            }
+
+            lastScrollTop = scrollTop;
+        });
+
+        // Recompute threshold on resize
+        window.addEventListener('resize', function() {
+            scrollThreshold = computeScrollThreshold();
+            console.log('[Camera] Scroll threshold updated (resize):', Math.round(scrollThreshold), 'px');
+        });
+        
+        let lastPickedHex = null;
+        canvas.addEventListener('click', function(e) {
+            const rect = canvas.getBoundingClientRect();
+            const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+            const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+            
+            // Get pixel data
+            const imageData = ctx.getImageData(x, y, 1, 1);
+            const data = imageData.data;
+            
+            const r = data[0];
+            const g = data[1];
+            const b = data[2];
+            const a = data[3];
+            
+            // Convert to hex
+            const hex = '#' + [r, g, b].map(x => {
+                const hex = x.toString(16);
+                return hex.length === 1 ? '0' + hex : hex;
+            }).join('').toUpperCase();
+            
+            // Display color - set the entire bar to that color
+            const colorBar = document.getElementById('picked-color-bar');
+            colorBar.style.backgroundColor = hex;
+            document.getElementById('picked-color-text').textContent = `${hex} (RGB: ${r}, ${g}, ${b})`;
+            lastPickedHex = hex;
+            
+            // Show the picked color bar and toggle
+            colorBar.classList.add('show');
+            const toggleEl = document.getElementById('color-bar-toggle');
+            if (toggleEl) toggleEl.classList.add('show');
+
+            // Update threshold now that the bar is visible
+            scrollThreshold = computeScrollThreshold();
+            console.log('[Camera] Scroll threshold updated (color picked):', Math.round(scrollThreshold), 'px');
+            
+            // Find and display similar colors
+            findSimilarColors(hex);
+        });
+
+        // Toggle button behavior
+        const toggleBtn = document.getElementById('color-bar-toggle-btn');
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                setCompressedState(!isCompressed);
+            });
+        }
+
+        // Update camera grid when search input changes
+        document.addEventListener('input', (e) => {
+            if (e.target && e.target.classList && e.target.classList.contains('search-input')) {
+                if (lastPickedHex) {
+                    findSimilarColors(lastPickedHex);
+                }
+            }
+        });
+
+        // Update camera grid when filter button is clicked (after currentFilter updates)
+        const filterBtn = document.querySelector('[data-action="filter"]');
+        if (filterBtn) {
+            filterBtn.addEventListener('click', () => {
+                setTimeout(() => {
+                    if (lastPickedHex) {
+                        findSimilarColors(lastPickedHex);
+                    }
+                }, 100);
+            });
+        }
+    </script>
+
