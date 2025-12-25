@@ -300,4 +300,3 @@ async function handleChangePassword() {
         document.getElementById('change-password-modal').classList.remove('show');
     }
 }
-});
