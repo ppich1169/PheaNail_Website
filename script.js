@@ -14,36 +14,48 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 // Handle email confirmation link from confirmation email
 // ------------------------------------------------
 async function handleEmailConfirmation() {
+    console.log('[Email Confirm] Function called');
+    console.log('[Email Confirm] Full URL:', window.location.href);
+    console.log('[Email Confirm] Hash:', window.location.hash);
+    
     const hash = window.location.hash.substring(1);
     const params = new URLSearchParams(hash);
+    
+    console.log('[Email Confirm] Parsed params:', Array.from(params.entries()));
+    
+    // Supabase uses different parameter names
+    const accessToken = params.get('access_token');
+    const refreshToken = params.get('refresh_token');
     const type = params.get('type');
-    const tokenHash = params.get('token_hash');
 
-    if (type === 'recovery' && tokenHash) {
-        console.log('Email confirmation detected, verifying...');
+    console.log('[Email Confirm] Type:', type);
+    console.log('[Email Confirm] Has access_token:', !!accessToken);
+    console.log('[Email Confirm] Has refresh_token:', !!refreshToken);
+
+    if ((type === 'signup' || type === 'recovery' || type === 'email') && accessToken) {
+        console.log('[Email Confirm] Detected confirmation link, setting session...');
         
         try {
-            const { data, error } = await supabaseClient.auth.verifyOtp({
-                token_hash: tokenHash,
-                type: 'email'
+            const { data, error } = await supabaseClient.auth.setSession({
+                access_token: accessToken,
+                refresh_token: refreshToken
             });
 
             if (error) {
-                console.error('Error confirming email:', error.message);
-                alert('Error confirming email. Please try again.');
+                console.error('[Email Confirm] Error setting session:', error.message);
             } else {
-                console.log('Email confirmed successfully!');
+                console.log('[Email Confirm] Session set successfully!');
+                console.log('[Email Confirm] User:', data.user?.email);
                 // Clear the hash from URL
                 window.history.replaceState({}, document.title, window.location.pathname);
             }
         } catch (err) {
-            console.error('Unexpected error during email confirmation:', err);
+            console.error('[Email Confirm] Unexpected error:', err);
         }
+    } else {
+        console.log('[Email Confirm] Not a confirmation link or missing tokens');
     }
 }
-
-// Run email confirmation handler immediately on page load
-handleEmailConfirmation();
 // ------------------------------------------------
 
 
@@ -1475,25 +1487,53 @@ function initializeScrollHandlers(viewSelector) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
+    console.log('[Page Load] DOMContentLoaded fired');
+    console.log('[Page Load] URL:', window.location.href);
+    
+    // Handle email confirmation first if present
+    console.log('[Page Load] Calling handleEmailConfirmation...');
+    await handleEmailConfirmation();
+    console.log('[Page Load] Email confirmation handled');
+
+    // Load colors and salons first (they're needed for display)
+    console.log('[Page Load] Loading colors...');
+    const colors = await loadColors();
+    allColors = colors;
+    console.log('[Page Load] Colors loaded:', colors?.length);
+
+    // Load salons before checking auth (needed for salon display)
+    console.log('[Page Load] Loading salons...');
+    const { data: salonsData } = await supabaseClient.from('salons').select('*');
+    allSalons = salonsData || [];
+    console.log('[Page Load] Salons loaded:', allSalons?.length);
+
     // Initialize Supabase auth state handling
+    console.log('[Page Load] Initializing auth state handler...');
     handleAuthStateChange();
 
     // Check if user is already logged in and load their liked colors from Supabase
+    console.log('[Page Load] Getting current user...');
     const currentUser = await getCurrentUser();
+    console.log('[Page Load] Current user:', currentUser?.email || 'Not logged in');
     const loginButton = document.getElementById('login-button');
     
     if (currentUser) {
+        console.log('[Page Load] User is logged in, loading profile...');
         const profile = await getCurrentUserProfile();
+        console.log('[Page Load] Profile loaded:', profile);
         if (profile) {
             // Load liked colors from Supabase for logged-in user
             likedColors = profile.liked_colors || [];
+            console.log('[Page Load] Liked colors loaded:', likedColors.length);
             
             // Load preferred salon if set
             if (profile.preferred_salon) {
+                console.log('[Page Load] Loading preferred salon:', profile.preferred_salon);
                 // Find the salon from allSalons and set it
                 const foundSalon = allSalons.find(s => s.name === profile.preferred_salon);
                 if (foundSalon) {
                     selectedSalon = foundSalon;
+                    console.log('[Page Load] Preferred salon set:', foundSalon.name);
                     updateHeaderSalonDisplay();
                 }
             }
@@ -1505,6 +1545,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             loginButton.style.display = 'none';
         }
     } else {
+        console.log('[Page Load] No user logged in');
         // No user logged in - start with empty liked colors
         likedColors = [];
         
@@ -1517,11 +1558,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
     
-    // Load colors and populate columns
-    const colors = await loadColors();
-    allColors = colors; // Store all colors globally
+    // Populate columns with sorted colors
+    console.log('[Page Load] Populating columns...');
     const sortedColors = sortColorsByGradient(colors);
     populateColumns(sortedColors);
+    console.log('[Page Load] Columns populated');
+    console.log('[Page Load] Page load complete!');
     
     // Main view now uses a single unified grid, no need for scroll handlers
     // initializeScrollHandlers('#main-view'); // Not needed for unified grid
