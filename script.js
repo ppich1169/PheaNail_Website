@@ -667,7 +667,8 @@ function getLocalGlitterImagePath(color) {
     let basePath = '';
     if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
         const pathname = window.location.pathname;
-        const base = pathname.replace(/\/index\.html$/, '') || '/';
+        // Remove any .html filename from the path to get just the directory
+        const base = pathname.replace(/\/[^\/]*\.html$/, '') || '/';
         basePath = base === '/' ? '/' : base + (base.endsWith('/') ? '' : '/');
     }
     
@@ -863,20 +864,34 @@ async function toggleLikeColor(color, square) {
         return;
     }
 
-    const index = likedColors.findIndex(c => c.id === color.id);
+    // Handle case where color is just an ID (from camera screen)
+    let colorObj = color;
+    if (typeof color === 'string') {
+        colorObj = window.allColors.find(c => c.id === color);
+        if (!colorObj) {
+            console.error('Color not found:', color);
+            return;
+        }
+    }
+
+    const index = likedColors.findIndex(c => c.id === colorObj.id);
     
     if (index === -1) {
         // Like the color - add to the end (most recent)
-        likedColors.push(color);
-        square.classList.add('liked');
+        likedColors.push(colorObj);
         
-        // Ensure heart icon exists (it might have been removed when unliked)
-        let heartIcon = square.querySelector('.heart-icon');
-        if (!heartIcon) {
-            heartIcon = document.createElement('div');
-            heartIcon.className = 'heart-icon';
-            heartIcon.innerHTML = '♥';
-            square.appendChild(heartIcon);
+        // Only update square if it exists (might be called from camera page)
+        if (square && square.classList) {
+            square.classList.add('liked');
+            
+            // Ensure heart icon exists (it might have been removed when unliked)
+            let heartIcon = square.querySelector('.heart-icon');
+            if (!heartIcon) {
+                heartIcon = document.createElement('div');
+                heartIcon.className = 'heart-icon';
+                heartIcon.innerHTML = '♥';
+                square.appendChild(heartIcon);
+            }
         }
         
         saveLikedColors(); // Save to localStorage
@@ -886,7 +901,7 @@ async function toggleLikeColor(color, square) {
         await updateUserProfile({ liked_colors: likedColors });
         
         // Update all squares with this color in main view
-        const allSquares = document.querySelectorAll(`[data-color-id="${color.id}"]`);
+        const allSquares = document.querySelectorAll(`[data-color-id="${colorObj.id}"]`);
         allSquares.forEach(sq => {
             sq.classList.add('liked');
             // Ensure heart icon exists
@@ -901,19 +916,20 @@ async function toggleLikeColor(color, square) {
     } else {
         // Unlike the color
         likedColors.splice(index, 1);
-        square.classList.remove('liked');
         
-        // Remove heart icon from this square
-        const heartIcon = square.querySelector('.heart-icon');
-        if (heartIcon) {
-            heartIcon.remove();
+        // Only update square if it exists (might be called from camera page)
+        if (square && square.classList) {
+            square.classList.remove('liked');
+            
+            // Remove heart icon from this square
+            const heartIcon = square.querySelector('.heart-icon');
+            if (heartIcon) {
+                heartIcon.remove();
+            }
         }
         
         saveLikedColors(); // Save to localStorage
         updateLikedColorsBar();
-        
-        // Save liked colors to Supabase
-        await updateUserProfile({ liked_colors: likedColors });
         
         // Save liked colors to Supabase
         await updateUserProfile({ liked_colors: likedColors });
@@ -1531,7 +1547,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             likedColors = profile.liked_colors || [];
             console.log('[Page Load] Liked colors loaded:', likedColors.length);
             
-            // Load preferred salon if set
+            // Load preferred salon if set (works on all pages)
             if (profile.preferred_salon) {
                 console.log('[Page Load] Loading preferred salon:', profile.preferred_salon);
                 // Find the salon from allSalons and set it
@@ -1539,13 +1555,18 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (foundSalon) {
                     selectedSalon = foundSalon;
                     console.log('[Page Load] Preferred salon set:', foundSalon.name);
-                    updateHeaderSalonDisplay();
+                    updateHeaderSalonDisplay(); // This now works on all pages
                 }
             }
         }
-        updateAccountInfo(profile, currentUser);
         
-        // Hide login button if user is already logged in
+        // Only update account info on settings page
+        const isSettingsPage = window.location.pathname.includes('settings.html');
+        if (isSettingsPage) {
+            updateAccountInfo(profile, currentUser);
+        }
+        
+        // Hide login button if user is already logged in (on all pages)
         if (loginButton) {
             loginButton.style.display = 'none';
         }
@@ -1554,20 +1575,26 @@ document.addEventListener('DOMContentLoaded', async () => {
         // No user logged in - start with empty liked colors
         likedColors = [];
         
-        // Clear the liked colors bar display
-        updateLikedColorsBar();
+        // Clear the liked colors bar display (only on index page)
+        const isIndexPageCheck = !window.location.pathname.includes('camera.html') && !window.location.pathname.includes('settings.html');
+        if (isIndexPageCheck) {
+            updateLikedColorsBar();
+        }
         
-        // Show login button if not logged in
+        // Show login button if not logged in (on all pages)
         if (loginButton) {
             loginButton.style.display = 'flex';
         }
     }
     
-    // Populate columns with sorted colors
-    console.log('[Page Load] Populating columns...');
-    const sortedColors = sortColorsByGradient(colors);
-    populateColumns(sortedColors);
-    console.log('[Page Load] Columns populated');
+    // Populate columns with sorted colors (only on index page)
+    const isIndexPageForPopulate = !window.location.pathname.includes('camera.html') && !window.location.pathname.includes('settings.html');
+    if (isIndexPageForPopulate) {
+        console.log('[Page Load] Populating columns...');
+        const sortedColors = sortColorsByGradient(colors);
+        populateColumns(sortedColors);
+        console.log('[Page Load] Columns populated');
+    }
     console.log('[Page Load] Page load complete!');
     
     // Main view now uses a single unified grid, no need for scroll handlers
@@ -2039,14 +2066,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
     
-    // Drag handle functionality to expand liked bar
-    const dragHandle = document.querySelector('.drag-handle');
+    // Click on empty area of liked bar to expand/collapse
     const likedBar = document.getElementById('liked-colors-bar');
     const gridContainer = document.getElementById('liked-colors-grid-container');
-    let isDragging = false;
-    let startY = 0;
-    let dragDistance = 0;
-    let hasMoved = false;
     
     function populateGridView() {
         if (!gridContainer || !likedBar) return;
@@ -2136,24 +2158,41 @@ document.addEventListener('DOMContentLoaded', async () => {
                 }
             });
             
-            // Add click handler to show name
+            // Add click handler to toggle enlarged state
             gridItem.addEventListener('click', (e) => {
-                // Remove any existing name display
-                const existingName = document.querySelector('.color-name-display');
-                if (existingName) {
-                    existingName.remove();
+                e.stopPropagation();
+                
+                // Toggle enlarged state
+                const isEnlarged = gridItem.classList.contains('enlarged');
+                
+                // Remove enlarged class from all other items
+                document.querySelectorAll('.grid-color-item.enlarged').forEach(item => {
+                    if (item !== gridItem) {
+                        item.classList.remove('enlarged');
+                    }
+                });
+                
+                // Toggle this item
+                if (isEnlarged) {
+                    gridItem.classList.remove('enlarged');
+                } else {
+                    gridItem.classList.add('enlarged');
+                    
+                    // Show name when enlarged
+                    const existingName = document.querySelector('.color-name-display');
+                    if (existingName) {
+                        existingName.remove();
+                    }
+                    
+                    const nameDisplay = document.createElement('div');
+                    nameDisplay.className = 'color-name-display';
+                    nameDisplay.textContent = `${color.name} - ${color.brand} (${color.id})`;
+                    document.body.appendChild(nameDisplay);
+                    
+                    setTimeout(() => {
+                        nameDisplay.remove();
+                    }, 3000);
                 }
-                
-                // Create and show name
-                const nameDisplay = document.createElement('div');
-                nameDisplay.className = 'color-name-display';
-                nameDisplay.textContent = `${color.name} - ${color.brand} (${color.id})`;
-                document.body.appendChild(nameDisplay);
-                
-                // Remove after 3 seconds
-                setTimeout(() => {
-                    nameDisplay.remove();
-                }, 3000);
             });
             
             gridContainer.appendChild(gridItem);
@@ -2220,82 +2259,22 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
     
-    if (dragHandle && likedBar) {
-        dragHandle.addEventListener('mousedown', (e) => {
-            isDragging = true;
-            hasMoved = false;
-            dragDistance = 0;
-            startY = e.clientY;
-            e.preventDefault();
-        });
-        
-        dragHandle.addEventListener('touchstart', (e) => {
-            isDragging = true;
-            hasMoved = false;
-            dragDistance = 0;
-            startY = e.touches[0].clientY;
-            e.preventDefault();
-        });
-        
-        document.addEventListener('mousemove', (e) => {
-            if (!isDragging) return;
-            
-            const deltaY = startY - e.clientY; // Positive when dragging up
-            dragDistance += Math.abs(deltaY);
-            if (Math.abs(deltaY) > 2) hasMoved = true;
-            
-            // If dragging up, expand with animation
-            if (deltaY > 10 && !likedBar.classList.contains('expanded')) {
-                likedBar.classList.add('expanded');
-                populateGridView();
-            }
-            // If dragging down from expanded, collapse
-            else if (deltaY < -10 && likedBar.classList.contains('expanded')) {
-                likedBar.classList.remove('expanded');
-                stopVerticalScroll();
-            }
-        });
-        
-        document.addEventListener('touchmove', (e) => {
-            if (!isDragging) return;
-            
-            const deltaY = startY - e.touches[0].clientY; // Positive when dragging up
-            dragDistance += Math.abs(deltaY);
-            if (Math.abs(deltaY) > 2) hasMoved = true;
-            
-            // If dragging up, expand with animation
-            if (deltaY > 10 && !likedBar.classList.contains('expanded')) {
-                likedBar.classList.add('expanded');
-                populateGridView();
-            }
-            // If dragging down from expanded, collapse
-            else if (deltaY < -10 && likedBar.classList.contains('expanded')) {
-                likedBar.classList.remove('expanded');
-                stopVerticalScroll();
-            }
-        });
-        
-        document.addEventListener('mouseup', () => {
-            isDragging = false;
-        });
-        
-        document.addEventListener('touchend', () => {
-            isDragging = false;
-        });
-        
-        // Also allow click to toggle (only if not dragged)
-        dragHandle.addEventListener('click', (e) => {
-            // Only toggle if it was a click, not a drag
-            if (hasMoved) {
+    if (likedBar) {
+        // Click anywhere on the bar (except liked color slots) to toggle expansion
+        likedBar.addEventListener('click', (e) => {
+            // Ignore clicks on liked slots or elements inside them
+            if (e.target.closest('.liked-slot') || e.target.closest('.grid-color-item')) {
                 return;
             }
             
-            likedBar.classList.toggle('expanded');
+            const isExpanded = likedBar.classList.contains('expanded');
             
-            if (likedBar.classList.contains('expanded')) {
-                populateGridView();
-            } else {
+            if (isExpanded) {
+                likedBar.classList.remove('expanded');
                 stopVerticalScroll();
+            } else {
+                likedBar.classList.add('expanded');
+                populateGridView();
             }
         });
     }

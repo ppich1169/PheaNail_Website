@@ -360,7 +360,7 @@ html, body {
     border-radius: 0;
     padding: 1.5rem;
     overflow-y: hidden;
-    transition: width 5s cubic-bezier(0.4, 0, 0.2, 1), height 0.4s cubic-bezier(0.4, 0, 0.2, 1), bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1), bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .liked-colors-bar.expanded .liked-slots-container {
@@ -371,25 +371,13 @@ html, body {
     display: flex !important;
 }
 
-/* Drag Handle */
-.drag-handle {
-    width: 40%;
-    height: 8px;
-    background-color: #999;
-    border-radius: 4px;
-    margin-bottom: 1rem; /* Reduced gap */
-    cursor: grab;
-    transition: background-color 0.3s ease;
-    flex-shrink: 0;
+/* Make liked bar clickable to expand/collapse */
+.liked-colors-bar {
+    cursor: pointer;
 }
 
-.drag-handle:active {
-    cursor: grabbing;
-    background-color: #666;
-}
-
-.drag-handle:hover {
-    background-color: #777;
+.liked-colors-bar.expanded {
+    cursor: default;
 }
 
 /* Hide liked bar when in liked view */
@@ -417,16 +405,20 @@ html, body {
 }
 
 .liked-slot {
-    width: 80px;
-    height: 80px;
-    aspect-ratio: 1;
-    border: none;
+    /* Size based on viewport width to match action button responsive behavior */
+    width: 12vw;
+    height: 12vw;
+    max-width: 100px;
+    max-height: 100px;
+    aspect-ratio: 1 / 1;
+    border: 2px solid #e0e0e0;
     border-radius: 0.5rem;
     background-color: #f5f5f5;
     transition: all 0.3s ease;
     position: relative;
     flex-shrink: 0;
-    min-width: 80px;
+    min-width: 60px;
+    min-height: 60px;
 }
 
 /* Liked Colors Grid Container (inside bar) */
@@ -478,12 +470,24 @@ html, body {
     overflow: hidden;
     position: relative;
     cursor: pointer;
-    transition: transform 0.2s ease;
+    transition: transform 0.2s ease, grid-column 0.3s ease, grid-row 0.3s ease;
     flex-shrink: 0;
+}
+
+.grid-color-item.enlarged {
+    grid-column: span 2;
+    grid-row: span 2;
+    z-index: 10;
+    transform: scale(1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
 }
 
 .grid-color-item:hover {
     transform: scale(1.05);
+}
+
+.grid-color-item.enlarged:hover {
+    transform: scale(1);
 }
 
 /* Empty grid slot */
@@ -566,8 +570,12 @@ html, body {
 /* Responsive slot sizing */
 @media (max-width: 640px) {
     .liked-slot {
-        width: 60px;
-        height: 60px;
+        width: 15vw;
+        height: 15vw;
+        max-width: 75px;
+        max-height: 75px;
+        min-width: 55px;
+        min-height: 55px;
     }
     
     .liked-colors-bar {
@@ -582,8 +590,12 @@ html, body {
 
 @media (min-width: 1024px) {
     .liked-slot {
-        width: 90px;
-        height: 90px;
+        width: 10vw;
+        height: 10vw;
+        max-width: 110px;
+        max-height: 110px;
+        min-width: 70px;
+        min-height: 70px;
     }
 }
 
