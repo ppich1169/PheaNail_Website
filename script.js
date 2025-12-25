@@ -23,24 +23,19 @@ async function handleEmailConfirmation() {
     
     console.log('[Email Confirm] Parsed params:', Array.from(params.entries()));
     
-    // Check for token_hash (custom template) OR access_token (default template)
-    const tokenHash = params.get('token_hash');
-    const accessToken = params.get('access_token');
-    const refreshToken = params.get('refresh_token');
+    // Check for confirmation_token (custom template) - using verifyOtp approach
+    const confirmationToken = params.get('confirmation_token');
     const type = params.get('type');
 
     console.log('[Email Confirm] Type:', type);
-    console.log('[Email Confirm] Has token_hash:', !!tokenHash);
-    console.log('[Email Confirm] Has access_token:', !!accessToken);
-    console.log('[Email Confirm] Has refresh_token:', !!refreshToken);
+    console.log('[Email Confirm] Has confirmation_token:', !!confirmationToken);
 
-    // Handle token_hash (custom email template)
-    if (tokenHash && type) {
-        console.log('[Email Confirm] Detected token_hash confirmation, verifying OTP...');
+    if (confirmationToken && type) {
+        console.log('[Email Confirm] Detected confirmation_token, verifying OTP...');
         
         try {
             const { data, error } = await supabaseClient.auth.verifyOtp({
-                token_hash: tokenHash,
+                token_hash: confirmationToken,
                 type: type === 'recovery' ? 'email' : type
             });
 
@@ -49,28 +44,6 @@ async function handleEmailConfirmation() {
                 alert('Error confirming email. Please try again or contact support.');
             } else {
                 console.log('[Email Confirm] Email confirmed successfully!');
-                console.log('[Email Confirm] User:', data.user?.email);
-                // Clear the hash from URL
-                window.history.replaceState({}, document.title, window.location.pathname);
-            }
-        } catch (err) {
-            console.error('[Email Confirm] Unexpected error:', err);
-        }
-    }
-    // Handle access_token (default email template)
-    else if (accessToken && refreshToken) {
-        console.log('[Email Confirm] Detected access_token, setting session...');
-        
-        try {
-            const { data, error } = await supabaseClient.auth.setSession({
-                access_token: accessToken,
-                refresh_token: refreshToken
-            });
-
-            if (error) {
-                console.error('[Email Confirm] Error setting session:', error.message);
-            } else {
-                console.log('[Email Confirm] Session set successfully!');
                 console.log('[Email Confirm] User:', data.user?.email);
                 // Clear the hash from URL
                 window.history.replaceState({}, document.title, window.location.pathname);
