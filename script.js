@@ -670,6 +670,32 @@ async function handleAuthStateChange() {
 // END SUPABASE AUTH & DATA FUNCTIONS
 // ------------------------------------------------
 
+// ------------------------------------------------
+// TOUCH / SELECTION GUARDS (iOS long-press prevention)
+// ------------------------------------------------
+(function installTouchGuards(){
+    try {
+        const isLikelyInteractive = (el) => {
+            if (!el || !el.closest) return false;
+            return !!el.closest('.grid-color-item, .scroll-item, .color-item, .main-grid-container, .liked-colors-bar, .action-buttons-container');
+        };
+        // Prevent text selection starting in interactive color areas
+        document.addEventListener('selectstart', (e) => {
+            if (isLikelyInteractive(e.target)) {
+                e.preventDefault();
+            }
+        });
+        // Suppress context menu triggered by long-press in interactive areas
+        document.addEventListener('contextmenu', (e) => {
+            if (isLikelyInteractive(e.target)) {
+                e.preventDefault();
+            }
+        });
+    } catch (err) {
+        console.warn('Touch guard setup failed:', err?.message || err);
+    }
+})();
+
 // Load and populate color data
 async function loadColors() {
     try {
