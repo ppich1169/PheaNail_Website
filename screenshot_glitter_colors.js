@@ -42,8 +42,6 @@ async function downloadGlitterColorImages() {
     // Filter colors with glitter = true
     const glitterColors = data.colors.filter(color => color.glitter === true);
     
-    console.log(`Found ${glitterColors.length} glitter colors to download`);
-    
     // Create images directory
     const imagesDir = path.join(__dirname, 'glitter_images');
     try {
@@ -58,8 +56,6 @@ async function downloadGlitterColorImages() {
         const imageUrl = color.image_url;
         
         try {
-            console.log(`[${i + 1}/${glitterColors.length}] Downloading: ${color.name} (${color.id})`);
-            
             // Get file extension from URL
             const urlPath = new URL(imageUrl).pathname;
             const ext = path.extname(urlPath) || '.jpg';
@@ -70,9 +66,6 @@ async function downloadGlitterColorImages() {
             
             // Download the image
             await downloadImage(imageUrl, filepath);
-            
-            console.log(`  ✓ Downloaded: ${filename}`);
-            
             // Small delay between requests to avoid overwhelming the server
             await new Promise(resolve => setTimeout(resolve, 200));
             
@@ -80,8 +73,6 @@ async function downloadGlitterColorImages() {
             console.error(`  ✗ Error downloading ${color.name} (${color.id}):`, error.message);
         }
     }
-    
-    console.log(`\nCompleted! Images saved in: ${imagesDir}`);
 }
 
 // Run the script

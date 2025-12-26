@@ -1310,14 +1310,14 @@ html, body {
 .auth-info-message {
     padding: 1rem 1.5rem 0.5rem;
     background-color: #f0f8ff;
-    border-left: 4px solid #007aff;
+    border-left: 4px solid #DD5675;
     margin: 0;
 }
 
 .auth-info-message p {
     margin: 0;
     font-size: 0.9rem;
-    color: #0051ba;
+    color: #DD5675;
     line-height: 1.4;
 }
 
@@ -1347,14 +1347,14 @@ html, body {
 
 .auth-form input:focus {
     outline: none;
-    border-color: #007aff;
-    box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.2);
+    border-color: #DD5675;
+    box-shadow: 0 0 0 3px rgba(221, 86, 117, 0.2);
 }
 
 .auth-form button {
     width: 100%;
     padding: 0.9rem 1rem;
-    background-color: #007aff;
+    background-color: #DD5675;
     color: #fff;
     border: none;
     border-radius: 0.5rem;
@@ -1365,11 +1365,27 @@ html, body {
 }
 
 .auth-form button:hover {
-    background-color: #0056b3;
+    background-color: #c74965;
 }
 
 .auth-form button:active {
     transform: scale(0.98);
+}
+
+.forgot-password-link {
+    display: block;
+    text-align: right;
+    font-size: 0.85rem;
+    color: #DD5675;
+    text-decoration: none;
+    margin-top: 8px;
+    margin-bottom: 12px;
+    font-weight: 500;
+}
+
+.forgot-password-link:hover {
+    text-decoration: underline;
+    color: #c74965;
 }
 
 .auth-switch {
@@ -1380,7 +1396,7 @@ html, body {
 }
 
 .auth-switch a {
-    color: #007aff;
+    color: #DD5675;
     text-decoration: none;
     font-weight: 500;
 }
@@ -1553,8 +1569,8 @@ html, body {
 
 .form-group input:focus {
     outline: none;
-    border-color: #ff69b4;
-    box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.1);
+    border-color: #DD5675;
+    box-shadow: 0 0 0 3px rgba(221, 86, 117, 0.1);
 }
 
 .dropdown-list {
@@ -1598,14 +1614,14 @@ html, body {
 }
 
 .btn-primary {
-    background-color: #ff69b4;
+    background-color: #DD5675;
     color: white;
 }
 
 .btn-primary:hover {
-    background-color: #ff1493;
+    background-color: #c74965;
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(255, 105, 180, 0.3);
+    box-shadow: 0 4px 12px rgba(221, 86, 117, 0.3);
 }
 
 .btn-secondary {

@@ -42,7 +42,29 @@
         }
     }
 
-    function updateAccountInfo(profile, user) {
+    let cachedUserLikesCount = null;
+
+    async function fetchAndCacheUserLikesCount() {
+        try {
+            const user = await getCurrentUser();
+            if (!user) return 0;
+            const { count, error } = await supabaseClient
+                .from('user_likes')
+                .select('polish_id', { count: 'exact', head: true })
+                .eq('user_id', user.id);
+            if (error) {
+                console.warn('getUserLikesCount (settings) error:', error.message);
+                return 0;
+            }
+            cachedUserLikesCount = typeof count === 'number' ? count : 0;
+            return cachedUserLikesCount;
+        } catch (err) {
+            console.warn('getUserLikesCount (settings) failed:', err?.message || err);
+            return 0;
+        }
+    }
+
+    function updateAccountInfo(profile, user, likedCountOverride = null) {
         const nameEl = document.getElementById('account-name');
         const emailEl = document.getElementById('account-email');
         const phoneEl = document.getElementById('account-phone');
@@ -54,7 +76,9 @@
             emailEl.textContent = user.email || 'N/A';
             phoneEl.textContent = profile.phone || 'N/A';
             salonEl.textContent = profile.preferred_salon || 'Not selected';
-            const likedCount = profile.liked_colors?.length || 0;
+            const likedCount = likedCountOverride !== null && likedCountOverride !== undefined
+                ? likedCountOverride
+                : profile.liked_colors?.length || 0;
             likedCountEl.textContent = `${likedCount} ${likedCount === 1 ? 'color' : 'colors'}`;
         } else {
             nameEl.textContent = 'User Name';
@@ -79,13 +103,13 @@
         const salonLocationButton = document.getElementById('salon-location-button');
         
         if (currentUser) {
-            console.log('User logged in:', currentUser.email);
             const profile = await getCurrentUserProfile();
             currentProfile = profile;
-            console.log('Profile loaded:', profile);
-            console.log('Phone:', profile?.phone);
-            console.log('Preferred Salon:', profile?.preferred_salon);
-            updateAccountInfo(profile, currentUser);
+            const likesCount = await fetchAndCacheUserLikesCount();
+            const effectiveLikes = (likesCount !== null && likesCount !== undefined)
+                ? likesCount
+                : profile?.liked_colors?.length || 0;
+            updateAccountInfo(profile, currentUser, effectiveLikes);
             
             // Update salon location button with preferred salon
             if (profile?.preferred_salon && salonLocationButton) {
@@ -100,7 +124,6 @@
                 loginButton.style.display = 'none';
             }
         } else {
-            console.log('No user logged in, redirecting to index.html');
             // Redirect to main page if not logged in
             window.location.href = 'index.html';
         }
@@ -254,7 +277,11 @@
             // Reload profile and close modal
             currentProfile = await getCurrentUserProfile();
             const currentUser = await getCurrentUser();
-            updateAccountInfo(currentProfile, currentUser);
+            const likesCount = cachedUserLikesCount ?? await fetchAndCacheUserLikesCount();
+            const effectiveLikes = (likesCount !== null && likesCount !== undefined)
+                ? likesCount
+                : currentProfile?.liked_colors?.length || 0;
+            updateAccountInfo(currentProfile, currentUser, effectiveLikes);
             document.getElementById('edit-profile-modal').classList.remove('show');
         }
     }
