@@ -14,25 +14,14 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 // Handle email confirmation link from confirmation email
 // ------------------------------------------------
 async function handleEmailConfirmation() {
-    console.log('[Email Confirm] Function called');
-    console.log('[Email Confirm] Full URL:', window.location.href);
-    console.log('[Email Confirm] Hash:', window.location.hash);
-    
     const hash = window.location.hash.substring(1);
     const params = new URLSearchParams(hash);
-    
-    console.log('[Email Confirm] Parsed params:', Array.from(params.entries()));
-    
+
     // Check for confirmation_token (custom template) - using verifyOtp approach
     const confirmationToken = params.get('confirmation_token');
     const type = params.get('type');
 
-    console.log('[Email Confirm] Type:', type);
-    console.log('[Email Confirm] Has confirmation_token:', !!confirmationToken);
-
     if (confirmationToken && type) {
-        console.log('[Email Confirm] Detected confirmation_token, verifying OTP...');
-        
         try {
             const { data, error } = await supabaseClient.auth.verifyOtp({
                 token_hash: confirmationToken,
@@ -43,16 +32,12 @@ async function handleEmailConfirmation() {
                 console.error('[Email Confirm] Error verifying OTP:', error.message);
                 alert('Error confirming email. Please try again or contact support.');
             } else {
-                console.log('[Email Confirm] Email confirmed successfully!');
-                console.log('[Email Confirm] User:', data.user?.email);
                 // Clear the hash from URL
                 window.history.replaceState({}, document.title, window.location.pathname);
             }
         } catch (err) {
             console.error('[Email Confirm] Unexpected error:', err);
         }
-    } else {
-        console.log('[Email Confirm] Not a confirmation link or missing tokens');
     }
 }
 // ------------------------------------------------
@@ -96,7 +81,6 @@ async function signUp(email, password, name, phone, preferredSalon = null) {
             phone: phone || '',
             preferred_salon: preferredSalon || null
         }));
-        console.log('Signup data stored in localStorage, waiting for email confirmation...');
     }
 
     return { user };
@@ -188,7 +172,7 @@ async function updateUserProfile(updates) {
  * @param {object} profile - The user profile object or null
  * @param {object} user - The user object or null
  */
-function updateAccountInfo(profile, user) {
+function updateAccountInfo(profile, user, likedCountOverride = null) {
     const nameEl = document.getElementById('account-name');
     const emailEl = document.getElementById('account-email');
     const phoneEl = document.getElementById('account-phone');
@@ -198,7 +182,9 @@ function updateAccountInfo(profile, user) {
         nameEl.textContent = profile.name || 'N/A';
         emailEl.textContent = user.email || 'N/A';
         phoneEl.textContent = profile.phone || 'N/A';
-        const likedCount = profile.liked_colors?.length || 0;
+        const likedCount = likedCountOverride !== null && likedCountOverride !== undefined
+            ? likedCountOverride
+            : profile.liked_colors?.length || 0;
         likedCountEl.textContent = `${likedCount} ${likedCount === 1 ? 'color' : 'colors'}`;
     } else {
         nameEl.textContent = 'User Name';
@@ -206,6 +192,263 @@ function updateAccountInfo(profile, user) {
         phoneEl.textContent = '(555) 123-4567';
         likedCountEl.textContent = '0 colors';
     }
+}
+
+// ------------------------------------------------
+// ANALYTICS HELPERS (NEW TABLES)
+// ------------------------------------------------
+
+const brandCache = new Map();
+const polishCache = new Map();
+let cachedUserLikesCount = null;
+
+const analyticsSessionId = (() => {
+    try {
+        const existing = localStorage.getItem('analytics_session_id');
+        if (existing) return existing;
+        const canGenerateUuid = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function';
+        const fresh = canGenerateUuid ? crypto.randomUUID() : `sess_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+        localStorage.setItem('analytics_session_id', fresh);
+        return fresh;
+    } catch (err) {
+        console.warn('Could not persist analytics session id:', err?.message || err);
+        return `sess_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+    }
+})();
+
+let lastSearchLog = { term: '', source: '', at: 0 };
+
+function normalizeHex(hex) {
+    if (!hex) return null;
+    const trimmed = hex.trim();
+    if (!trimmed) return null;
+    return trimmed.startsWith('#') ? trimmed.toUpperCase() : `#${trimmed.toUpperCase()}`;
+}
+
+function getHueBucketFromHex(hex) {
+    const normalized = normalizeHex(hex) || '#000000';
+    const hsl = hexToHsl(normalized);
+    const hue = hsl.h;
+    const light = hsl.l;
+
+    if (light < 18) return 'black';
+    if ((hue >= 350 && hue <= 360) || (hue >= 0 && hue < 15)) return 'red';
+    if (hue >= 15 && hue < 50) return 'orange';
+    if (hue >= 50 && hue < 70) return 'yellow';
+    if (hue >= 70 && hue < 170) return 'green';
+    if (hue >= 170 && hue < 220) return 'blue';
+    if (hue >= 220 && hue < 255) return 'purple';
+    if (hue >= 255 && hue < 310) return 'purple';
+    if (hue >= 310 && hue < 350) return 'pink';
+    return 'neutral';
+}
+
+async function logEvent(eventName, properties = {}, userIdOverride = null) {
+    try {
+        const user = userIdOverride ? { id: userIdOverride } : await getCurrentUser();
+        const { data, error } = await supabaseClient.from('events').insert({
+            user_id: user ? user.id : null,
+            event_name: eventName,
+            properties: properties || {},
+            session_id: analyticsSessionId,
+            platform: 'web'
+        });
+        if (!error) {
+            console.log('[Analytics] Event inserted', { event: eventName, user_id: user?.id || null });
+        }
+    } catch (err) {
+        console.warn('logEvent failed:', err?.message || err);
+    }
+}
+
+async function ensureBrand(brandName) {
+    if (!brandName) return null;
+    if (brandCache.has(brandName)) return brandCache.get(brandName);
+    try {
+        const { data, error } = await supabaseClient
+            .from('brands')
+            .upsert({ name: brandName }, { onConflict: 'name' })
+            .select('id')
+            .single();
+        if (error) {
+            console.warn('ensureBrand failed:', error.message);
+            return null;
+        }
+        console.log('[Analytics] Brand upserted', { name: brandName, id: data.id });
+        brandCache.set(brandName, data.id);
+        return data.id;
+    } catch (err) {
+        console.warn('ensureBrand error:', err?.message || err);
+        return null;
+    }
+}
+
+async function ensurePolishRecord(color) {
+    if (!color) return null;
+    const cacheKey = `${color.brand || 'unknown'}::${color.name || 'unknown'}::${color.hexcode || color.hex || ''}`;
+    if (polishCache.has(cacheKey)) return polishCache.get(cacheKey);
+
+    const hex = normalizeHex(color.hexcode || color.hex || '#000000');
+    const hsl = hexToHsl(hex || '#000000');
+    const polishPayload = {
+        brand_id: await ensureBrand(color.brand || 'Unknown'),
+        name: color.name || 'Unnamed Color',
+        hex: hex,
+        image_url: color.image_url || null,
+        product_url: color.product_url || null,
+        hue: Math.round(hsl.h || 0),
+        sat: Math.round(hsl.s || 0),
+        light: Math.round(hsl.l || 0),
+        hue_bucket: getHueBucketFromHex(hex),
+        finish: color.finish || null,
+        line: color.line || null,
+        type: color.type || null,
+        opacity: color.opacity || null
+    };
+
+    if (!polishPayload.brand_id) return null;
+
+    try {
+        const { data, error } = await supabaseClient
+            .from('polishes')
+            .upsert(polishPayload, { onConflict: 'brand_id,name,hex' })
+            .select('id')
+            .single();
+
+        if (error) {
+            console.warn('ensurePolishRecord failed:', error.message);
+            return null;
+        }
+        console.log('[Analytics] Polish upserted', { name: polishPayload.name, brand_id: polishPayload.brand_id, id: data.id });
+        polishCache.set(cacheKey, data.id);
+        return data.id;
+    } catch (err) {
+        console.warn('ensurePolishRecord error:', err?.message || err);
+        return null;
+    }
+}
+
+async function syncUserLikeRecord(color, source, action) {
+    try {
+        const user = await getCurrentUser();
+        if (!user) return;
+        const polishId = await ensurePolishRecord(color);
+        if (!polishId) return;
+
+        if (action === 'like') {
+            const { error } = await supabaseClient
+                .from('user_likes')
+                .upsert({ user_id: user.id, polish_id: polishId, source: source || 'grid' }, { onConflict: 'user_id,polish_id' });
+            if (!error) {
+                console.log('[Analytics] user_likes upserted', { user_id: user.id, polish_id: polishId, source: source || 'grid' });
+            }
+            cachedUserLikesCount = (cachedUserLikesCount ?? 0) + 1;
+            await logEvent('color_liked', {
+                polish_id: polishId,
+                color_id: color.id,
+                hex: normalizeHex(color.hexcode || color.hex || ''),
+                brand: color.brand || null,
+                source: source || 'grid',
+                salon_id: selectedSalon?.id || null,
+                salon_name: selectedSalon?.name || null
+            }, user.id);
+        } else {
+            const { error } = await supabaseClient
+                .from('user_likes')
+                .delete()
+                .eq('user_id', user.id)
+                .eq('polish_id', polishId);
+            if (!error) {
+                console.log('[Analytics] user_likes deleted', { user_id: user.id, polish_id: polishId, source: source || 'grid' });
+            }
+            cachedUserLikesCount = Math.max(0, (cachedUserLikesCount ?? 1) - 1);
+            await logEvent('color_unliked', {
+                polish_id: polishId,
+                color_id: color.id,
+                hex: normalizeHex(color.hexcode || color.hex || ''),
+                brand: color.brand || null,
+                source: source || 'grid',
+                salon_id: selectedSalon?.id || null,
+                salon_name: selectedSalon?.name || null
+            }, user.id);
+        }
+    } catch (err) {
+        console.warn('syncUserLikeRecord failed:', err?.message || err);
+    }
+}
+
+async function recordColorPick(hex, options = {}) {
+    const normalizedHex = normalizeHex(hex);
+    if (!normalizedHex) return;
+    const hsl = hexToHsl(normalizedHex);
+    const hueBucket = getHueBucketFromHex(normalizedHex);
+    const source = options.source || 'camera';
+    const context = options.context || {};
+
+    const user = await getCurrentUser();
+    if (user) {
+        try {
+            const { error } = await supabaseClient.from('user_color_picks').insert({
+                user_id: user.id,
+                hex: normalizedHex,
+                hue: Math.round(hsl.h || 0),
+                sat: Math.round(hsl.s || 0),
+                light: Math.round(hsl.l || 0),
+                source,
+                context
+            });
+            if (!error) {
+                console.log('[Analytics] user_color_picks inserted', { user_id: user.id, hex: normalizedHex, source });
+            }
+        } catch (err) {
+            console.warn('recordColorPick insert failed:', err?.message || err);
+        }
+    }
+
+    await logEvent('color_picked', {
+        hex: normalizedHex,
+        hue: Math.round(hsl.h || 0),
+        sat: Math.round(hsl.s || 0),
+        light: Math.round(hsl.l || 0),
+        hue_bucket: hueBucket,
+        source,
+        context
+    }, user?.id || null);
+}
+
+async function fetchAndCacheUserLikesCount() {
+    try {
+        const user = await getCurrentUser();
+        if (!user) return 0;
+        const { count, error } = await supabaseClient
+            .from('user_likes')
+            .select('polish_id', { count: 'exact', head: true })
+            .eq('user_id', user.id);
+        if (error) {
+            console.warn('getUserLikesCount error:', error.message);
+            return 0;
+        }
+        cachedUserLikesCount = typeof count === 'number' ? count : 0;
+        return cachedUserLikesCount;
+    } catch (err) {
+        console.warn('getUserLikesCount failed:', err?.message || err);
+        return 0;
+    }
+}
+
+function logSearchEventIfNeeded(term, resultCount, source = 'main') {
+    const normalized = (term || '').trim().toLowerCase();
+    if (!normalized) return;
+    const now = Date.now();
+    if (lastSearchLog.term === normalized && lastSearchLog.source === source && (now - lastSearchLog.at) < 1500) {
+        return;
+    }
+    lastSearchLog = { term: normalized, source, at: now };
+    logEvent('search_performed', {
+        term: normalized,
+        result_count: resultCount,
+        source
+    }).catch(() => {});
 }
 
 // Helper function to convert hex to RGB
@@ -281,8 +524,6 @@ async function handleAuthStateChange() {
         const authModal = document.getElementById('auth-modal');
         
         if (event === 'SIGNED_IN') {
-            console.log('User signed in:', session.user.email);
-            
             // Close the auth modal if it's open
             if (authModal) {
                 authModal.classList.remove('show');
@@ -292,8 +533,6 @@ async function handleAuthStateChange() {
             const pendingUpdate = localStorage.getItem('pendingProfileUpdate');
             if (pendingUpdate) {
                 const { name, phone, preferred_salon: preferredSalon } = JSON.parse(pendingUpdate);
-                console.log('Applying pending profile update:', { name, phone, preferredSalon });
-                
                 // Wait a moment for trigger to ensure profile exists
                 await new Promise(resolve => setTimeout(resolve, 500));
                 
@@ -309,7 +548,6 @@ async function handleAuthStateChange() {
                 if (updateError) {
                     console.error('Error applying pending profile update:', updateError.message);
                 } else {
-                    console.log('Pending profile update applied successfully');
                     localStorage.removeItem('pendingProfileUpdate');
                 }
             }
@@ -320,7 +558,11 @@ async function handleAuthStateChange() {
                 // Load liked colors from Supabase profile
                 likedColors = profile.liked_colors || [];
                 updateLikedColorsBar();
-                updateAccountInfo(profile, session.user);
+                const likesCount = await fetchAndCacheUserLikesCount();
+                const effectiveLikes = (likesCount !== null && likesCount !== undefined)
+                    ? likesCount
+                    : profile.liked_colors?.length || 0;
+                updateAccountInfo(profile, session.user, effectiveLikes);
                 
                 // Load preferred salon if set
                 if (profile.preferred_salon) {
@@ -344,11 +586,10 @@ async function handleAuthStateChange() {
                 }
             }
         } else if (event === 'SIGNED_OUT') {
-            console.log('User signed out.');
             // Clear liked colors from memory
             likedColors = [];
             updateLikedColorsBar();
-            updateAccountInfo(null, null);
+            updateAccountInfo(null, null, 0);
             
             // Show login button when logged out
             if (loginButton) {
@@ -371,92 +612,112 @@ async function handleAuthStateChange() {
 
 // Load and populate color data
 async function loadColors() {
-    // Determine the correct path based on the current location
-    // For GitHub Pages: if repo is username.github.io/repo-name, use /repo-name/Nail_Colors.json
-    // For root GitHub Pages: use /Nail_Colors.json
-    // For local development: use ./Nail_Colors.json or Nail_Colors.json
-    
-    let jsonPath = 'Nail_Colors.json';
-    
-    // If we're on GitHub Pages (not file://), use absolute path
-    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-        const pathname = window.location.pathname;
-        // Remove any .html file from the path (index.html, camera.html, etc.)
-        const basePath = pathname.replace(/\/[^/]+\.html$/, '') || '/';
-        // If we're in a subdirectory (not root), include it in the path
-        if (basePath !== '/') {
-            jsonPath = basePath + (basePath.endsWith('/') ? '' : '/') + 'Nail_Colors.json';
-        } else {
-            jsonPath = '/Nail_Colors.json';
-        }
-    }
-    
     try {
-        console.log('Fetching JSON from:', jsonPath);
-        console.log('Current location:', window.location.href);
-        // Add cache-busting parameter to ensure fresh data
-        const cacheBuster = `t=${Date.now()}`;
-        const urlWithCache = jsonPath + (jsonPath.includes('?') ? '&' : '?') + cacheBuster;
-        const response = await fetch(urlWithCache);
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
+        // Load from Supabase polishes table
+        const { data: polishes, error } = await supabaseClient
+            .from('polishes')
+            .select('polish_id, id, name, brand, image_url, hexcode, glitter')
+            .order('brand', { ascending: true })
+            .order('id', { ascending: true });
+
+        if (error) {
+            console.error('Error loading colors from Supabase:', error);
+            throw error;
         }
-        const data = await response.json();
-        console.log('Loaded colors:', data.colors?.length || 0);
-        return data.colors || [];
+
+        console.log(`Loaded ${polishes?.length || 0} colors from Supabase`);
+
+        // Map Supabase schema to expected format
+        return polishes.map(p => ({
+            id: p.id,
+            name: p.name,
+            brand: p.brand,
+            image_url: p.image_url,
+            hexcode: p.hexcode,
+            glitter: p.glitter,
+            polish_id: p.polish_id
+        }));
     } catch (error) {
-        console.error('Error loading colors:', error);
-        console.error('Attempted path:', jsonPath);
-        console.error('Current location:', window.location.href);
-        console.error('Protocol:', window.location.protocol);
+        console.error('Failed to load from Supabase, falling back to JSON:', error);
         
-        // If absolute path failed and we're on GitHub Pages, try relative path as fallback
-        if (jsonPath.startsWith('/') && (window.location.protocol === 'http:' || window.location.protocol === 'https:')) {
-            console.log('Trying fallback relative path...');
-            try {
-                const fallbackResponse = await fetch('./Nail_Colors.json');
-                if (fallbackResponse.ok) {
-                    const data = await fallbackResponse.json();
-                    console.log('Loaded colors with fallback path:', data.colors?.length || 0);
-                    return data.colors || [];
-                }
-            } catch (fallbackError) {
-                console.error('Fallback path also failed:', fallbackError);
+        // Fallback to JSON file if Supabase fails
+        let jsonPath = 'Nail_Colors.json';
+        
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            const pathname = window.location.pathname;
+            const basePath = pathname.replace(/\/[^/]+\.html$/, '') || '/';
+            if (basePath !== '/') {
+                jsonPath = basePath + (basePath.endsWith('/') ? '' : '/') + 'Nail_Colors.json';
+            } else {
+                jsonPath = '/Nail_Colors.json';
             }
         }
         
-        return [];
+        try {
+            const cacheBuster = `t=${Date.now()}`;
+            const urlWithCache = jsonPath + (jsonPath.includes('?') ? '&' : '?') + cacheBuster;
+            const response = await fetch(urlWithCache);
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const data = await response.json();
+            console.log(`Loaded ${data.colors?.length || 0} colors from JSON fallback`);
+            return data.colors || [];
+        } catch (fallbackError) {
+            console.error('JSON fallback also failed:', fallbackError);
+            return [];
+        }
     }
 }
 
 // Load salons data
 async function loadSalons() {
-    let jsonPath = 'Salons.json';
-    
-    // If we're on GitHub Pages (not file://), use absolute path
-    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-        const pathname = window.location.pathname;
-        // Remove any .html file from the path (index.html, camera.html, settings.html, etc.)
-        const basePath = pathname.replace(/\/[^/]+\.html$/, '') || '/';
-        if (basePath !== '/') {
-            jsonPath = basePath + (basePath.endsWith('/') ? '' : '/') + 'Salons.json';
-        } else {
-            jsonPath = '/Salons.json';
-        }
-    }
-    
     try {
-        const cacheBuster = `t=${Date.now()}`;
-        const urlWithCache = jsonPath + (jsonPath.includes('?') ? '&' : '?') + cacheBuster;
-        const response = await fetch(urlWithCache);
-        if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
+        // Load from Supabase salons table (brands)
+        const { data: salons, error, count } = await supabaseClient
+            .from('salons')
+            .select('*', { count: 'exact' });
+
+        console.log('Salons query result:', { data: salons, error, count });
+
+        if (error) {
+            console.error('Error loading salons from Supabase:', error);
+            throw error;
         }
-        const data = await response.json();
-        return data.salons || [];
+
+        console.log(`Loaded ${salons?.length || 0} salons from Supabase:`, salons);
+
+        // Map to expected format (if needed - currently compatible)
+        return salons || [];
     } catch (error) {
-        console.error('Error loading salons:', error);
-        return [];
+        console.error('Failed to load salons from Supabase, falling back to JSON:', error);
+        
+        // Fallback to JSON file if Supabase fails
+        let jsonPath = 'Salons.json';
+        
+        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            const pathname = window.location.pathname;
+            const basePath = pathname.replace(/\/[^/]+\.html$/, '') || '/';
+            if (basePath !== '/') {
+                jsonPath = basePath + (basePath.endsWith('/') ? '' : '/') + 'Salons.json';
+            } else {
+                jsonPath = '/Salons.json';
+            }
+        }
+        
+        try {
+            const cacheBuster = `t=${Date.now()}`;
+            const urlWithCache = jsonPath + (jsonPath.includes('?') ? '&' : '?') + cacheBuster;
+            const response = await fetch(urlWithCache);
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            const data = await response.json();
+            return data.salons || [];
+        } catch (fallbackError) {
+            console.error('JSON fallback also failed:', fallbackError);
+            return [];
+        }
     }
 }
 
@@ -517,6 +778,27 @@ let mainViewAutoScrollId = null;
 let likedViewAutoScrollId = null;
 let isSearchActive = false;
 let currentFilter = null; // Current active filter
+
+// Update the salon location button to reflect the current selection
+function updateHeaderSalonDisplay() {
+    const salonButton = document.getElementById('salon-location-button');
+    if (!salonButton) return;
+
+    if (selectedSalon) {
+        salonButton.innerHTML = `
+            <span class="material-icons location-icon">location_on</span>
+            <div class="header-salon-info">
+                <div class="header-salon-name">${selectedSalon.name}</div>
+                <div class="header-salon-address">${selectedSalon.address}</div>
+            </div>
+        `;
+    } else {
+        salonButton.innerHTML = `
+            <span class="material-icons location-icon">location_on</span>
+            <span>Salon Location</span>
+        `;
+    }
+}
 
 // Fuzzy search function
 function fuzzySearch(searchTerm, text) {
@@ -935,7 +1217,7 @@ function createColorSquare(color, isLikedView = false) {
             const wasLiked = likedColors.some(c => c.id === color.id);
             showHoldCompleteIcon(square, !wasLiked);
             square.dataset.holdLiked = 'true';
-            await toggleLikeColor(color, square);
+            await toggleLikeColor(color, square, 'grid');
             triggerReleaseAnimation();
         }
     };
@@ -948,20 +1230,13 @@ function createColorSquare(color, isLikedView = false) {
 }
 
 // Toggle like status of a color
-async function toggleLikeColor(color, square) {
+async function toggleLikeColor(color, square = null, source = 'grid') {
     // Check if user is logged in
     const currentUser = await getCurrentUser();
     if (!currentUser) {
         // User not logged in - show login modal
         const authModal = document.getElementById('auth-modal');
         authModal.classList.add('show');
-        return;
-    }
-
-    // Check if a salon is selected
-    if (!selectedSalon) {
-        // No salon selected - show alert
-        alert('Please select a salon first before liking colors.');
         return;
     }
 
@@ -978,6 +1253,12 @@ async function toggleLikeColor(color, square) {
     const index = likedColors.findIndex(c => c.id === colorObj.id);
     
     if (index === -1) {
+        // Require salon selection for likes only
+        if (!selectedSalon) {
+            alert('Please select a salon first before liking colors.');
+            return;
+        }
+
         // Like the color - add to the end (most recent)
         likedColors.push(colorObj);
         
@@ -996,10 +1277,20 @@ async function toggleLikeColor(color, square) {
         }
         
         saveLikedColors(); // Save to localStorage
-        updateLikedColorsBar();
         
         // Save liked colors to Supabase
-        await updateUserProfile({ liked_colors: likedColors });
+        const { error: profileLikeError } = await updateUserProfile({ liked_colors: likedColors });
+        if (profileLikeError) {
+            console.warn('Failed to persist like to profile:', profileLikeError.message);
+        } else {
+            console.log(`✓ Liked ${colorObj.name} (${colorObj.brand} ${colorObj.id}) - saved to profile`);
+        }
+
+        // Sync to new analytics table
+        await syncUserLikeRecord(colorObj, source, 'like');
+        
+        // Update the liked colors bar AFTER database saves
+        updateLikedColorsBar();
         
         // Update all squares with this color in main view
         const allSquares = document.querySelectorAll(`[data-color-id="${colorObj.id}"]`);
@@ -1030,10 +1321,20 @@ async function toggleLikeColor(color, square) {
         }
         
         saveLikedColors(); // Save to localStorage
-        updateLikedColorsBar();
         
         // Save liked colors to Supabase
-        await updateUserProfile({ liked_colors: likedColors });
+        const { error: profileUnlikeError } = await updateUserProfile({ liked_colors: likedColors });
+        if (profileUnlikeError) {
+            console.warn('Failed to persist unlike to profile:', profileUnlikeError.message);
+        } else {
+            console.log(`✓ Unliked ${colorObj.name} (${colorObj.brand} ${colorObj.id}) - removed from profile`);
+        }
+
+        // Sync to new analytics table
+        await syncUserLikeRecord(colorObj, source, 'unlike');
+        
+        // Update the liked colors bar AFTER database saves
+        updateLikedColorsBar();
         
         // Update all squares with this color in main view
         const allSquares = document.querySelectorAll(`[data-color-id="${colorObj.id}"]`);
@@ -1062,6 +1363,7 @@ async function toggleLikeColor(color, square) {
 
 // Make toggleLikeColor globally accessible for camera.html
 window.toggleLikeColor = toggleLikeColor;
+window.recordColorPick = recordColorPick;
 
 // Update the liked colors bar - show only the latest colors
 function updateLikedColorsBar() {
@@ -1113,7 +1415,7 @@ function updateLikedColorsBar() {
             // Add double-click handler to remove from liked
             updatedSlot.addEventListener('dblclick', async (e) => {
                 e.stopPropagation();
-                await toggleLikeColor(color, updatedSlot);
+                await toggleLikeColor(color, updatedSlot, 'liked_bar');
             });
             
             // Add click handler to show name
@@ -1168,7 +1470,6 @@ function populateColumns(colors, containerSelector = '#main-view') {
             gridContainer.appendChild(square);
         });
         
-        console.log('Finished populating unified grid with', colors.length, 'colors');
     } else {
         // Liked view still uses columns
         const columns = container.querySelectorAll('.scroll-column .scroll-content');
@@ -1198,7 +1499,6 @@ function populateColumns(colors, containerSelector = '#main-view') {
             columns[columnIndex].appendChild(square);
         });
         
-        console.log('Finished populating columns');
     }
     
     // Main view is now a unified grid, no looping needed
@@ -1607,55 +1907,38 @@ function initializeScrollHandlers(viewSelector) {
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-    console.log('[Page Load] DOMContentLoaded fired');
-    console.log('[Page Load] URL:', window.location.href);
-    
     // Handle email confirmation first if present
-    console.log('[Page Load] Calling handleEmailConfirmation...');
     await handleEmailConfirmation();
-    console.log('[Page Load] Email confirmation handled');
 
     // Load colors and salons first (they're needed for display)
-    console.log('[Page Load] Loading colors...');
     const colors = await loadColors();
     allColors = colors;
     window.allColors = colors; // Make globally accessible for camera.html
-    console.log('[Page Load] Colors loaded:', colors?.length);
 
     // Load salons before checking auth (needed for salon display)
-    console.log('[Page Load] Loading salons...');
     const { data: salonsData } = await supabaseClient.from('salons').select('*');
     allSalons = salonsData || [];
     window.likedColors = likedColors; // Make globally accessible
-    console.log('[Page Load] Salons loaded:', allSalons?.length);
 
     // Initialize Supabase auth state handling
-    console.log('[Page Load] Initializing auth state handler...');
     handleAuthStateChange();
 
     // Check if user is already logged in and load their liked colors from Supabase
-    console.log('[Page Load] Getting current user...');
     const currentUser = await getCurrentUser();
-    console.log('[Page Load] Current user:', currentUser?.email || 'Not logged in');
     const loginButton = document.getElementById('login-button');
     
     if (currentUser) {
-        console.log('[Page Load] User is logged in, loading profile...');
         const profile = await getCurrentUserProfile();
-        console.log('[Page Load] Profile loaded:', profile);
         if (profile) {
             // Load liked colors from Supabase for logged-in user
             likedColors = profile.liked_colors || [];
-            console.log('[Page Load] Liked colors loaded:', likedColors.length);
             
             // Load preferred salon if set (works on all pages)
             if (profile.preferred_salon) {
-                console.log('[Page Load] Loading preferred salon:', profile.preferred_salon);
                 // Find the salon from allSalons and set it
                 const foundSalon = allSalons.find(s => s.name === profile.preferred_salon);
                 if (foundSalon) {
                     selectedSalon = foundSalon;
-                    console.log('[Page Load] Preferred salon set:', foundSalon.name);
                     updateHeaderSalonDisplay(); // This now works on all pages
                 }
             }
@@ -1664,7 +1947,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         // Only update account info on settings page
         const isSettingsPage = window.location.pathname.includes('settings.html');
         if (isSettingsPage) {
-            updateAccountInfo(profile, currentUser);
+            const likesCount = await fetchAndCacheUserLikesCount();
+            const effectiveLikes = (likesCount !== null && likesCount !== undefined)
+                ? likesCount
+                : profile?.liked_colors?.length || 0;
+            updateAccountInfo(profile, currentUser, effectiveLikes);
         }
         
         // Hide login button if user is already logged in (on all pages)
@@ -1672,7 +1959,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             loginButton.style.display = 'none';
         }
     } else {
-        console.log('[Page Load] No user logged in');
         // No user logged in - start with empty liked colors
         likedColors = [];
         
@@ -1691,12 +1977,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Populate columns with sorted colors (only on index page)
     const isIndexPageForPopulate = !window.location.pathname.includes('camera.html') && !window.location.pathname.includes('settings.html');
     if (isIndexPageForPopulate) {
-        console.log('[Page Load] Populating columns...');
         const sortedColors = sortColorsByGradient(colors);
         populateColumns(sortedColors);
-        console.log('[Page Load] Columns populated');
     }
-    console.log('[Page Load] Page load complete!');
     
     // Main view now uses a single unified grid, no need for scroll handlers
     // initializeScrollHandlers('#main-view'); // Not needed for unified grid
@@ -1800,6 +2083,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Action buttons functionality
     const filterButton = document.querySelector('[data-action="filter"]');
     const searchButton = document.querySelector('[data-action="search"]');
+    const cameraButton = document.querySelector('[data-action="camera"]');
     const settingsButton = document.querySelector('[data-action="settings"]');
     const actionButtonsContainer = document.querySelector('.action-buttons-container');
     let isFilterDropdownOpen = false;
@@ -1826,7 +2110,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             // Fetch and update account info
             const user = await getCurrentUser();
             const profile = await getCurrentUserProfile();
-            updateAccountInfo(profile, user);
+            const likesCount = await fetchAndCacheUserLikesCount();
+            const effectiveLikes = (likesCount !== null && likesCount !== undefined)
+                ? likesCount
+                : profile?.liked_colors?.length || 0;
+            updateAccountInfo(profile, user, effectiveLikes);
         }
     
         if (settingsBackButton) {
@@ -2068,8 +2356,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     function activateSearch() {
         isSearchActive = true;
         
-        // Hide filter and settings buttons
+        // Hide filter, camera, and settings buttons
         if (filterButton) filterButton.style.display = 'none';
+        if (cameraButton) cameraButton.style.display = 'none';
         if (settingsButton) settingsButton.style.display = 'none';
         
         // Get liked bar width for search input (will be defined later in DOMContentLoaded)
@@ -2150,8 +2439,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     function deactivateSearch() {
         isSearchActive = false;
         
-        // Show filter and settings buttons
+        // Show filter, camera, and settings buttons
         if (filterButton) filterButton.style.display = 'flex';
+        if (cameraButton) cameraButton.style.display = 'flex';
         if (settingsButton) settingsButton.style.display = 'flex';
         
         // Reset search button
@@ -2289,7 +2579,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                     const wasLiked = likedColors.some(c => c.id === color.id);
                     showHoldCompleteIcon(gridItem, !wasLiked);
                     gridItem.dataset.holdLiked = 'true';
-                    await toggleLikeColor(color, gridItem);
+                    await toggleLikeColor(color, gridItem, 'liked_view');
                     triggerReleaseAnimation();
                     populateGridView();
                 }
@@ -2429,7 +2719,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const closeModalButton = document.getElementById('auth-modal-close');
 
     if (!closeModalButton) {
-        console.log('Auth modal close button not found (may be using different modal structure).');
+        // Auth modal close button missing; modal may be structured differently.
     }
 
     const signInForm = document.getElementById('sign-in-form');
@@ -2503,8 +2793,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             const phone = document.getElementById('sign-up-phone')?.value?.trim() ?? '';
             const password = document.getElementById('sign-up-password')?.value ?? '';
             const selectedSalon = document.getElementById('signup-selected-salon')?.value ?? '';
-
-            console.log('Signup data:', { name, email, phone, selectedSalon });
 
             const { error } = await signUp(email, password, name, phone, selectedSalon || null);
 
@@ -2736,7 +3024,9 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (isSearchActive) {
             const searchInput = document.querySelector('.search-input');
             if (searchInput && searchInput.value.trim()) {
-                colorsToShow = searchColors(searchInput.value.trim(), colorsToShow);
+                const term = searchInput.value.trim();
+                colorsToShow = searchColors(term, colorsToShow);
+                logSearchEventIfNeeded(term, colorsToShow.length, 'main');
             }
         }
         
@@ -2774,29 +3064,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             
             if (error) {
                 console.error('Error saving salon preference:', error.message);
-            } else {
-                console.log('Salon preference saved:', salon.name);
             }
-        }
-    }
-    
-    function updateHeaderSalonDisplay() {
-        const salonButton = document.getElementById('salon-location-button');
-        if (!salonButton) return;
-        
-        if (selectedSalon) {
-            salonButton.innerHTML = `
-                <span class="material-icons location-icon">location_on</span>
-                <div class="header-salon-info">
-                    <div class="header-salon-name">${selectedSalon.name}</div>
-                    <div class="header-salon-address">${selectedSalon.address}</div>
-                </div>
-            `;
-        } else {
-            salonButton.innerHTML = `
-                <span class="material-icons location-icon">location_on</span>
-                <span>Salon Location</span>
-            `;
         }
     }
     

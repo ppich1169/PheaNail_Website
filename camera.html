@@ -377,10 +377,10 @@
         <!-- Action Buttons (shown after color pick) -->
         <div class="camera-action-buttons" id="camera-action-buttons">
             <div class="action-buttons-container">
-                <button class="action-button" data-action="filter" aria-label="Filter">
+                <button class="action-button" data-action="filter" aria-label="Filter" style="display: none;">
                     <span class="material-icons">filter_list</span>
                 </button>
-                <button class="action-button" data-action="search" aria-label="Search">
+                <button class="action-button" data-action="search" aria-label="Search" style="display: none;">
                     <span class="material-icons">search</span>
                 </button>
                 <button class="action-button" data-action="camera" aria-label="Camera Color" onclick="window.location.href='camera.html'">
@@ -529,7 +529,6 @@
 
                     // Compute initial scroll threshold now that image is visible
                     scrollThreshold = computeScrollThreshold();
-                    console.log('[Camera] Scroll threshold set to', Math.round(scrollThreshold), 'px');
                 };
                 img.src = event.target.result;
             };
@@ -561,14 +560,11 @@
         
         // Find and display similar colors
         function findSimilarColors(targetHex) {
-            console.log('[Camera] findSimilarColors called with:', targetHex);
             // Check if allColors is loaded
             if (!window.allColors || window.allColors.length === 0) {
                 console.error('Colors not loaded yet');
                 return;
             }
-            
-            console.log('[Camera] Processing', window.allColors.length, 'colors');
             
             // Calculate distances for all colors
             const colorDistances = window.allColors.map(color => ({
@@ -585,9 +581,6 @@
             const showCount = Math.max(1, Math.ceil(total * 0.10));
             const displayedColors = similarColorsSorted.slice(0, showCount);
             
-            console.log('[Camera] Found', total, 'similar colors');
-            console.log(`[Camera] Showing top 10%: ${showCount} of ${total}`);
-            
             // Display similar colors in main grid format
             const gridContainer = document.getElementById('camera-grid-container');
             if (!gridContainer) {
@@ -596,8 +589,6 @@
             }
             gridContainer.innerHTML = '';
             
-            console.log('[Camera] Creating color divs...');
-            
             // Apply current filter and search (if active) to the displayed subset
             let workingColors = displayedColors;
             if (typeof currentFilter !== 'undefined' && currentFilter) {
@@ -605,10 +596,15 @@
                     workingColors = filterColors(workingColors, currentFilter);
                 }
             }
-            if (typeof isSearchActive !== 'undefined' && isSearchActive) {
+            const searchActive = (typeof isSearchActive !== 'undefined' && isSearchActive) || (typeof isCameraSearchActive !== 'undefined' && isCameraSearchActive);
+            if (searchActive) {
                 const searchInputEl = document.querySelector('.search-input');
                 if (searchInputEl && searchInputEl.value.trim() && typeof searchColors === 'function') {
-                    workingColors = searchColors(searchInputEl.value.trim(), workingColors);
+                    const term = searchInputEl.value.trim();
+                    workingColors = searchColors(term, workingColors);
+                    if (typeof logSearchEventIfNeeded === 'function') {
+                        logSearchEventIfNeeded(term, workingColors.length, 'camera');
+                    }
                 }
             }
 
@@ -717,7 +713,7 @@
                             window.showHoldCompleteIcon(colorDiv, !wasLiked);
                         }
                         colorDiv.dataset.holdLiked = 'true';
-                        await window.toggleLikeColor(color);
+                        await window.toggleLikeColor(color, colorDiv, 'camera');
                         triggerReleaseAnimation();
                         if (typeof updateLikedColorsBar === 'function') {
                             updateLikedColorsBar();
@@ -745,7 +741,6 @@
                 gridContainer.appendChild(colorDiv);
             });
             
-            console.log('[Camera] Added', workingColors.length, 'colors to grid');
             // Ensure squares after rendering
             updateCameraGridRowHeight();
             
@@ -754,9 +749,6 @@
             if (section) {
                 section.classList.add('active');
                 section.style.display = 'block';
-                console.log('[Camera] Similar colors section displayed');
-                console.log('[Camera] Section classes:', section.className);
-                console.log('[Camera] Section display:', window.getComputedStyle(section).display);
             } else {
                 console.error('[Camera] Similar colors section not found!');
             }
@@ -764,7 +756,6 @@
             const actionButtons = document.getElementById('camera-action-buttons');
             if (actionButtons) {
                 // Always visible by CSS now
-                console.log('[Camera] Action buttons ready');
             }
         }
         
@@ -839,7 +830,6 @@
         // Recompute threshold on resize
         window.addEventListener('resize', function() {
             scrollThreshold = computeScrollThreshold();
-            console.log('[Camera] Scroll threshold updated (resize):', Math.round(scrollThreshold), 'px');
             updateCameraGridRowHeight();
         });
 
@@ -872,6 +862,20 @@
             colorBar.style.backgroundColor = hex;
             document.getElementById('picked-color-text').textContent = `${hex} (RGB: ${r}, ${g}, ${b})`;
             lastPickedHex = hex;
+
+            if (typeof recordColorPick === 'function') {
+                const normalizedX = canvas.width ? Number((x / canvas.width).toFixed(4)) : null;
+                const normalizedY = canvas.height ? Number((y / canvas.height).toFixed(4)) : null;
+                recordColorPick(hex, {
+                    source: 'camera',
+                    context: {
+                        x: normalizedX,
+                        y: normalizedY,
+                        image_width: canvas.width,
+                        image_height: canvas.height
+                    }
+                });
+            }
             
             // Show the picked color bar and toggle
             colorBar.classList.add('show');
@@ -880,7 +884,6 @@
 
             // Update threshold now that the bar is visible
             scrollThreshold = computeScrollThreshold();
-            console.log('[Camera] Scroll threshold updated (color picked):', Math.round(scrollThreshold), 'px');
             
             // Find and display similar colors
             findSimilarColors(hex);

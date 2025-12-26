@@ -9,8 +9,6 @@
     // Filter glitter colors
     const glitterColors = data.colors.filter(color => color.glitter === true);
     
-    console.log(`Found ${glitterColors.length} glitter colors`);
-    
     // Create download links for each image
     glitterColors.forEach((color, index) => {
         setTimeout(() => {
@@ -21,10 +19,7 @@
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            console.log(`Downloaded ${index + 1}/${glitterColors.length}: ${color.name}`);
         }, index * 100); // Stagger downloads
     });
-    
-    console.log('Download process started. Check your browser downloads folder.');
 })();
 
