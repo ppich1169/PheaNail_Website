@@ -97,6 +97,56 @@
     let currentProfile = null;
 
     document.addEventListener('DOMContentLoaded', async () => {
+        async function userHasAnyActions(userId) {
+            try {
+                if (!userId) return false;
+                const { count: likesCount, error: likesErr } = await supabaseClient
+                    .from('user_likes')
+                    .select('polish_id', { count: 'exact', head: true })
+                    .eq('user_id', userId);
+                if (!likesErr && likesCount && likesCount > 0) return true;
+
+                const { count: picksCount, error: picksErr } = await supabaseClient
+                    .from('user_color_picks')
+                    .select('id', { count: 'exact', head: true })
+                    .eq('user_id', userId);
+                if (!picksErr && picksCount && picksCount > 0) return true;
+
+                const { count: eventsCount, error: eventsErr } = await supabaseClient
+                    .from('events')
+                    .select('id', { count: 'exact', head: true })
+                    .eq('user_id', userId);
+                if (!eventsErr && eventsCount && eventsCount > 0) return true;
+
+                return false;
+            } catch (err) {
+                console.warn('userHasAnyActions (settings) check failed:', err?.message || err);
+                return false;
+            }
+        }
+
+        async function maybeShowOnboarding(userId) {
+            try {
+                const onboardingModal = document.getElementById('onboarding-modal');
+                const onboardingClose = document.getElementById('onboarding-close');
+                const onboardingGotIt = document.getElementById('onboarding-got-it');
+                if (!userId || !onboardingModal) return;
+                const hasActions = await userHasAnyActions(userId);
+                if (!hasActions) {
+                    onboardingModal.classList.add('show');
+                    const dismiss = () => {
+                        onboardingModal.classList.remove('show');
+                    };
+                    if (onboardingClose) onboardingClose.onclick = dismiss;
+                    if (onboardingGotIt) onboardingGotIt.onclick = dismiss;
+                    onboardingModal.addEventListener('click', (e) => {
+                        if (e.target === onboardingModal) dismiss();
+                    }, { once: true });
+                }
+            } catch (e) {
+                console.error('Onboarding modal error (settings):', e);
+            }
+        }
         // Check if user is logged in
         const currentUser = await getCurrentUser();
         const loginButton = document.getElementById('login-button');
@@ -110,6 +160,7 @@
                 ? likesCount
                 : profile?.liked_colors?.length || 0;
             updateAccountInfo(profile, currentUser, effectiveLikes);
+            maybeShowOnboarding(currentUser.id);
             
             // Update salon location button with preferred salon
             if (profile?.preferred_salon && salonLocationButton) {

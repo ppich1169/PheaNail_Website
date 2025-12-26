@@ -522,6 +522,60 @@ async function handleAuthStateChange() {
     supabaseClient.auth.onAuthStateChange(async (event, session) => {
         const loginButton = document.getElementById('login-button');
         const authModal = document.getElementById('auth-modal');
+        const onboardingModal = document.getElementById('onboarding-modal');
+        const onboardingClose = document.getElementById('onboarding-close');
+        const onboardingGotIt = document.getElementById('onboarding-got-it');
+
+        async function userHasAnyActions(userId) {
+            try {
+                if (!userId) return false;
+                // Check likes
+                const { count: likesCount, error: likesErr } = await supabaseClient
+                    .from('user_likes')
+                    .select('polish_id', { count: 'exact', head: true })
+                    .eq('user_id', userId);
+                if (!likesErr && likesCount && likesCount > 0) return true;
+
+                // Check color picks
+                const { count: picksCount, error: picksErr } = await supabaseClient
+                    .from('user_color_picks')
+                    .select('id', { count: 'exact', head: true })
+                    .eq('user_id', userId);
+                if (!picksErr && picksCount && picksCount > 0) return true;
+
+                // Check any events
+                const { count: eventsCount, error: eventsErr } = await supabaseClient
+                    .from('events')
+                    .select('id', { count: 'exact', head: true })
+                    .eq('user_id', userId);
+                if (!eventsErr && eventsCount && eventsCount > 0) return true;
+
+                return false;
+            } catch (err) {
+                console.warn('userHasAnyActions check failed:', err?.message || err);
+                return false;
+            }
+        }
+
+        async function maybeShowOnboarding(userId) {
+            try {
+                if (!userId || !onboardingModal) return;
+                const hasActions = await userHasAnyActions(userId);
+                if (!hasActions) {
+                    onboardingModal.classList.add('show');
+                    const dismiss = () => {
+                        onboardingModal.classList.remove('show');
+                    };
+                    if (onboardingClose) onboardingClose.onclick = dismiss;
+                    if (onboardingGotIt) onboardingGotIt.onclick = dismiss;
+                    onboardingModal.addEventListener('click', (e) => {
+                        if (e.target === onboardingModal) dismiss();
+                    }, { once: true });
+                }
+            } catch (e) {
+                console.error('Onboarding modal error:', e);
+            }
+        }
         
         if (event === 'SIGNED_IN') {
             // Close the auth modal if it's open
@@ -584,7 +638,13 @@ async function handleAuthStateChange() {
                     const sortedColors = sortColorsByGradient(allColors);
                     populateColumns(sortedColors);
                 }
+
+                // Show onboarding once for this user
+                maybeShowOnboarding(session.user.id);
             }
+        } else if (event === 'INITIAL_SESSION' && session && session.user) {
+            // Page load with existing session: consider onboarding if not seen
+            maybeShowOnboarding(session.user.id);
         } else if (event === 'SIGNED_OUT') {
             // Clear liked colors from memory
             likedColors = [];
