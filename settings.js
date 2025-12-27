@@ -125,28 +125,6 @@
             }
         }
 
-        async function maybeShowOnboarding(userId) {
-            try {
-                const onboardingModal = document.getElementById('onboarding-modal');
-                const onboardingClose = document.getElementById('onboarding-close');
-                const onboardingGotIt = document.getElementById('onboarding-got-it');
-                if (!userId || !onboardingModal) return;
-                const hasActions = await userHasAnyActions(userId);
-                if (!hasActions) {
-                    onboardingModal.classList.add('show');
-                    const dismiss = () => {
-                        onboardingModal.classList.remove('show');
-                    };
-                    if (onboardingClose) onboardingClose.onclick = dismiss;
-                    if (onboardingGotIt) onboardingGotIt.onclick = dismiss;
-                    onboardingModal.addEventListener('click', (e) => {
-                        if (e.target === onboardingModal) dismiss();
-                    }, { once: true });
-                }
-            } catch (e) {
-                console.error('Onboarding modal error (settings):', e);
-            }
-        }
         // Check if user is logged in
         const currentUser = await getCurrentUser();
         const loginButton = document.getElementById('login-button');
@@ -160,7 +138,6 @@
                 ? likesCount
                 : profile?.liked_colors?.length || 0;
             updateAccountInfo(profile, currentUser, effectiveLikes);
-            maybeShowOnboarding(currentUser.id);
             
             // Update salon location button with preferred salon
             if (profile?.preferred_salon && salonLocationButton) {

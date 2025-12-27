@@ -3168,9 +3168,37 @@ document.addEventListener('DOMContentLoaded', async () => {
         displaySalons(allSalons);
     }
     
-    // Show auth modal on page load only if user is not logged in (only on index.html, not camera.html or settings.html)
-    const isIndexPage = !window.location.pathname.includes('camera.html') && !window.location.pathname.includes('settings.html');
-    if (!currentUser && isIndexPage) {
-        showAuthModal();
+    // If not logged in and not on settings, show tips first,
+    // then show the login auth modal once tips are dismissed.
+    const isSettingsPage = window.location.pathname.includes('settings.html');
+    if (!currentUser && !isSettingsPage) {
+        const onboardingModal = document.getElementById('onboarding-modal');
+        const onboardingClose = document.getElementById('onboarding-close');
+        const onboardingGotIt = document.getElementById('onboarding-got-it');
+        const authModal = document.getElementById('auth-modal');
+
+        const showLoginPrompt = () => {
+            if (typeof showAuthModal === 'function') {
+                showAuthModal();
+            } else if (authModal) {
+                authModal.classList.add('show');
+            }
+        };
+
+        if (onboardingModal) {
+            onboardingModal.classList.add('show');
+            const dismiss = () => {
+                onboardingModal.classList.remove('show');
+                showLoginPrompt();
+            };
+            if (onboardingClose) onboardingClose.onclick = dismiss;
+            if (onboardingGotIt) onboardingGotIt.onclick = dismiss;
+            onboardingModal.addEventListener('click', (e) => {
+                if (e.target === onboardingModal) dismiss();
+            }, { once: true });
+        } else {
+            // If tips modal isn't available, show login prompt directly.
+            showLoginPrompt();
+        }
     }
 });
