@@ -699,12 +699,17 @@ async function handleAuthStateChange() {
 // Load and populate color data
 async function loadColors() {
     try {
-        // Load from Supabase polishes table
-        const { data: polishes, error } = await supabaseClient
+        // Load from Supabase polishes table with a mobile-friendly timeout fallback
+        const supabaseQuery = supabaseClient
             .from('polishes')
             .select('polish_id, id, name, brand, image_url, hexcode, glitter')
             .order('brand', { ascending: true })
             .order('id', { ascending: true });
+
+        // Race the Supabase query against a timeout to avoid hanging on slow mobile networks
+        const timeoutMs = 3500; // 3.5s
+        const timeoutPromise = new Promise((resolve) => setTimeout(() => resolve({ data: null, error: new Error('Supabase timeout') }), timeoutMs));
+        const { data: polishes, error } = await Promise.race([supabaseQuery, timeoutPromise]);
 
         if (error) {
             console.error('Error loading colors from Supabase:', error);
@@ -864,6 +869,53 @@ let mainViewAutoScrollId = null;
 let likedViewAutoScrollId = null;
 let isSearchActive = false;
 let currentFilter = null; // Current active filter
+
+// Lazy background image loader for glitter squares (reduces mobile payload)
+let lazyBgObserver = null;
+function ensureLazyBgObserver() {
+    if (lazyBgObserver) return lazyBgObserver;
+    try {
+        lazyBgObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                const el = entry.target;
+                const bgUrl = el.dataset.bgUrl;
+                const fallbackUrl = el.dataset.fallbackUrl || '';
+                if (!bgUrl) {
+                    lazyBgObserver.unobserve(el);
+                    return;
+                }
+                const img = new Image();
+                img.onload = () => {
+                    el.style.backgroundImage = `url(${bgUrl})`;
+                    el.style.backgroundSize = '166.67%';
+                    el.style.backgroundPosition = 'center';
+                    el.style.backgroundRepeat = 'no-repeat';
+                };
+                img.onerror = () => {
+                    if (fallbackUrl) {
+                        el.style.backgroundImage = `url(${fallbackUrl})`;
+                        el.style.backgroundSize = '166.67%';
+                        el.style.backgroundPosition = 'center';
+                        el.style.backgroundRepeat = 'no-repeat';
+                    }
+                };
+                img.src = bgUrl;
+                lazyBgObserver.unobserve(el);
+            });
+        }, { root: null, rootMargin: '300px', threshold: 0.01 });
+    } catch (err) {
+        console.warn('LazyBgObserver setup failed:', err?.message || err);
+    }
+    return lazyBgObserver;
+}
+function registerLazyBackground(el, bgUrl, fallbackUrl = '') {
+    if (!el) return;
+    el.dataset.bgUrl = bgUrl || '';
+    el.dataset.fallbackUrl = fallbackUrl || '';
+    const obs = ensureLazyBgObserver();
+    if (obs) obs.observe(el);
+}
 
 // Update the salon location button to reflect the current selection
 function updateHeaderSalonDisplay() {
@@ -1116,6 +1168,18 @@ function getLocalGlitterImagePath(color) {
     
     return `${basePath}glitter_images/${baseFilename}.${ext}`;
 }
+// Prefer WebP thumbnail if available; fallback to full local image
+function getLocalGlitterThumbPath(color) {
+    const sanitizedName = color.name.replace(/[^a-z0-9]/gi, '_');
+    const baseFilename = `${color.brand}_${color.id}_${sanitizedName}`;
+    let basePath = '';
+    if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        const pathname = window.location.pathname;
+        const base = pathname.replace(/\/[^\/]*\.html$/, '') || '/';
+        basePath = base === '/' ? '/' : base + (base.endsWith('/') ? '' : '/');
+    }
+    return `${basePath}glitter_images/thumbs/${baseFilename}.webp`;
+}
 
 // Create a color square element
 function createColorSquare(color, isLikedView = false) {
@@ -1130,21 +1194,11 @@ function createColorSquare(color, isLikedView = false) {
     const isGlitter = color.glitter === true && typeof color.glitter === 'boolean';
     
     if (isGlitter) {
-        // For glitter colors, use the local downloaded image with 60% zoom
+        // Prefer lightweight thumbnail; lazy-load when visible
+        const thumbPath = getLocalGlitterThumbPath(color);
         const localImagePath = getLocalGlitterImagePath(color);
-        square.style.backgroundImage = `url(${localImagePath})`;
-        square.style.backgroundSize = '166.67%';
-        square.style.backgroundPosition = 'center';
-        square.style.backgroundRepeat = 'no-repeat';
-        // Fallback to hexcode in case image fails to load
         square.style.backgroundColor = color.hexcode;
-        
-        // If local image fails to load, fall back to original URL
-        const img = new Image();
-        img.onerror = () => {
-            square.style.backgroundImage = `url(${color.image_url})`;
-        };
-        img.src = localImagePath;
+        registerLazyBackground(square, thumbPath, localImagePath);
     } else {
         // For non-glitter colors, use ONLY the hexcode
         square.style.backgroundColor = color.hexcode;
@@ -1473,20 +1527,11 @@ function updateLikedColorsBar() {
             const isGlitter = color.glitter === true && typeof color.glitter === 'boolean';
             
             if (isGlitter) {
-                // Use local image for glitter colors
+                // Lazy-load glitter slot thumbnails
+                const thumbPath = getLocalGlitterThumbPath(color);
                 const localImagePath = getLocalGlitterImagePath(color);
-                updatedSlot.style.backgroundImage = `url(${localImagePath})`;
-                updatedSlot.style.backgroundSize = '166.67%';
-                updatedSlot.style.backgroundPosition = 'center';
-                updatedSlot.style.backgroundRepeat = 'no-repeat';
                 updatedSlot.style.backgroundColor = color.hexcode;
-                
-                // Fallback to original URL if local image fails
-                const img = new Image();
-                img.onerror = () => {
-                    updatedSlot.style.backgroundImage = `url(${color.image_url})`;
-                };
-                img.src = localImagePath;
+                registerLazyBackground(updatedSlot, thumbPath, localImagePath);
             } else {
                 // For non-glitter colors, use ONLY the hexcode
                 updatedSlot.style.backgroundColor = color.hexcode;
@@ -2587,20 +2632,11 @@ document.addEventListener('DOMContentLoaded', async () => {
             const isGlitter = color.glitter === true && typeof color.glitter === 'boolean';
             
             if (isGlitter) {
-                // Use local image for glitter colors
+                // Prefer thumbnail in expanded grid; fallback to local full-size
+                const thumbPath = getLocalGlitterThumbPath(color);
                 const localImagePath = getLocalGlitterImagePath(color);
-                gridItem.style.backgroundImage = `url(${localImagePath})`;
-                gridItem.style.backgroundSize = '166.67%';
-                gridItem.style.backgroundPosition = 'center';
-                gridItem.style.backgroundRepeat = 'no-repeat';
                 gridItem.style.backgroundColor = color.hexcode;
-                
-                // Fallback to original URL if local image fails
-                const img = new Image();
-                img.onerror = () => {
-                    gridItem.style.backgroundImage = `url(${color.image_url})`;
-                };
-                img.src = localImagePath;
+                registerLazyBackground(gridItem, thumbPath, localImagePath);
             } else {
                 // For non-glitter colors, use ONLY the hexcode
                 gridItem.style.backgroundColor = color.hexcode;

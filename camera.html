@@ -100,6 +100,9 @@
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
             margin: 0 auto;
             transition: opacity 0.3s, height 0.3s;
+            touch-action: none;
+            -webkit-user-select: none;
+            user-select: none;
         }
         
         #color-canvas.hidden {
@@ -511,6 +514,15 @@
         fileInput.addEventListener('change', function(e) {
             const file = e.target.files[0];
             if (!file) return;
+
+            // Basic mobile format guard for HEIC/HEIF (often unsupported in HTML canvas)
+            const lowerName = (file.name || '').toLowerCase();
+            const type = file.type || '';
+            const isHeic = lowerName.endsWith('.heic') || lowerName.endsWith('.heif') || type === 'image/heic' || type === 'image/heif';
+            if (isHeic) {
+                alert('This image format (HEIC/HEIF) may not be supported. Please upload a JPEG or PNG.');
+                return;
+            }
             
             const reader = new FileReader();
             reader.onload = function(event) {
@@ -529,6 +541,10 @@
 
                     // Compute initial scroll threshold now that image is visible
                     scrollThreshold = computeScrollThreshold();
+                };
+                img.onerror = function(err) {
+                    console.error('[Camera] Image failed to load:', err);
+                    alert('Could not load the selected image. Please try a different file (JPEG/PNG).');
                 };
                 img.src = event.target.result;
             };
@@ -837,57 +853,75 @@
         updateCameraGridRowHeight();
         
         let lastPickedHex = null;
-        canvas.addEventListener('click', function(e) {
+
+        function pickColorAtClientPoint(clientX, clientY) {
             const rect = canvas.getBoundingClientRect();
-            const x = (e.clientX - rect.left) * (canvas.width / rect.width);
-            const y = (e.clientY - rect.top) * (canvas.height / rect.height);
-            
-            // Get pixel data
-            const imageData = ctx.getImageData(x, y, 1, 1);
-            const data = imageData.data;
-            
-            const r = data[0];
-            const g = data[1];
-            const b = data[2];
-            const a = data[3];
-            
-            // Convert to hex
-            const hex = '#' + [r, g, b].map(x => {
-                const hex = x.toString(16);
-                return hex.length === 1 ? '0' + hex : hex;
-            }).join('').toUpperCase();
-            
-            // Display color - set the entire bar to that color
-            const colorBar = document.getElementById('picked-color-bar');
-            colorBar.style.backgroundColor = hex;
-            document.getElementById('picked-color-text').textContent = `${hex} (RGB: ${r}, ${g}, ${b})`;
-            lastPickedHex = hex;
+            const x = (clientX - rect.left) * (canvas.width / rect.width);
+            const y = (clientY - rect.top) * (canvas.height / rect.height);
 
-            if (typeof recordColorPick === 'function') {
-                const normalizedX = canvas.width ? Number((x / canvas.width).toFixed(4)) : null;
-                const normalizedY = canvas.height ? Number((y / canvas.height).toFixed(4)) : null;
-                recordColorPick(hex, {
-                    source: 'camera',
-                    context: {
-                        x: normalizedX,
-                        y: normalizedY,
-                        image_width: canvas.width,
-                        image_height: canvas.height
-                    }
-                });
+            // Guard against invalid coordinates
+            if (x < 0 || y < 0 || x >= canvas.width || y >= canvas.height) return;
+
+            try {
+                const imageData = ctx.getImageData(Math.floor(x), Math.floor(y), 1, 1);
+                const data = imageData.data;
+                const r = data[0];
+                const g = data[1];
+                const b = data[2];
+
+                const hex = '#' + [r, g, b].map(v => {
+                    const h = v.toString(16);
+                    return h.length === 1 ? '0' + h : h;
+                }).join('').toUpperCase();
+
+                const colorBar = document.getElementById('picked-color-bar');
+                colorBar.style.backgroundColor = hex;
+                document.getElementById('picked-color-text').textContent = `${hex} (RGB: ${r}, ${g}, ${b})`;
+                lastPickedHex = hex;
+
+                if (typeof recordColorPick === 'function') {
+                    const normalizedX = canvas.width ? Number((x / canvas.width).toFixed(4)) : null;
+                    const normalizedY = canvas.height ? Number((y / canvas.height).toFixed(4)) : null;
+                    recordColorPick(hex, {
+                        source: 'camera',
+                        context: {
+                            x: normalizedX,
+                            y: normalizedY,
+                            image_width: canvas.width,
+                            image_height: canvas.height
+                        }
+                    });
+                }
+
+                colorBar.classList.add('show');
+                const toggleEl = document.getElementById('color-bar-toggle');
+                if (toggleEl) toggleEl.classList.add('show');
+
+                scrollThreshold = computeScrollThreshold();
+                findSimilarColors(hex);
+            } catch (err) {
+                console.error('[Camera] getImageData failed:', err);
             }
-            
-            // Show the picked color bar and toggle
-            colorBar.classList.add('show');
-            const toggleEl = document.getElementById('color-bar-toggle');
-            if (toggleEl) toggleEl.classList.add('show');
+        }
 
-            // Update threshold now that the bar is visible
-            scrollThreshold = computeScrollThreshold();
-            
-            // Find and display similar colors
-            findSimilarColors(hex);
+        // Desktop and mobile-friendly event handlers
+        canvas.addEventListener('click', function(e) {
+            pickColorAtClientPoint(e.clientX, e.clientY);
         });
+
+        canvas.addEventListener('pointerup', function(e) {
+            // Avoid right-click or non-primary pointers
+            if (e.button !== undefined && e.button !== 0) return;
+            pickColorAtClientPoint(e.clientX, e.clientY);
+        });
+
+        canvas.addEventListener('touchend', function(e) {
+            if (e.changedTouches && e.changedTouches.length > 0) {
+                const t = e.changedTouches[0];
+                pickColorAtClientPoint(t.clientX, t.clientY);
+            }
+            e.preventDefault();
+        }, { passive: false });
 
         // Toggle button behavior
         const toggleBtn = document.getElementById('color-bar-toggle-btn');

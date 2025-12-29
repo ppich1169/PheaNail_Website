@@ -4,9 +4,11 @@
   "description": "Script to download glitter nail color images",
   "main": "screenshot_glitter_colors.js",
   "scripts": {
-    "download": "node screenshot_glitter_colors.js"
+    "download": "node screenshot_glitter_colors.js",
+    "thumbs": "node generate_glitter_thumbnails.js"
   },
   "dependencies": {
-    "live-server": "^1.2.2"
+    "live-server": "^1.2.2",
+    "sharp": "^0.33.3"
   }
 }
