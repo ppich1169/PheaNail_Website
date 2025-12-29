@@ -1580,25 +1580,42 @@ function updateLikedColorsBar() {
 // Populate columns with colors
 function populateColumns(colors, containerSelector = '#main-view') {
     const container = document.querySelector(containerSelector);
-    if (!container) return;
+    if (!container) {
+        console.error(`Container ${containerSelector} not found`);
+        return;
+    }
+    
+    // Validate colors array
+    if (!colors || !Array.isArray(colors)) {
+        console.error('Invalid colors array provided to populateColumns');
+        return;
+    }
     
     // Check if it's the main view (unified grid) or liked view (columns)
     if (containerSelector === '#main-view') {
         const gridContainer = container.querySelector('#main-grid-container');
-        if (!gridContainer) return;
+        if (!gridContainer) {
+            console.error('Grid container #main-grid-container not found');
+            return;
+        }
         
         // Clear existing content
         gridContainer.innerHTML = '';
         
         if (colors.length === 0) {
             console.warn('No colors to display!');
+            gridContainer.innerHTML = '<div style="padding: 20px; text-align: center; color: #666;">No colors available</div>';
             return;
         }
         
         // Populate unified grid with 4 columns
         colors.forEach((color, index) => {
-            const square = createColorSquare(color, false);
-            gridContainer.appendChild(square);
+            try {
+                const square = createColorSquare(color, false);
+                gridContainer.appendChild(square);
+            } catch (error) {
+                console.error(`Error creating color square for color ${color?.id}:`, error);
+            }
         });
         
     } else {
@@ -2042,9 +2059,20 @@ document.addEventListener('DOMContentLoaded', async () => {
     await handleEmailConfirmation();
 
     // Load colors and salons first (they're needed for display)
-    const colors = await loadColors();
-    allColors = colors;
-    window.allColors = colors; // Make globally accessible for camera.html
+    try {
+        const colors = await loadColors();
+        if (!colors || colors.length === 0) {
+            console.error('Failed to load colors or no colors available');
+            allColors = [];
+        } else {
+            allColors = colors;
+            console.log(`Successfully loaded ${colors.length} colors`);
+        }
+        window.allColors = allColors; // Make globally accessible for camera.html
+    } catch (error) {
+        console.error('Error loading colors:', error);
+        allColors = [];
+    }
 
     // Load salons before checking auth (needed for salon display)
     const { data: salonsData } = await supabaseClient.from('salons').select('*');
@@ -2107,9 +2135,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     
     // Populate columns with sorted colors (only on index page)
     const isIndexPageForPopulate = !window.location.pathname.includes('camera.html') && !window.location.pathname.includes('settings.html');
-    if (isIndexPageForPopulate) {
-        const sortedColors = sortColorsByGradient(colors);
-        populateColumns(sortedColors);
+    if (isIndexPageForPopulate && allColors && allColors.length > 0) {
+        const sortedColors = sortColorsByGradient(allColors);
+        // Double-check the grid container exists
+        const mainGridContainer = document.getElementById('main-grid-container');
+        if (mainGridContainer) {
+            populateColumns(sortedColors);
+        } else {
+            console.error('Main grid container not found in DOM');
+        }
     }
     
     // Main view now uses a single unified grid, no need for scroll handlers
@@ -2211,7 +2245,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
     
-    // Action buttons functionality
+    // Action buttons functionality - with extensive null checks
     const filterButton = document.querySelector('[data-action="filter"]');
     const searchButton = document.querySelector('[data-action="search"]');
     const cameraButton = document.querySelector('[data-action="camera"]');
@@ -2219,11 +2253,30 @@ document.addEventListener('DOMContentLoaded', async () => {
     const actionButtonsContainer = document.querySelector('.action-buttons-container');
     let isFilterDropdownOpen = false;
     
+    // Log button availability for debugging
+    console.log('Buttons found:', {
+        filter: !!filterButton,
+        search: !!searchButton,
+        camera: !!cameraButton,
+        settings: !!settingsButton
+    });
+    
+    // Camera button functionality
+    if (cameraButton) {
+        cameraButton.addEventListener('click', () => {
+            window.location.href = 'camera.html';
+        });
+    } else {
+        console.warn('Camera button not found in DOM');
+    }
+    
     // Settings button functionality
     if (settingsButton) {
         settingsButton.addEventListener('click', () => {
             window.location.href = 'settings.html';
         });
+    } else {
+        console.warn('Settings button not found in DOM');
     }
     
     async function switchToSettingsView() {
@@ -2268,6 +2321,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             e.stopPropagation();
             toggleFilterDropdown();
         });
+    } else {
+        console.warn('Filter button not found in DOM');
     }
     
     function toggleFilterDropdown() {
@@ -2460,6 +2515,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         // Get base colors (respect search if active)
         let colorsToFilter = allColors;
         
+        // Validate we have colors to filter
+        if (!colorsToFilter || colorsToFilter.length === 0) {
+            console.warn('No colors available to filter');
+            return;
+        }
+        
         // If search is active, filter from search results instead
         if (isSearchActive) {
             const searchInput = document.querySelector('.search-input');
@@ -2482,6 +2543,8 @@ document.addEventListener('DOMContentLoaded', async () => {
                 activateSearch();
             }
         });
+    } else {
+        console.warn('Search button not found in DOM');
     }
     
     function activateSearch() {
@@ -2576,10 +2639,17 @@ document.addEventListener('DOMContentLoaded', async () => {
         if (settingsButton) settingsButton.style.display = 'flex';
         
         // Reset search button
-        searchButton.innerHTML = '<span class="material-icons">search</span>';
-        searchButton.classList.remove('search-active');
+        if (searchButton) {
+            searchButton.innerHTML = '<span class="material-icons">search</span>';
+            searchButton.classList.remove('search-active');
+        }
         
         // Show colors based on current filter, or all if no filter
+        if (!allColors || allColors.length === 0) {
+            console.warn('No colors available to display');
+            return;
+        }
+        
         if (currentFilter) {
             const filteredColors = filterColors(allColors, currentFilter);
             populateColumns(filteredColors);
@@ -3237,4 +3307,17 @@ document.addEventListener('DOMContentLoaded', async () => {
             showLoginPrompt();
         }
     }
+    
+    // Final initialization check - log status for debugging
+    console.log('Initialization complete:', {
+        colorsLoaded: allColors?.length || 0,
+        salonsLoaded: allSalons?.length || 0,
+        currentUser: !!currentUser,
+        buttonsFound: {
+            filter: !!document.querySelector('[data-action="filter"]'),
+            search: !!document.querySelector('[data-action="search"]'),
+            camera: !!document.querySelector('[data-action="camera"]'),
+            settings: !!document.querySelector('[data-action="settings"]')
+        }
+    });
 });
