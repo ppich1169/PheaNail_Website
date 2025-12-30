@@ -707,13 +707,13 @@ async function loadColors() {
             .order('id', { ascending: true });
 
         // Race the Supabase query against a timeout to avoid hanging on slow mobile networks
-        const timeoutMs = 3500; // 3.5s
+        const timeoutMs = 25000; // 25s - increased to handle very slow mobile networks
         const timeoutPromise = new Promise((resolve) => setTimeout(() => resolve({ data: null, error: new Error('Supabase timeout') }), timeoutMs));
         const { data: polishes, error } = await Promise.race([supabaseQuery, timeoutPromise]);
 
-        if (error) {
+        if (error || !polishes) {
             console.error('Error loading colors from Supabase:', error);
-            throw error;
+            throw error || new Error('No data returned from Supabase');
         }
 
         console.log(`Loaded ${polishes?.length || 0} colors from Supabase`);
