@@ -18,7 +18,10 @@
             </button>
             <button class="header-subtitle salon-location-button" id="salon-location-button">
                 <span class="material-icons location-icon">location_on</span>
-                <span>Salon Location</span>
+                <div class="salon-button-text">
+                    <span>Salon Location</span>
+                    <span class="salon-button-subtitle">Press me to change locations</span>
+                </div>
             </button>
             <button class="header-subtitle" id="login-button">
                 <span class="material-icons">login</span>
@@ -47,9 +50,7 @@
         
         <!-- Liked Colors Bar -->
         <div class="liked-colors-bar" id="liked-colors-bar">
-            <button class="drag-handle" id="expand-liked-button" aria-label="Expand liked colors">
-                <span class="material-icons" id="expand-liked-icon">expand_less</span>
-            </button>
+            <div class="liked-bar-title" >Like Bar - Press to See Like History</div>
             <div class="liked-slots-container">
                 <!-- Slots will be populated dynamically -->
             </div>

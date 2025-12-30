@@ -135,6 +135,18 @@ input, textarea {
     text-align: left;
 }
 
+.salon-button-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.salon-button-subtitle {
+    font-size: 0.7rem;
+    color: #999;
+    font-weight: 400;
+}
+
 .header-salon-info {
     display: flex;
     flex-direction: column;
@@ -415,26 +427,13 @@ input, textarea {
 
 }
 
-.liked-colors-bar .drag-handle {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    border: 1px solid #e2e2e2;
-    background: linear-gradient(145deg, #fdfdfd, #f2f2f2);
-    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.liked-colors-bar .drag-handle:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
-    border-color: #d4d4d4;
-}
-
-.liked-colors-bar .drag-handle:active {
-    transform: translateY(0);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.12);
-    border-color: #c9c9c9;
+.liked-bar-title {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: #999;
+    text-align: center;
+    padding-bottom: 0.5rem;
+    user-select: none;
 }
 
 .liked-colors-bar.expanded {
@@ -446,6 +445,10 @@ input, textarea {
     padding: 1.5rem;
     overflow-y: hidden;
     transition: height 0.4s cubic-bezier(0.4, 0, 0.2, 1), bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.liked-colors-bar.expanded .liked-bar-title {
+    display: none;
 }
 
 .liked-colors-bar.expanded .liked-slots-container {
