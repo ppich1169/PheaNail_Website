@@ -8,6 +8,7 @@
     "thumbs": "node generate_glitter_thumbnails.js"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.90.1",
     "live-server": "^1.2.2",
     "sharp": "^0.33.3"
   }

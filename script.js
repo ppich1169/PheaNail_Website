@@ -697,29 +697,24 @@ async function handleAuthStateChange() {
 })();
 
 // Load and populate color data
+// Load colors from static JSON file (pre-exported from Supabase)
 async function loadColors() {
     try {
-        // Load from Supabase polishes table with a mobile-friendly timeout fallback
-        const supabaseQuery = supabaseClient
-            .from('polishes')
-            .select('polish_id, id, name, brand, image_url, hexcode, glitter')
-            .order('brand', { ascending: true })
-            .order('id', { ascending: true });
-
-        // Race the Supabase query against a timeout to avoid hanging on slow mobile networks
-        const timeoutMs = 25000; // 25s - increased to handle very slow mobile networks
-        const timeoutPromise = new Promise((resolve) => setTimeout(() => resolve({ data: null, error: new Error('Supabase timeout') }), timeoutMs));
-        const { data: polishes, error } = await Promise.race([supabaseQuery, timeoutPromise]);
-
-        if (error || !polishes) {
-            console.error('Error loading colors from Supabase:', error);
-            throw error || new Error('No data returned from Supabase');
+        console.log('Loading colors from local colors.json...');
+        const response = await fetch('colors.json');
+        
+        if (!response.ok) {
+            throw new Error(`HTTP error! status: ${response.status}`);
         }
-
-        console.log(`Loaded ${polishes?.length || 0} colors from Supabase`);
-
-        // Map Supabase schema to expected format
-        return polishes.map(p => ({
+        
+        const data = await response.json();
+        const colors = data.colors || [];
+        
+        console.log(`✓ Loaded ${colors.length} colors from colors.json`);
+        console.log(`(Exported: ${data.version})`);
+        
+        // Map to expected format (ensure all fields present)
+        return colors.map(p => ({
             id: p.id,
             name: p.name,
             brand: p.brand,
@@ -729,35 +724,8 @@ async function loadColors() {
             polish_id: p.polish_id
         }));
     } catch (error) {
-        console.error('Failed to load from Supabase, falling back to JSON:', error);
-        
-        // Fallback to JSON file if Supabase fails
-        let jsonPath = 'Nail_Colors.json';
-        
-        if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
-            const pathname = window.location.pathname;
-            const basePath = pathname.replace(/\/[^/]+\.html$/, '') || '/';
-            if (basePath !== '/') {
-                jsonPath = basePath + (basePath.endsWith('/') ? '' : '/') + 'Nail_Colors.json';
-            } else {
-                jsonPath = '/Nail_Colors.json';
-            }
-        }
-        
-        try {
-            const cacheBuster = `t=${Date.now()}`;
-            const urlWithCache = jsonPath + (jsonPath.includes('?') ? '&' : '?') + cacheBuster;
-            const response = await fetch(urlWithCache);
-            if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
-            }
-            const data = await response.json();
-            console.log(`Loaded ${data.colors?.length || 0} colors from JSON fallback`);
-            return data.colors || [];
-        } catch (fallbackError) {
-            console.error('JSON fallback also failed:', fallbackError);
-            return [];
-        }
+        console.error('Failed to load colors.json:', error);
+        return [];
     }
 }
 
@@ -1193,8 +1161,19 @@ function createColorSquare(color, isLikedView = false) {
     // Explicitly check for glitter === true (boolean true only)
     const isGlitter = color.glitter === true && typeof color.glitter === 'boolean';
     
-    if (isGlitter) {
-        // Prefer lightweight thumbnail; lazy-load when visible
+    if (isGlitter && color.image_url) {
+        // Use image_url from database, zoomed to show center portion
+        square.style.backgroundColor = color.hexcode;
+        square.style.backgroundImage = `url('${color.image_url}')`;
+        
+        // For Dazzle Dry, show 40% of the image; for others, show 60%
+        const isDazzleDry = color.brand === 'Dazzle Dry';
+        square.style.backgroundSize = isDazzleDry ? '250% 250%' : '166.67% 166.67%'; // 250% shows 40%, 166.67% shows 60%
+        
+        square.style.backgroundPosition = 'center';
+        square.style.backgroundRepeat = 'no-repeat';
+    } else if (isGlitter) {
+        // Fallback: if glitter but no image_url, try local thumbnail
         const thumbPath = getLocalGlitterThumbPath(color);
         const localImagePath = getLocalGlitterImagePath(color);
         square.style.backgroundColor = color.hexcode;
