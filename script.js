@@ -2158,14 +2158,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Populate columns with sorted colors (only on index page)
     const isIndexPageForPopulate = !window.location.pathname.includes('camera.html') && !window.location.pathname.includes('settings.html');
     if (isIndexPageForPopulate && allColors && allColors.length > 0) {
-        const sortedColors = sortColorsByGradient(allColors);
-        // Double-check the grid container exists
-        const mainGridContainer = document.getElementById('main-grid-container');
-        if (mainGridContainer) {
-            populateColumns(sortedColors);
-        } else {
-            console.error('Main grid container not found in DOM');
-        }
+        // Use refreshMainGrid to ensure salon filtering is applied
+        refreshMainGrid();
     }
     
     // Main view now uses a single unified grid, no need for scroll handlers
