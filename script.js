@@ -853,6 +853,18 @@ function ensureLazyBgObserver() {
                     lazyBgObserver.unobserve(el);
                     return;
                 }
+                
+                // For external URLs, apply directly without testing (CORS workaround)
+                if (bgUrl.startsWith('http://') || bgUrl.startsWith('https://')) {
+                    el.style.backgroundImage = `url(${bgUrl})`;
+                    el.style.backgroundSize = '166.67%';
+                    el.style.backgroundPosition = 'center';
+                    el.style.backgroundRepeat = 'no-repeat';
+                    lazyBgObserver.unobserve(el);
+                    return;
+                }
+                
+                // For local URLs, test before applying
                 const img = new Image();
                 img.onload = () => {
                     el.style.backgroundImage = `url(${bgUrl})`;
@@ -1161,23 +1173,54 @@ function createColorSquare(color, isLikedView = false) {
     // Explicitly check for glitter === true (boolean true only)
     const isGlitter = color.glitter === true && typeof color.glitter === 'boolean';
     
-    if (isGlitter && color.image_url) {
-        // Use image_url from database, zoomed to show center portion
+    if (isGlitter) {
         square.style.backgroundColor = color.hexcode;
-        square.style.backgroundImage = `url('${color.image_url}')`;
         
         // For Dazzle Dry, show 40% of the image; for others, show 60%
         const isDazzleDry = color.brand === 'Dazzle Dry';
-        square.style.backgroundSize = isDazzleDry ? '250% 250%' : '166.67% 166.67%'; // 250% shows 40%, 166.67% shows 60%
+        const zoomLevel = isDazzleDry ? '250% 250%' : '166.67% 166.67%';
         
-        square.style.backgroundPosition = 'center';
-        square.style.backgroundRepeat = 'no-repeat';
-    } else if (isGlitter) {
-        // Fallback: if glitter but no image_url, try local thumbnail
-        const thumbPath = getLocalGlitterThumbPath(color);
-        const localImagePath = getLocalGlitterImagePath(color);
-        square.style.backgroundColor = color.hexcode;
-        registerLazyBackground(square, thumbPath, localImagePath);
+        // For DC, DIVA, and DND brands, use local files
+        if (color.brand === 'DC' || color.brand === 'DIVA' || color.brand === 'DND') {
+            const thumbPath = getLocalGlitterThumbPath(color);
+            const localImagePath = getLocalGlitterImagePath(color);
+            
+            // Try thumbnail first, then full image
+            const img = new Image();
+            img.onload = () => {
+                square.style.backgroundImage = `url('${thumbPath}')`;
+                square.style.backgroundSize = zoomLevel;
+                square.style.backgroundPosition = 'center';
+                square.style.backgroundRepeat = 'no-repeat';
+            };
+            img.onerror = () => {
+                // Thumbnail failed, try full local image
+                const img2 = new Image();
+                img2.onload = () => {
+                    square.style.backgroundImage = `url('${localImagePath}')`;
+                    square.style.backgroundSize = zoomLevel;
+                    square.style.backgroundPosition = 'center';
+                    square.style.backgroundRepeat = 'no-repeat';
+                };
+                img2.onerror = () => {
+                    // Both failed, use solid color
+                    console.warn(`✗ Local glitter image not found: ${color.brand} ${color.id} - ${color.name}`);
+                };
+                img2.src = localImagePath;
+            };
+            img.src = thumbPath;
+        } else if (color.image_url && (color.image_url.startsWith('http://') || color.image_url.startsWith('https://'))) {
+            // For other brands with external URLs (CND, etc), use external image
+            square.style.backgroundImage = `url('${color.image_url}')`;
+            square.style.backgroundSize = zoomLevel;
+            square.style.backgroundPosition = 'center';
+            square.style.backgroundRepeat = 'no-repeat';
+        } else {
+            // Fallback: try local files
+            const thumbPath = getLocalGlitterThumbPath(color);
+            const localImagePath = getLocalGlitterImagePath(color);
+            registerLazyBackground(square, thumbPath, localImagePath);
+        }
     } else {
         // For non-glitter colors, use ONLY the hexcode
         square.style.backgroundColor = color.hexcode;
