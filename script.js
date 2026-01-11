@@ -3129,10 +3129,55 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Load salons
     allSalons = await loadSalons();
     
+    // Request location permission and sort salons by distance
+    let userLocation = null;
+    
+    async function requestLocationPermission() {
+        if (!navigator.geolocation) {
+            console.log('Geolocation not supported by browser');
+            return null;
+        }
+        
+        return new Promise((resolve) => {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    userLocation = {
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude
+                    };
+                    console.log('Location acquired:', userLocation);
+                    resolve(userLocation);
+                },
+                (error) => {
+                    console.log('Location permission denied or unavailable:', error.message);
+                    resolve(null);
+                }
+            );
+        });
+    }
+    
+    // Calculate distance between two coordinates (Haversine formula)
+    function calculateDistance(lat1, lng1, lat2, lng2) {
+        const R = 3959; // Earth's radius in miles
+        const dLat = (lat2 - lat1) * Math.PI / 180;
+        const dLng = (lng2 - lng1) * Math.PI / 180;
+        const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                  Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                  Math.sin(dLng / 2) * Math.sin(dLng / 2);
+        const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        return R * c;
+    }
+    
     // Open salon modal
     if (salonLocationButton) {
-        salonLocationButton.addEventListener('click', () => {
+        salonLocationButton.addEventListener('click', async () => {
             salonModal.style.display = 'flex';
+            
+            // Request location permission when opening modal
+            if (!userLocation) {
+                await requestLocationPermission();
+            }
+            
             displaySalons(allSalons);
             if (salonSearchInput) {
                 salonSearchInput.focus();
@@ -3186,15 +3231,43 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
         
-        salonResults.innerHTML = salons.map((salon, index) => {
+        // Sort salons - "All Salons" first, then by distance if location available, otherwise alphabetically
+        const sortedSalons = [...salons].sort((a, b) => {
+            const nameA = (a.name || '').toLowerCase();
+            const nameB = (b.name || '').toLowerCase();
+            
+            // Always keep "All Salons" at the top
+            if (nameA === 'all salons') return -1;
+            if (nameB === 'all salons') return 1;
+            
+            // If user location is available and both salons have coordinates, sort by distance
+            if (userLocation && a.latitude && a.longitude && b.latitude && b.longitude) {
+                const distA = calculateDistance(userLocation.lat, userLocation.lng, a.latitude, a.longitude);
+                const distB = calculateDistance(userLocation.lat, userLocation.lng, b.latitude, b.longitude);
+                return distA - distB;
+            }
+            
+            // Otherwise sort alphabetically
+            return nameA.localeCompare(nameB);
+        });
+        
+        salonResults.innerHTML = sortedSalons.map((salon, index) => {
             const brandsHtml = (salon.brands || []).map(brand => 
                 `<span class="salon-brand-tag">${brand}</span>`
             ).join('');
+            
+            // Calculate distance if location available
+            let distanceHtml = '';
+            if (userLocation && salon.latitude && salon.longitude) {
+                const distance = calculateDistance(userLocation.lat, userLocation.lng, salon.latitude, salon.longitude);
+                distanceHtml = `<div class="salon-distance">${distance.toFixed(1)} mi away</div>`;
+            }
             
             return `
                 <div class="salon-item" data-salon-index="${index}">
                     <div class="salon-name">${salon.name}</div>
                     <div class="salon-location">${salon.city}, ${salon.state}</div>
+                    ${distanceHtml}
                     <div class="salon-address">${salon.address}</div>
                     <div class="salon-brands">${brandsHtml}</div>
                 </div>
@@ -3204,7 +3277,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         // Add click handlers to salon items
         salonResults.querySelectorAll('.salon-item').forEach((item, index) => {
             item.addEventListener('click', () => {
-                const salon = salons[index];
+                const salon = sortedSalons[index];
                 selectSalon(salon);
             });
         });
