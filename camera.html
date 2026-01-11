@@ -583,8 +583,16 @@
                 return;
             }
             
+            // Filter by salon brands first (if a salon is selected)
+            let colorsToSearch = window.allColors;
+            if (typeof selectedSalon !== 'undefined' && selectedSalon && selectedSalon.brands && selectedSalon.brands.length > 0) {
+                colorsToSearch = colorsToSearch.filter(color => {
+                    return selectedSalon.brands.includes(color.brand);
+                });
+            }
+            
             // Calculate distances for all colors
-            const colorDistances = window.allColors.map(color => ({
+            const colorDistances = colorsToSearch.map(color => ({
                 ...color,
                 distance: colorDistance(targetHex, color.hexcode)
             }));
