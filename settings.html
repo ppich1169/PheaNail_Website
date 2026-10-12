@@ -2,11 +2,19 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Account Settings - Phea</title>
-    <link rel="icon" type="image/png" href="Website Graphics/Favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Your account · soPhea Nails</title>
+    <meta name="description" content="Manage your soPhea profile, salon and liked colors.">
+    <meta name="theme-color" content="#FFFAF9">
+    <link rel="canonical" href="https://www.sopheanail.com/settings.html">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons&display=block">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -14,15 +22,18 @@
     <header class="top-header">
         <div class="header-content">
             <button class="header-logo-button" aria-label="Go to home" onclick="window.location.href='index.html'">
-                <img src="Website Graphics/Logo.png" alt="Phea Logo" class="header-logo">
+                <img src="assets/logo.png" alt="soPhea" class="header-logo" width="56" height="38">
             </button>
             <button class="header-subtitle salon-location-button" id="salon-location-button">
                 <span class="material-icons location-icon">location_on</span>
-                <span>Salon Location</span>
+                <div class="salon-button-text">
+                    <span>Choose your salon</span>
+                    <span class="salon-button-subtitle">See the colors they carry</span>
+                </div>
             </button>
-            <button class="header-subtitle" id="login-button">
-                <span class="material-icons">login</span>
-                <span>Login</span>
+            <button class="header-subtitle" id="login-button" aria-label="Sign in">
+                <span class="material-icons">person</span>
+                <span class="login-label">Sign in</span>
             </button>
         </div>
     </header>
@@ -30,10 +41,10 @@
     <!-- Settings Screen Container -->
     <div class="settings-screen">
         <!-- Back Button -->
-        <button class="back-button settings-back-button" onclick="window.location.href='index.html'">←</button>
+        <button class="back-button settings-back-button" aria-label="Back to colors" onclick="window.location.href='index.html'"><span class="material-icons">arrow_back</span></button>
         
         <div class="settings-container">
-            <h1 class="settings-title">Account Settings</h1>
+            <h1 class="settings-title">Your account</h1>
             
             <div class="account-section">
                 <div class="account-info-item">

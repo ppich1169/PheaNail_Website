@@ -2,30 +2,48 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>soPhea Nails</title>
-    <link rel="icon" type="image/png" href="Website Graphics/Favicon.png">
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>soPhea Nails · Find your perfect polish</title>
+    <meta name="description" content="Browse hundreds of gel and dip nail colors, match a shade from any photo, and save your favorites to show your nail tech.">
+    <meta name="theme-color" content="#FFFAF9">
+    <link rel="canonical" href="https://www.sopheanail.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="soPhea Nails">
+    <meta property="og:title" content="soPhea Nails · Find your perfect polish">
+    <meta property="og:description" content="Browse nail colors, match a shade from a photo, and save your favorites for your next appointment.">
+    <meta property="og:url" content="https://www.sopheanail.com/">
+    <meta property="og:image" content="https://www.sopheanail.com/assets/icon-512.png">
+    <meta name="twitter:card" content="summary">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="soPhea">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons&display=block">
     <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
     <!-- Top Header Bar -->
     <header class="top-header">
         <div class="header-content">
             <button class="header-logo-button" aria-label="Go to home" onclick="window.location.href='index.html'">
-                <img src="Website Graphics/Logo.png" alt="Phea Logo" class="header-logo">
+                <img src="assets/logo.png" alt="soPhea" class="header-logo" width="56" height="38">
             </button>
             <button class="header-subtitle salon-location-button" id="salon-location-button">
                 <span class="material-icons location-icon">location_on</span>
                 <div class="salon-button-text">
-                    <span>Salon Location</span>
-                    <span class="salon-button-subtitle">Press me to change locations</span>
+                    <span>Choose your salon</span>
+                    <span class="salon-button-subtitle">See the colors they carry</span>
                 </div>
             </button>
-            <button class="header-subtitle" id="login-button">
-                <span class="material-icons">login</span>
-                <span>Login</span>
+            <button class="header-subtitle" id="login-button" aria-label="Sign in">
+                <span class="material-icons">person</span>
+                <span class="login-label">Sign in</span>
             </button>
         </div>
     </header>
@@ -34,23 +52,27 @@
     <div class="main-screen">
         <!-- Action Buttons Above Liked Bar -->
         <div class="action-buttons-container">
-            <button class="action-button" data-action="filter" aria-label="Filter">
+            <button class="action-button" data-action="filter" aria-label="Filter colors" title="Filter">
                 <span class="material-icons">filter_list</span>
             </button>
-            <button class="action-button" data-action="search" aria-label="Search">
+            <button class="action-button" data-action="search" aria-label="Search colors" title="Search">
                 <span class="material-icons">search</span>
             </button>
-            <button class="action-button" data-action="camera" aria-label="Camera Color">
+            <button class="action-button" data-action="camera" aria-label="Match a color from a photo" title="Photo match">
                 <span class="material-icons">photo_camera</span>
             </button>
-            <button class="action-button" data-action="settings" aria-label="Settings">
-                <span class="material-icons">settings</span>
+            <button class="action-button" data-action="settings" aria-label="Account" title="Account">
+                <span class="material-icons">account_circle</span>
             </button>
+            
         </div>
         
         <!-- Liked Colors Bar -->
         <div class="liked-colors-bar" id="liked-colors-bar">
-            <div class="liked-bar-title" >Like Bar - Press to See Like History</div>
+            <div class="liked-bar-title">
+                <span><span class="material-icons" aria-hidden="true">favorite</span><span class="when-collapsed">Your likes</span><span class="when-expanded">All your liked colors</span></span>
+                <span class="liked-bar-hint"><span class="when-collapsed">Tap to see all</span><span class="when-expanded">Tap here to close</span></span>
+            </div>
             <div class="liked-slots-container">
                 <!-- Slots will be populated dynamically -->
             </div>
@@ -70,7 +92,7 @@
         <!-- Liked Colors View -->
         <div class="view-container" id="liked-view" style="display: none;">
             <!-- Back Button -->
-            <button class="back-button">←</button>
+            <button class="back-button" aria-label="Back"><span class="material-icons">arrow_back</span></button>
             
             <!-- Four Column Scrolling Layout -->
             <div class="columns-container">
@@ -107,10 +129,10 @@
         <!-- Settings/Account View -->
         <div class="view-container" id="settings-view" style="display: none;">
             <!-- Back Button -->
-            <button class="back-button settings-back-button">←</button>
+            <button class="back-button settings-back-button" aria-label="Back"><span class="material-icons">arrow_back</span></button>
             
             <div class="settings-container">
-                <h1 class="settings-title">Account Settings</h1>
+                <h1 class="settings-title">Your account</h1>
                 
                 <div class="account-section">
                     <div class="account-info-item">
@@ -177,28 +199,28 @@
         <div class="auth-modal-content">
             <div class="auth-modal-header">
                 <h2 id="auth-title">Sign In</h2>
-                <button class="auth-modal-close" id="auth-modal-close">
+                <button class="auth-modal-close" id="auth-modal-close" aria-label="Close">
                     <span class="material-icons">close</span>
                 </button>
             </div>
             <div class="auth-info-message">
-                <p>Create an account to like colors and save them to your profile. Your liked colors will be saved and available every time you log in!</p>
+                <p>Sign in to save the colors you love. Your likes follow you to every visit, ready to show your nail tech.</p>
             </div>
             <div class="auth-forms">
                 <!-- Sign In Form -->
                 <form class="auth-form" id="sign-in-form">
-                    <input type="email" id="sign-in-email" placeholder="Email" required>
-                    <input type="password" id="sign-in-password" placeholder="Password" required>
+                    <input type="email" id="sign-in-email" placeholder="Email" autocomplete="email" inputmode="email" required>
+                    <input type="password" id="sign-in-password" placeholder="Password" autocomplete="current-password" required>
                     <a href="forgot-password.html" class="forgot-password-link">Forgot Password?</a>
                     <button type="submit">Sign In</button>
                     <p class="auth-switch">Don't have an account? <a href="#" id="show-sign-up">Sign Up</a></p>
                 </form>
                 <!-- Sign Up Form -->
                 <form class="auth-form" id="sign-up-form" style="display: none;">
-                    <input type="text" id="sign-up-name" placeholder="Full Name" required>
-                    <input type="email" id="sign-up-email" placeholder="Email" required>
-                    <input type="tel" id="sign-up-phone" placeholder="Phone Number">
-                    <input type="password" id="sign-up-password" placeholder="Password" required>
+                    <input type="text" id="sign-up-name" placeholder="Full name" autocomplete="name" required>
+                    <input type="email" id="sign-up-email" placeholder="Email" autocomplete="email" inputmode="email" required>
+                    <input type="tel" id="sign-up-phone" placeholder="Phone number (optional)" autocomplete="tel">
+                    <input type="password" id="sign-up-password" placeholder="Create a password" autocomplete="new-password" minlength="6" required>
                     
                     <!-- Salon Selection -->
                     <div class="signup-salon-section">
@@ -223,12 +245,12 @@
         <div class="salon-modal-content">
             <div class="salon-modal-header">
                 <h2>Find a Salon</h2>
-                <button class="salon-modal-close" id="salon-modal-close">
+                <button class="salon-modal-close" id="salon-modal-close" aria-label="Close">
                     <span class="material-icons">close</span>
                 </button>
             </div>
             <div class="salon-search-container">
-                <input type="text" class="salon-search-input" id="salon-search-input" placeholder="Search by name, city, state, or address...">
+                <input type="text" class="salon-search-input" id="salon-search-input" placeholder="Search by name, city or address" autocomplete="off">
                 <span class="material-icons salon-search-icon">search</span>
             </div>
             <div class="salon-results" id="salon-results">
@@ -237,53 +259,28 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
-    
     <!-- Onboarding Modal -->
-    <div class="auth-modal" id="onboarding-modal">
+    <div class="auth-modal" id="onboarding-modal" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
         <div class="auth-modal-content">
             <div class="auth-modal-header">
-                <h2>Quick Tips</h2>
-                <button class="auth-modal-close" id="onboarding-close" aria-label="Close onboarding">
+                <h2 id="onboarding-title">Welcome to soPhea</h2>
+                <button class="auth-modal-close" id="onboarding-close" aria-label="Close">
                     <span class="material-icons">close</span>
                 </button>
             </div>
-            <div class="auth-info-message">
-                <p>Simple mechanics to get you started:</p>
-            </div>
-            <div class="auth-forms" style="padding-top: 1rem;">
-                <div style="font-size: 0.95rem; color: #333; line-height: 1.6; display: flex; flex-direction: column; gap: 0.6rem;">
-                    <div style="display:flex; align-items:center; gap: 8px;">
-                        <span class="material-icons" style="font-size:20px; color:#DD5675;">touch_app</span>
-                        <span>Hold on a color box to like or unlike it.</span>
-                    </div>
-                    <div style="display:flex; align-items:center; gap: 8px;">
-                        <span class="material-icons" style="font-size:20px; color:#DD5675;">favorite</span>
-                        <span>Press the bottom bar to view all your liked colors.</span>
-                    </div>
-                    <div style="display:flex; align-items:center; gap: 8px;">
-                        <span class="material-icons" style="font-size:20px; color:#DD5675;">tune</span>
-                        <span>Use the action buttons to filter and search.</span>
-                    </div>
-                    <div style="display:flex; align-items:center; gap: 8px;">
-                        <span class="material-icons" style="font-size:20px; color:#DD5675;">photo_camera</span>
-                        <span>Try Photo Color Match to find similar shades.</span>
-                    </div>
-                    <div style="display:flex; align-items:center; gap: 8px;">
-                        <span class="material-icons" style="font-size:20px; color:#DD5675;">location_on</span>
-                        <span>Choose a location to see available colors at that salon.</span>
-                    </div>
-                    <div style="display:flex; align-items:center; gap: 8px;">
-                        <span class="material-icons" style="font-size:20px; color:#DD5675;">auto_awesome</span>
-                        <span>Show your liked colors to your nail technician and watch them do magic.</span>
-                    </div>
-                </div>
-                <div style="margin-top: 1rem;">
-                    <button id="onboarding-got-it" class="btn-primary" style="width: 100%; padding: 0.9rem 1rem; border-radius: 8px;">Got it</button>
-                </div>
+            <div class="auth-forms" style="padding-top: 4px;">
+                <ul class="tips-list">
+                    <li><span class="material-icons">location_on</span><span>Pick your salon to see the colors it carries.</span></li>
+                    <li><span class="material-icons">touch_app</span><span>Tap a color for details. Press and hold to like it.</span></li>
+                    <li><span class="material-icons">favorite</span><span>Your likes collect in the bar at the bottom. Tap it to see them all.</span></li>
+                    <li><span class="material-icons">photo_camera</span><span>Match a shade from any photo with the camera button.</span></li>
+                    <li><span class="material-icons">auto_awesome</span><span>Show your likes to your nail tech and let them work their magic.</span></li>
+                </ul>
+                <button id="onboarding-got-it" class="btn-primary">Start browsing</button>
             </div>
         </div>
     </div>
+    <script src="script.js"></script>
 </body>
 </html>
 

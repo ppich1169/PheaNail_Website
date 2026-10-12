@@ -2,12 +2,19 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Camera Color - Phea Nails</title>
-    <link rel="icon" type="image/png" href="Website Graphics/Favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Photo color match · soPhea Nails</title>
+    <meta name="description" content="Upload a photo and find the nail polish shades closest to any color in it.">
+    <meta name="theme-color" content="#FFFAF9">
+    <link rel="canonical" href="https://www.sopheanail.com/camera.html">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=move_item" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons&display=block">
     <link rel="stylesheet" href="styles.css">
     <style>
         .material-symbols-outlined {
@@ -39,19 +46,47 @@
             text-align: center;
         }
         .camera-icon {
-            font-size: 48px;
-            color: #555;
+            width: 72px;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 24px;
+            background: var(--brand-soft);
+            color: var(--brand);
+            font-size: 34px !important;
+            margin-bottom: 8px;
         }
         .camera-text {
-            font-size: 18px;
-            font-weight: 600;
-            color: #333;
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            color: var(--ink);
         }
-        
-        .upload-button:hover {
-            background: #e0e0e0;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        .camera-subtext {
+            max-width: 300px;
+            font-size: 0.95rem;
+            color: var(--muted);
+            line-height: 1.45;
+            margin-bottom: 12px;
+        }
+        .upload-button {
+            min-height: 50px;
+            padding: 0 22px;
+            border: none;
+            border-radius: 999px;
+            background: var(--brand);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 6px 18px rgba(221, 86, 117, 0.3);
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+        .upload-button:active {
+            transform: scale(0.97);
+        }
+        @media (hover: hover) {
+            .upload-button:hover { background: var(--brand-strong); }
         }
         
         .file-input-hidden {
@@ -60,10 +95,10 @@
         
         .image-upload-area {
             width: 100%;
-            max-width: 100%;
-            padding: 20px;
-            background: white;
-            border-bottom: 1px solid #eee;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 16px;
+            background: transparent;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -74,11 +109,13 @@
         #upload-prompt {
             width: 100% !important;
             max-width: none !important;
-            margin-left: -20px;
-            margin-right: -20px;
-            margin-bottom: -20px;
-            padding: 20px !important;
+            height: min(62dvh, 460px);
+            padding: 24px !important;
             box-sizing: border-box;
+            background: var(--surface);
+            border: 2px dashed #EBC9D2;
+            border-radius: var(--radius-lg);
+            cursor: pointer;
         }
         
         #uploaded-image-container {
@@ -187,8 +224,8 @@
         }
         
         .similar-colors-section {
-            padding: 20px;
-            background: #f5f5f5;
+            padding: 12px 12px calc(var(--dock-h) + 24px);
+            background: var(--bg);
             width: 100%;
             min-height: 100vh;
             display: none;
@@ -202,9 +239,11 @@
             padding: 0;
             margin: 0;
             display: grid !important;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(var(--grid-min), 1fr));
             grid-auto-rows: 1fr;
-            gap: 2px;
+            gap: var(--grid-gap);
+            height: auto;
+            overflow: visible;
             width: 100%;
         }
         
@@ -216,6 +255,8 @@
             aspect-ratio: 1;
             position: relative;
             cursor: pointer;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
             transition: box-shadow 0.2s, grid-column 0.3s ease 0.2s, grid-row 0.3s ease 0.2s;
         }
         
@@ -310,8 +351,6 @@
         
         .camera-action-buttons {
             display: block;
-            padding: 10px 0;
-            background: white;
         }
         
         .similar-color-info {
@@ -339,14 +378,19 @@
     <!-- Top Header Bar -->
     <header class="top-header">
         <div class="header-content">
-            <img src="Website Graphics/Logo.png" alt="Phea Logo" class="header-logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+            <button class="header-logo-button" aria-label="Go to home" onclick="window.location.href='index.html'">
+                <img src="assets/logo.png" alt="soPhea" class="header-logo" width="56" height="38">
+            </button>
             <button class="header-subtitle salon-location-button" id="salon-location-button">
                 <span class="material-icons location-icon">location_on</span>
-                <span>Salon Location</span>
+                <div class="salon-button-text">
+                    <span>Choose your salon</span>
+                    <span class="salon-button-subtitle">See the colors they carry</span>
+                </div>
             </button>
-            <button class="header-subtitle" id="login-button">
-                <span class="material-icons">login</span>
-                <span>Login</span>
+            <button class="header-subtitle" id="login-button" aria-label="Sign in">
+                <span class="material-icons">person</span>
+                <span class="login-label">Sign in</span>
             </button>
         </div>
     </header>
@@ -363,18 +407,19 @@
                     </button>
                 </div>
             </div>
-            <div id="upload-prompt" class="camera-view" onclick="document.getElementById('file-upload-input').click()" style="height: 400px; border-radius: 8px; border: 2px dashed #ddd;">
+            <div id="upload-prompt" class="camera-view" onclick="document.getElementById('file-upload-input').click()">
                 <div class="camera-content">
-                    <span class="material-symbols-outlined camera-icon">move_item</span>
-                    <div class="camera-text">Upload File</div>
-                    <button class="upload-button" type="button">Choose Image</button>
+                    <span class="material-icons camera-icon">add_a_photo</span>
+                    <div class="camera-text">Match a color from a photo</div>
+                    <p class="camera-subtext">Snap an outfit, a flower or an inspo pic, then tap any spot to find the closest polishes.</p>
+                    <button class="upload-button" type="button">Take or choose a photo</button>
                 </div>
             </div>
         </div>
         
         <!-- Picked Color Bar (Sticky when scrolling) -->
         <div class="picked-color-bar" id="picked-color-bar">
-            <div class="picked-color-text" id="picked-color-text">Pick a color from image</div>
+            <div class="picked-color-text" id="picked-color-text">Tap the photo to pick a color</div>
         </div>
         
         <!-- Action Buttons (shown after color pick) -->
@@ -386,18 +431,21 @@
                 <button class="action-button" data-action="search" aria-label="Search" style="display: none;">
                     <span class="material-icons">search</span>
                 </button>
-                <button class="action-button" data-action="camera" aria-label="Camera Color" onclick="window.location.href='camera.html'">
+                <button class="action-button" data-action="camera" aria-label="New photo" title="New photo" onclick="window.location.href='camera.html'">
                     <span class="material-icons">photo_camera</span>
                 </button>
-                <button class="action-button" data-action="settings" aria-label="Settings">
-                    <span class="material-icons">settings</span>
+                <button class="action-button" data-action="settings" aria-label="Account" title="Account">
+                    <span class="material-icons">account_circle</span>
                 </button>
             </div>
         </div>
         
         <!-- Liked Colors Bar -->
         <div class="liked-colors-bar" id="liked-colors-bar">
-            <div class="liked-bar-title">Like Bar - Press to See Like History</div>
+            <div class="liked-bar-title">
+                <span><span class="material-icons" aria-hidden="true">favorite</span><span class="when-collapsed">Your likes</span><span class="when-expanded">All your liked colors</span></span>
+                <span class="liked-bar-hint"><span class="when-collapsed">Tap to see all</span><span class="when-expanded">Tap here to close</span></span>
+            </div>
             <div class="liked-slots-container">
                 <!-- Slots will be populated dynamically -->
             </div>
@@ -422,18 +470,19 @@
         <div class="auth-modal-content">
             <div class="auth-modal-header">
                 <h2 id="auth-title">Sign In</h2>
-                <button class="auth-modal-close" id="auth-modal-close">
+                <button class="auth-modal-close" id="auth-modal-close" aria-label="Close">
                     <span class="material-icons">close</span>
                 </button>
             </div>
             <div class="auth-info-message">
-                <p>Create an account to like colors and save them to your profile. Your liked colors will be saved and available every time you log in!</p>
+                <p>Sign in to save the colors you love. Your likes follow you to every visit, ready to show your nail tech.</p>
             </div>
             <div class="auth-forms">
                 <!-- Sign In Form -->
                 <form class="auth-form" id="sign-in-form">
                     <input type="email" id="sign-in-email" placeholder="Email" required>
-                    <input type="password" id="sign-in-password" placeholder="Password" required>
+                    <input type="password" id="sign-in-password" placeholder="Password" autocomplete="current-password" required>
+                    <a href="forgot-password.html" class="forgot-password-link">Forgot password?</a>
                     <button type="submit">Sign In</button>
                     <p class="auth-switch">Don't have an account? <a href="#" id="show-sign-up">Sign Up</a></p>
                 </form>
@@ -1127,44 +1176,24 @@
     </script>
 
     <!-- Onboarding Modal -->
-    <div class="auth-modal" id="onboarding-modal">
+    <div class="auth-modal" id="onboarding-modal" role="dialog" aria-modal="true" aria-labelledby="onboarding-title">
         <div class="auth-modal-content">
             <div class="auth-modal-header">
-                <h2>Quick Tips</h2>
-                <button class="auth-modal-close" id="onboarding-close" aria-label="Close onboarding">
+                <h2 id="onboarding-title">Photo color match</h2>
+                <button class="auth-modal-close" id="onboarding-close" aria-label="Close">
                     <span class="material-icons">close</span>
                 </button>
             </div>
-            <div class="auth-info-message">
-                <p>Simple mechanics to get you started:</p>
-            </div>
-            <div class="auth-forms" style="padding-top: 1rem;">
-                <div style="font-size: 0.95rem; color: #333; line-height: 1.6; display: flex; flex-direction: column; gap: 0.6rem;">
-                    <div style="display:flex; align-items:center; gap: 8px;">
-                        <span class="material-icons" style="font-size:20px; color:#DD5675;">touch_app</span>
-                        <span>Hold on a color box to like or unlike it.</span>
-                    </div>
-                    <div style="display:flex; align-items:center; gap: 8px;">
-                        <span class="material-icons" style="font-size:20px; color:#DD5675;">favorite</span>
-                        <span>Press the bottom bar to view all your liked colors.</span>
-                    </div>
-                    <div style="display:flex; align-items:center; gap: 8px;">
-                        <span class="material-icons" style="font-size:20px; color:#DD5675;">tune</span>
-                        <span>Use the action buttons to filter and search.</span>
-                    </div>
-                    <div style="display:flex; align-items:center; gap: 8px;">
-                        <span class="material-icons" style="font-size:20px; color:#DD5675;">photo_camera</span>
-                        <span>Choose any point on the image to see nail polish colors similar to it.</span>
-                    </div>
-                    <div style="display:flex; align-items:center; gap: 8px;">
-                        <span class="material-icons" style="font-size:20px; color:#DD5675;">arrow_drop_down</span>
-                        <span>Use the down arrow to the right of the image to expand and view a larger color list.</span>
-                    </div>
-                </div>
-                <div style="margin-top: 1rem;">
-                    <button id="onboarding-got-it" class="btn-primary" style="width: 100%; padding: 0.9rem 1rem; border-radius: 8px;">Got it</button>
-                </div>
+            <div class="auth-forms" style="padding-top: 4px;">
+                <ul class="tips-list">
+                    <li><span class="material-icons">add_a_photo</span><span>Take or upload a photo with a color you love.</span></li>
+                    <li><span class="material-icons">colorize</span><span>Tap any spot on the photo to see the closest polishes.</span></li>
+                    <li><span class="material-icons">arrow_drop_down</span><span>Use the arrow by the photo to see a bigger list of matches.</span></li>
+                    <li><span class="material-icons">touch_app</span><span>Press and hold a match to like it.</span></li>
+                </ul>
+                <button id="onboarding-got-it" class="btn-primary">Got it</button>
             </div>
         </div>
     </div>
-
+</body>
+</html>

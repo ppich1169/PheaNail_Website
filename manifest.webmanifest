@@ -1,0 +1,14 @@
+{
+  "name": "soPhea Nails",
+  "short_name": "soPhea",
+  "description": "Browse nail colors, match a shade from a photo, and save your favorites for your next appointment.",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FFFAF9",
+  "theme_color": "#FFFAF9",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
