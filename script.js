@@ -913,7 +913,10 @@ function updateHeaderSalonDisplay() {
     } else {
         salonButton.innerHTML = `
             <span class="material-icons location-icon">location_on</span>
-            <span>Salon Location</span>
+            <div class="salon-button-text">
+                <span>Choose your salon</span>
+                <span class="salon-button-subtitle">See the colors they carry</span>
+            </div>
         `;
     }
 }
@@ -1391,6 +1394,17 @@ function createColorSquare(color, isLikedView = false) {
     return square;
 }
 
+// Small toast message above the bottom dock
+function showToast(message, duration = 3000) {
+    document.querySelectorAll('.app-toast, .color-name-display').forEach(el => el.remove());
+    const toast = document.createElement('div');
+    toast.className = 'app-toast';
+    toast.setAttribute('role', 'status');
+    toast.textContent = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), duration);
+}
+
 // Toggle like status of a color
 async function toggleLikeColor(color, square = null, source = 'grid') {
     // Check if user is logged in
@@ -1417,7 +1431,9 @@ async function toggleLikeColor(color, square = null, source = 'grid') {
     if (index === -1) {
         // Require salon selection for likes only
         if (!selectedSalon) {
-            alert('Please select a salon first before liking colors.');
+            showToast('Pick your salon first, then like away.');
+            const salonButton = document.getElementById('salon-location-button');
+            if (salonButton) salonButton.click();
             return;
         }
 
@@ -2357,17 +2373,26 @@ document.addEventListener('DOMContentLoaded', async () => {
         const dropdown = document.createElement('div');
         dropdown.className = 'filter-dropdown';
         dropdown.innerHTML = `
+            <div class="filter-option" data-filter="all">All colors</div>
             <div class="filter-option" data-filter="glitter">Glitter</div>
             <div class="filter-option" data-filter="creme">Creme</div>
             <div class="filter-option" data-filter="pastel">Pastel</div>
             <div class="filter-option" data-filter="bright">Bright</div>
-            <div class="filter-option" data-filter="all">Show All</div>
         `;
+        const activeFilter = currentFilter || 'all';
+        dropdown.querySelectorAll('.filter-option').forEach(option => {
+            option.classList.toggle('selected', option.dataset.filter === activeFilter);
+        });
         
-        // Position dropdown above the filter button
+        // Position dropdown above the filter button, kept on screen
         const buttonRect = filterButton.getBoundingClientRect();
+        const halfMenu = 100;
+        const centerX = Math.min(
+            Math.max(buttonRect.left + buttonRect.width / 2, halfMenu + 8),
+            window.innerWidth - halfMenu - 8
+        );
         dropdown.style.bottom = `${window.innerHeight - buttonRect.top + 10}px`;
-        dropdown.style.left = `${buttonRect.left}px`;
+        dropdown.style.left = `${centerX}px`;
         dropdown.style.transform = 'translateX(-50%)';
         
         document.body.appendChild(dropdown);
@@ -2527,29 +2552,15 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Apply filter to the grid
     function applyFilter(filterType) {
         currentFilter = filterType === 'all' ? null : filterType;
+        if (filterButton) filterButton.classList.toggle('is-active', !!currentFilter);
         
-        // Get base colors (respect search if active)
-        let colorsToFilter = allColors;
-        
-        // Validate we have colors to filter
-        if (!colorsToFilter || colorsToFilter.length === 0) {
+        if (!allColors || allColors.length === 0) {
             console.warn('No colors available to filter');
             return;
         }
         
-        // If search is active, filter from search results instead
-        if (isSearchActive) {
-            const searchInput = document.querySelector('.search-input');
-            if (searchInput && searchInput.value.trim()) {
-                colorsToFilter = searchColors(searchInput.value.trim());
-            }
-        }
-        
-        // Apply the selected filter
-        const filteredColors = filterColors(colorsToFilter, filterType);
-        
-        // Update the grid
-        populateColumns(filteredColors);
+        // Salon, search and filter are combined (and sorted) in one place
+        refreshMainGrid();
     }
     
     // Search functionality
@@ -2615,7 +2626,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         
         // Animate search input expansion
         setTimeout(() => {
-            searchInput.style.width = `${maxWidth}px`;
+            searchInput.style.width = '100%';
             searchInput.style.opacity = '1';
             searchInput.focus();
         }, 10);
@@ -2666,12 +2677,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             return;
         }
         
-        if (currentFilter) {
-            const filteredColors = filterColors(allColors, currentFilter);
-            populateColumns(filteredColors);
-        } else {
-            populateColumns(allColors);
-        }
+        refreshMainGrid();
     }
     
     // Click on empty area of liked bar to expand/collapse
@@ -3366,34 +3372,26 @@ document.addEventListener('DOMContentLoaded', async () => {
     // If not logged in and not on settings, show tips first,
     // then show the login auth modal once tips are dismissed.
     const isSettingsPage = window.location.pathname.includes('settings.html');
-    if (!currentUser && !isSettingsPage) {
+    // Tips are shown once per device; sign-in is offered when someone tries to like a color.
+    const tipsKey = 'phea_tips_seen_' + (window.location.pathname.includes('camera.html') ? 'camera' : 'home');
+    let tipsSeen = false;
+    try { tipsSeen = localStorage.getItem(tipsKey) === '1'; } catch (e) {}
+    if (!currentUser && !isSettingsPage && !tipsSeen) {
         const onboardingModal = document.getElementById('onboarding-modal');
         const onboardingClose = document.getElementById('onboarding-close');
         const onboardingGotIt = document.getElementById('onboarding-got-it');
-        const authModal = document.getElementById('auth-modal');
-
-        const showLoginPrompt = () => {
-            if (typeof showAuthModal === 'function') {
-                showAuthModal();
-            } else if (authModal) {
-                authModal.classList.add('show');
-            }
-        };
 
         if (onboardingModal) {
             onboardingModal.classList.add('show');
             const dismiss = () => {
                 onboardingModal.classList.remove('show');
-                showLoginPrompt();
+                try { localStorage.setItem(tipsKey, '1'); } catch (e) {}
             };
             if (onboardingClose) onboardingClose.onclick = dismiss;
             if (onboardingGotIt) onboardingGotIt.onclick = dismiss;
             onboardingModal.addEventListener('click', (e) => {
                 if (e.target === onboardingModal) dismiss();
             }, { once: true });
-        } else {
-            // If tips modal isn't available, show login prompt directly.
-            showLoginPrompt();
         }
     }
     
