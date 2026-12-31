@@ -689,7 +689,7 @@
                 const colorDiv = document.createElement('div');
                 colorDiv.className = 'color-item';
                 colorDiv.style.backgroundColor = color.hexcode;
-                colorDiv.dataset.colorId = color.id;
+                colorDiv.dataset.colorId = colorKey(color);
                 colorDiv.dataset.hexcode = color.hexcode;
                 colorDiv.dataset.name = color.name;
                 colorDiv.dataset.brand = color.brand;
@@ -785,7 +785,7 @@
                     if (shouldLike && window.toggleLikeColor) {
                         e.preventDefault();
                         e.stopPropagation();
-                        const wasLiked = (window.likedColors || []).some(c => c.id === color.id);
+                        const wasLiked = (window.likedColors || []).some(c => sameColor(c, color));
                         if (window.showHoldCompleteIcon) {
                             window.showHoldCompleteIcon(colorDiv, !wasLiked);
                         }
@@ -803,12 +803,12 @@
                 colorDiv.addEventListener('pointerleave', () => { clearHold(); holdStart = 0; holdTriggered = false; if (stopOverlay) { stopOverlay(); stopOverlay = null; } });
                 
                 // Add heart icon if liked - use global likedColors variable
-                if (typeof likedColors !== 'undefined' && likedColors && likedColors.find(c => c.id === color.id)) {
+                if (typeof likedColors !== 'undefined' && likedColors && likedColors.find(c => sameColor(c, color))) {
                     const heartIcon = document.createElement('span');
                     heartIcon.className = 'heart-icon';
                     heartIcon.innerHTML = '♥';
                     colorDiv.appendChild(heartIcon);
-                } else if (window.likedColors && window.likedColors.find(c => c.id === color.id)) {
+                } else if (window.likedColors && window.likedColors.find(c => sameColor(c, color))) {
                     const heartIcon = document.createElement('span');
                     heartIcon.className = 'heart-icon';
                     heartIcon.innerHTML = '♥';

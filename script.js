@@ -827,6 +827,16 @@ function showHoldCompleteIcon(el, willLike = true) {
     setTimeout(() => icon.classList.remove('show'), 420);
 }
 let likedColors = [];
+
+// Brands reuse each other's numbers (DC 001, DIVA 001), so a number alone doesn't name a color.
+// Likes saved before colors had a polish_id are matched by brand, number and name.
+function sameColor(a, b) {
+    if (a.polish_id && b.polish_id) return a.polish_id === b.polish_id;
+    return a.brand === b.brand && a.id === b.id && a.name === b.name;
+}
+function colorKey(color) {
+    return color.polish_id || `${color.brand}|${color.id}|${color.name}`;
+}
 let allColors = []; // Store all colors for search functionality
 let allSalons = []; // Store all salons for search functionality
 let selectedSalon = null; // Store the currently selected salon
@@ -1169,7 +1179,7 @@ function getLocalGlitterThumbPath(color) {
 function createColorSquare(color, isLikedView = false) {
     const square = document.createElement('div');
     square.className = 'scroll-item';
-    square.dataset.colorId = color.id;
+    square.dataset.colorId = colorKey(color);
     
     // Store color data on the element
     square.colorData = color;
@@ -1244,7 +1254,7 @@ function createColorSquare(color, isLikedView = false) {
     square.title = `${color.name} (${color.brand})`;
     
     // Check if this color is liked
-    const isLiked = likedColors.some(c => c.id === color.id);
+    const isLiked = likedColors.some(c => sameColor(c, color));
     if (isLiked) {
         square.classList.add('liked');
         // Add heart icon only if liked
@@ -1384,7 +1394,7 @@ function createColorSquare(color, isLikedView = false) {
         if (shouldToggle) {
             e.preventDefault();
             e.stopPropagation();
-            const wasLiked = likedColors.some(c => c.id === color.id);
+            const wasLiked = likedColors.some(c => sameColor(c, color));
             showHoldCompleteIcon(square, !wasLiked);
             square.dataset.holdLiked = 'true';
             await toggleLikeColor(color, square, 'grid');
@@ -1424,14 +1434,14 @@ async function toggleLikeColor(color, square = null, source = 'grid') {
     // Handle case where color is just an ID (from camera screen)
     let colorObj = color;
     if (typeof color === 'string') {
-        colorObj = window.allColors.find(c => c.id === color);
+        colorObj = window.allColors.find(c => c.polish_id === color);
         if (!colorObj) {
             console.error('Color not found:', color);
             return;
         }
     }
 
-    const index = likedColors.findIndex(c => c.id === colorObj.id);
+    const index = likedColors.findIndex(c => sameColor(c, colorObj));
     
     if (index === -1) {
         // Require salon selection for likes only
@@ -1476,7 +1486,7 @@ async function toggleLikeColor(color, square = null, source = 'grid') {
         updateLikedColorsBar();
         
         // Update all squares with this color in main view
-        const allSquares = document.querySelectorAll(`[data-color-id="${colorObj.id}"]`);
+        const allSquares = document.querySelectorAll(`[data-color-id="${CSS.escape(colorKey(colorObj))}"]`);
         allSquares.forEach(sq => {
             sq.classList.add('liked');
             // Ensure heart icon exists
@@ -1520,7 +1530,7 @@ async function toggleLikeColor(color, square = null, source = 'grid') {
         updateLikedColorsBar();
         
         // Update all squares with this color in main view
-        const allSquares = document.querySelectorAll(`[data-color-id="${colorObj.id}"]`);
+        const allSquares = document.querySelectorAll(`[data-color-id="${CSS.escape(colorKey(colorObj))}"]`);
         allSquares.forEach(sq => {
             sq.classList.remove('liked');
             // Remove heart icon from all squares with this color
@@ -2804,7 +2814,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (shouldToggle) {
                     e.preventDefault();
                     e.stopPropagation();
-                    const wasLiked = likedColors.some(c => c.id === color.id);
+                    const wasLiked = likedColors.some(c => sameColor(c, color));
                     showHoldCompleteIcon(gridItem, !wasLiked);
                     gridItem.dataset.holdLiked = 'true';
                     await toggleLikeColor(color, gridItem, 'liked_view');
