@@ -1,6 +1,6 @@
 # soPhea Nails
 
-Browse nail polish colors by salon, match a shade from a photo, and save favorites to show your nail tech. Live at https://www.sopheanail.com.
+Browse nail polish colors by salon, match a shade from a photo, and save favorites to show your nail tech. Live at https://ppich1169.github.io/PheaNail_Website.
 
 ## How it's built
 
@@ -16,7 +16,6 @@ A static site (plain HTML, CSS and JavaScript, no build step) hosted on GitHub P
 | `script.js` | App logic shared by the pages |
 | `colors.json` | Exported color catalog the site loads |
 | `glitter_images/thumbs/` | WebP thumbnails for glitter shades |
-| `CNAME` | Custom domain for GitHub Pages |
 
 ## Run it locally
 
@@ -28,4 +27,4 @@ Then open http://localhost:8080.
 
 ## Deploying
 
-Every push to `main` is published by GitHub Pages (Settings → Pages → "Deploy from a branch", `main` / root). The custom domain comes from `CNAME`.
+Every push to `main` is published by GitHub Pages (Settings → Pages → "Deploy from a branch", `main` / root). There is no custom domain: the site lives at https://ppich1169.github.io/PheaNail_Website/. To add one later, set it under Settings → Pages and update the addresses in the HTML files, `404.html`, `robots.txt` and `sitemap.xml`.

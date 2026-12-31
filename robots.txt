@@ -1,6 +1,6 @@
 User-agent: *
 Allow: /
-Disallow: /reset-password.html
-Disallow: /forgot-password.html
+Disallow: /PheaNail_Website/reset-password.html
+Disallow: /PheaNail_Website/forgot-password.html
 
-Sitemap: https://www.sopheanail.com/sitemap.xml
+Sitemap: https://ppich1169.github.io/PheaNail_Website/sitemap.xml
