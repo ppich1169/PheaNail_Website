@@ -29,24 +29,42 @@ export function readScene(image, nails, previous) {
     return { exposure: mix('exposure', exposure), warm: mix('warm', warm) };
 }
 
-// The bare nail's usual brightness, its brightest spot, and which way the light falls across it.
+// The bare nail's usual brightness and color, its brightest spot, and which way the light falls across it.
+// Paint can reach past the finger, so spots that don't look like this finger's skin are left out,
+// and `trust` says how much of the nail was really seen (0 to 1).
 export function readNail(nail, image) {
-    const { data, width, height } = image, all = [], half = { left: 0, right: 0, base: 0, tip: 0 };
+    const { data, width, height } = image;
+    const spot = (u, v) => {
+        const x = Math.round(nail.x + nail.dx * v * nail.l - nail.dy * u * nail.w), y = Math.round(nail.y + nail.dy * v * nail.l + nail.dx * u * nail.w);
+        if (x < 0 || y < 0 || x >= width || y >= height) return null;
+        const p = (y * width + x) * 4, r = LINEAR[data[p]], g = LINEAR[data[p + 1]], b = LINEAR[data[p + 2]], sum = r + g + b + 0.003;
+        return { value: brightness(data, p), r: r / sum, g: g / sum };
+    };
+    const middle = (list, name) => list.map((s) => s[name]).sort((a, b) => a - b)[list.length >> 1];
+    const skin = [];
+    for (const v of [-0.9, -0.65, -0.4, -0.2]) for (const u of [-0.15, 0, 0.15]) { const s = spot(u, v); if (s) skin.push(s); }
+    if (skin.length < 6) return null;
+    const own = { value: Math.max(0.004, middle(skin, 'value')), r: middle(skin, 'r'), g: middle(skin, 'g') };
+    const seen = [], half = { left: [0, 0], right: [0, 0], base: [0, 0], tip: [0, 0] };
+    const add = (name, value) => { half[name][0] += value; half[name][1]++; };
+    let tried = 0;
     for (let i = -2; i <= 2; i++) for (let j = 0; j < 5; j++) {
-        const u = i * 0.17 * nail.w, v = (0.2 + j * 0.14) * nail.l;
-        const x = Math.round(nail.x + nail.dx * v - nail.dy * u), y = Math.round(nail.y + nail.dy * v + nail.dx * u);
-        if (x < 0 || y < 0 || x >= width || y >= height) continue;
-        const value = brightness(data, (y * width + x) * 4);
-        all.push(value);
-        if (i < 0) half.left += value; else if (i > 0) half.right += value;
-        if (j < 2) half.base += value; else if (j > 2) half.tip += value;
+        const s = spot(i * 0.17, 0.2 + j * 0.14);
+        if (!s) continue;
+        tried++;
+        if (s.value < own.value * 0.3 || s.value > own.value * 3 || Math.hypot(s.r - own.r, s.g - own.g) > 0.14) continue;
+        seen.push(s);
+        if (i) add(i < 0 ? 'left' : 'right', s.value);
+        if (j !== 2) add(j < 2 ? 'base' : 'tip', s.value);
     }
-    if (all.length < 12) return null;
-    all.sort((a, b) => a - b);
+    if (tried < 12) return null;
+    const trust = clamp((seen.length / tried - 0.35) / 0.35, 0, 1);
+    const lean = (a, b) => (a[1] > 3 && b[1] > 3 ? (b[0] / b[1] - a[0] / a[1]) / (b[0] / b[1] + a[0] / a[1] + 1e-4) : 0);
+    const from = seen.length > 4 ? seen : skin;
     return {
-        usual: Math.max(0.004, all[all.length >> 1]), peak: all[all.length - 1],
-        across: (half.right - half.left) / (half.right + half.left + 1e-4),
-        along: (half.tip - half.base) / (half.tip + half.base + 1e-4)
+        usual: Math.max(0.004, middle(from, 'value')), r: middle(from, 'r'), g: middle(from, 'g'), trust,
+        peak: Math.max(0, ...seen.map((s) => s.value)),
+        across: lean(half.left, half.right) * trust, along: lean(half.base, half.tip) * trust
     };
 }
 
@@ -106,13 +124,18 @@ void main() {
 const NAIL_FRAGMENT = `
 precision highp float; varying vec2 at;
 uniform sampler2D picture, pattern, mask;
-uniform vec2 size, base, along, nail, light;
-uniform float bed, usual, exposure, warm, soft, show, sparkle, plain, chrome, view;
+uniform vec2 size, base, along, nail, light, tone;
+uniform float bed, usual, trust, exposure, warm, soft, show, sparkle, plain, chrome, view;
 
 vec3 toLinear(vec3 c) { return mix(c / 12.92, pow((c + .055) / 1.055, vec3(2.4)), step(.04045, c)); }
 vec3 toScreen(vec3 c) { return mix(c * 12.92, 1.055 * pow(max(c, 0.), vec3(1. / 2.4)) - .055, step(.0031308, c)); }
 float lum(vec3 c) { return dot(c, vec3(.2126, .7152, .0722)); }
-float seen(vec2 p) { return lum(toLinear(texture2D(picture, (base + along * p.y + vec2(-along.y, along.x) * p.x) / size).rgb)); }
+vec3 seen(vec2 p) { return toLinear(texture2D(picture, (base + along * p.y + vec2(-along.y, along.x) * p.x) / size).rgb); }
+// 1 where the camera sees this nail, 0 where it sees something else, judged by brightness and color.
+float isNail(vec3 c) {
+    float v = lum(c) / usual;
+    return smoothstep(.2, .4, v) * (1. - smoothstep(1.7, 2.3, v)) * (1. - smoothstep(.09, .17, distance(c.rg / (c.r + c.g + c.b + .003), tone)));
+}
 vec2 onPattern(vec2 p) { return vec2(.5 + p.x / nail.x * ${(1 - 2 * MARGIN).toFixed(2)}, ${MARGIN.toFixed(2)} + (1. - p.y / nail.y) * ${(1 - 2 * MARGIN).toFixed(2)}); }
 
 void main() {
@@ -124,20 +147,23 @@ void main() {
     // Read light from inside the real nail only: not from the skin beside it, nor from what is behind a longer tip.
     vec2 q = vec2(at.x * .8, bed * (.08 + .8 * clamp(at.y / bed, 0., 1.)));
     float onBed = 1. - smoothstep(bed * .95, bed * 1.1, at.y);
-    float here = seen(q) / usual, around = min(here, 1.5), off = 0., r = nail.x * .15;
+    vec3 c0 = seen(q);
+    float here = lum(c0) / usual, total = isNail(c0) + .001, around = min(here, 1.5) * total, off = 0., r = nail.x * .15;
     for (int i = 0; i < 8; i++) {
-        float t = float(i) * .7854, there = seen(q + r * (mod(float(i), 2.) * .5 + .5) * vec2(cos(t), sin(t))) / usual;
-        float past = smoothstep(1.7, 2.2, there) + 1. - smoothstep(.12, .35, there);
-        around += mix(min(there, 1.5), min(here, 1.5), past);
-        off += .125 * past;
+        float t = float(i) * .7854;
+        vec3 there = seen(q + r * (mod(float(i), 2.) * .5 + .5) * vec2(cos(t), sin(t)));
+        float ours = isNail(there);
+        around += min(lum(there) / usual, 1.5) * ours;
+        total += ours;
+        off += .125 * (1. - ours);
     }
-    around /= 9.;
-    // Much brighter or darker over a wide area is not light on the nail but the background past its tip: ignore it.
-    onBed *= 1. - smoothstep(.2, .5, off);
-    float shade = mix(1., clamp(pow(around, .85), .4, 1.25), 1. - smoothstep(.2, .5, off)); // shadows and falloff
-    float detail = (here / max(around, .05) - 1.) * onBed;                // texture and small highlights
-    shade *= 1. + clamp(detail, -.35, .2) * .7;
-    float shine = smoothstep(.1, .7, detail) * smoothstep(1.1, 1.6, here) * .6 + smoothstep(2., 4., here) * .4 * onBed;
+    around /= total;
+    // Where the paint reaches past the finger the camera sees a desk or keyboard: take no light from it.
+    float real = trust * (1. - smoothstep(.1, .55, off));
+    float shade = mix(1., clamp(pow(around, .85), .4, 1.25), real);        // shadows and falloff
+    float detail = (here / max(around, .05) - 1.) * onBed * trust * (1. - smoothstep(.05, .3, off)); // texture and small highlights
+    shade *= 1. + clamp(detail, -.2, .2) * .7;
+    float shine = smoothstep(.1, .7, detail) * smoothstep(1.1, 1.6, here) * .6 + smoothstep(2., 4., here) * .4 * onBed * trust * (1. - smoothstep(.05, .3, off));
 
     // Polish is glossier than a bare nail, so it also mirrors the light, on the side the light comes from.
     vec2 n = vec2(at.x / nail.x * 2., at.y / nail.y);
@@ -255,7 +281,8 @@ export function createPainter(canvas) {
             gl.uniform2f(at('nail'), width, bed * look.reach);
             gl.uniform2f(at('light'), -dy * nail.from.x + dx * nail.from.y, dx * nail.from.x + dy * nail.from.y);
             gl.uniform1f(at('bed'), bed); gl.uniform1f(at('pad'), width * 0.12);
-            gl.uniform1f(at('usual'), nail.light.usual);
+            gl.uniform1f(at('usual'), nail.light.usual); gl.uniform1f(at('trust'), nail.light.trust);
+            gl.uniform2f(at('tone'), nail.light.r, nail.light.g);
             gl.uniform1f(at('soft'), soft); gl.uniform1f(at('show'), nail.show);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         }
