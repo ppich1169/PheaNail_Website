@@ -899,6 +899,7 @@ function registerLazyBackground(el, bgUrl, fallbackUrl = '') {
 
 // Update the salon location button to reflect the current selection
 function updateHeaderSalonDisplay() {
+    document.dispatchEvent(new Event('phea:salon')); // tryon.js follows the chosen salon
     const salonButton = document.getElementById('salon-location-button');
     if (!salonButton) return;
 
@@ -1313,8 +1314,12 @@ function createColorSquare(color, isLikedView = false) {
                     <div class="expanded-name">${color.name}</div>
                     <div class="expanded-brand">${color.brand}</div>
                     <div class="expanded-id">ID: ${color.id}</div>
+                    <a class="expanded-tryon" href="tryon.html?color=${encodeURIComponent(color.polish_id)}">Try it on</a>
                 </div>
             `;
+            // The link must not also collapse the square or start a press-and-hold like
+            const tryonLink = expandedInfo.querySelector('.expanded-tryon');
+            ['click', 'pointerdown'].forEach(type => tryonLink.addEventListener(type, (event) => event.stopPropagation()));
             square.appendChild(expandedInfo);
         });
     } else {
@@ -1545,6 +1550,7 @@ window.recordColorPick = recordColorPick;
 
 // Update the liked colors bar - show only the latest colors
 function updateLikedColorsBar() {
+    document.dispatchEvent(new Event('phea:likes')); // tryon.js follows the likes
     const slots = document.querySelectorAll('.liked-slot');
     const maxSlots = slots.length;
     
@@ -2173,7 +2179,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     
     // Populate columns with sorted colors (only on index page)
     const isIndexPageForPopulate = !window.location.pathname.includes('camera.html') && !window.location.pathname.includes('settings.html');
-    if (isIndexPageForPopulate && allColors && allColors.length > 0) {
+    if (isIndexPageForPopulate && document.getElementById('main-view') && allColors && allColors.length > 0) {
         // Use refreshMainGrid to ensure salon filtering is applied
         refreshMainGrid();
     }
@@ -2293,13 +2299,21 @@ document.addEventListener('DOMContentLoaded', async () => {
         settings: !!settingsButton
     });
     
-    // Camera button functionality
+    // Camera button functionality: the live try-on
     if (cameraButton) {
         cameraButton.addEventListener('click', () => {
-            window.location.href = 'camera.html';
+            window.location.href = 'tryon.html';
         });
     } else {
         console.warn('Camera button not found in DOM');
+    }
+    
+    // Color picker button (camera screens): match a color from a photo
+    const pickerButton = document.querySelector('[data-action="picker"]');
+    if (pickerButton) {
+        pickerButton.addEventListener('click', () => {
+            window.location.href = 'camera.html';
+        });
     }
     
     // Settings button functionality
