@@ -166,17 +166,20 @@ const SPECKS = Array.from({ length: 130 }, (_, i) => {
     return { x: r(1) - 0.5, y: r(2), r: 0.012 + r(3) * 0.022, c: ['rgba(255,255,255,.75)', 'rgba(255,227,168,.65)', 'rgba(0,0,0,.2)'][i % 3] };
 });
 
-// Paints one nail with its cuticle at 0,0 and its tip pointing up.
-// look: { color: '#RRGGBB', glitter, texture (image or null), design, shape }; light: 1 = normal room light.
-export function paintNail(ctx, look, w, l, light = 1) {
-    const shape = SHAPES.find((s) => s.id === look.shape) || SHAPES[0];
-    const L = l * shape.reach, h = w / 2, path = outline(shape.id, w, l, L);
+const reachOf = (id) => (SHAPES.find((s) => s.id === id) || SHAPES[0]).reach;
+
+// The nail's shape for a full length of L, cuticle at 0,0 and tip pointing up.
+export const nailOutline = (shape, w, L) => outline(shape, w, L / reachOf(shape), L);
+
+// Fills the whole nail area with the color and design only: no light, no nail shape.
+// look: { color: '#RRGGBB', glitter, texture (image or null), design, shape }
+// lit: true when the caller adds real light itself, as polish.js does.
+export function paintPolish(ctx, look, w, L, lit = false) {
+    const h = w / 2;
     const light_ = isLight(look.color), ink = light_ ? '#C2405F' : '#FFFFFF', d = look.design;
     const disc = (x, y, r) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); };
-    ctx.save();
     ctx.fillStyle = d === 'french' ? '#F3D3C8' : look.color;
-    ctx.fill(path);
-    ctx.clip(path);
+    ctx.fillRect(-w, -L * 1.3, w * 2, L * 1.6);
 
     if (look.glitter && d !== 'french') {
         if (look.texture) {
@@ -192,7 +195,7 @@ export function paintNail(ctx, look, w, l, light = 1) {
         ctx.fillStyle = look.color;
         ctx.beginPath(); ctx.moveTo(-w, -L * 0.66); ctx.quadraticCurveTo(0, -L * 0.9, w, -L * 0.66);
         ctx.lineTo(w, -L * 1.2); ctx.lineTo(-w, -L * 1.2); ctx.fill();
-    } else if (d === 'chrome') {
+    } else if (d === 'chrome' && !lit) {
         const g = ctx.createLinearGradient(-h, -L, h, -L * 0.2);
         [[0, '255,255,255,.1'], [0.3, '255,255,255,.85'], [0.48, '255,255,255,.1'], [0.62, '0,0,0,.28'], [0.8, '255,255,255,.65'], [1, '0,0,0,.2']]
             .forEach(([o, c]) => g.addColorStop(o, `rgba(${c})`));
@@ -226,6 +229,15 @@ export function paintNail(ctx, look, w, l, light = 1) {
         }
     }
 
+}
+
+// One finished nail with drawn-on light: for the wheel, where there is no camera picture, and
+// for browsers that can't run polish.js. light: 1 = normal room light.
+export function paintNail(ctx, look, w, l, light = 1) {
+    const L = l * reachOf(look.shape), h = w / 2;
+    ctx.save();
+    ctx.clip(nailOutline(look.shape, w, L));
+    paintPolish(ctx, look, w, L);
     // match the room: dim the polish in a dark picture
     if (light < 1) { ctx.fillStyle = `rgba(20,10,8,${((1 - light) * 0.8).toFixed(3)})`; ctx.fillRect(-w, -L, w * 2, L); }
     // the nail curves away at both sides
@@ -254,16 +266,6 @@ export function backgroundColors(points, image) {
         }
     }
     return found;
-}
-
-// The hand's own color, from the knuckles and finger bones.
-export function skinColor(points, image) {
-    const picks = [5, 9, 13, 17, 6, 10, 14, 18].map((i) => {
-        const x = Math.round(points[i].x), y = Math.round(points[i].y);
-        return x >= 0 && y >= 0 && x < image.width && y < image.height ? (y * image.width + x) * 4 : -1;
-    }).filter((p) => p >= 0);
-    if (!picks.length) return [190, 150, 130];
-    return [0, 1, 2].map((c) => picks.map((p) => image.data[p + c]).sort((a, b) => a - b)[picks.length >> 1]);
 }
 
 export function paintNailAt(ctx, look, nail, light) {
