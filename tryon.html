@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Try on nail colors · soPhea Nails</title>
+    <meta name="description" content="See polish colors, nail art and nail shapes on your own hand with your phone's camera.">
+    <meta name="theme-color" content="#22191C">
+    <link rel="canonical" href="https://ppich1169.github.io/PheaNail_Website/tryon.html">
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons&display=block">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="tryon.css">
+    <script src="config.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="tryon">
+    <main class="tryon-stage" id="stage">
+        <video id="video" playsinline muted hidden></video>
+        <canvas id="view" aria-label="Camera picture with polish on your nails" role="img"></canvas>
+
+        <div class="tryon-top">
+            <a class="tryon-round" href="index.html" aria-label="Close try-on"><span class="material-icons" aria-hidden="true">close</span></a>
+            <p class="tryon-tip" id="tip" role="status" hidden></p>
+            <button class="tryon-round" id="flip" aria-label="Switch camera" hidden><span class="material-icons" aria-hidden="true">cameraswitch</span></button>
+        </div>
+
+        <section class="tryon-start" id="start">
+            <span class="material-icons tryon-start-icon" aria-hidden="true">back_hand</span>
+            <h1>Try polish on your own nails</h1>
+            <p id="start-text">Point the camera at the back of your hand, then swipe through colors, designs and shapes. The picture stays on your phone.</p>
+            <button class="btn-primary" id="start-camera">Start camera</button>
+            <button class="tryon-link" id="start-photo">Use a photo instead</button>
+        </section>
+        <nav class="action-buttons-container" aria-label="Camera screen">
+            <button class="action-button is-current" id="shutter" aria-label="Start camera" title="Camera"><span class="material-icons" aria-hidden="true">photo_camera</span></button>
+            <button class="action-button" data-action="picker" aria-label="Match a color from a photo" title="Color picker"><span class="material-icons" aria-hidden="true">colorize</span></button>
+            <button class="action-button" data-action="settings" aria-label="Account" title="Account"><span class="material-icons" aria-hidden="true">account_circle</span></button>
+        </nav>
+        <input type="file" id="photo-input" accept="image/*" hidden>
+    </main>
+
+    <section class="tryon-dock" aria-label="Choose a look">
+        <div class="tryon-name">
+            <div>
+                <h2 id="look-name">Loading colors…</h2>
+                <p id="look-detail">&nbsp;</p>
+            </div>
+            <button class="tryon-round" id="like" aria-pressed="false" aria-label="Like this polish"><span class="material-icons" aria-hidden="true">favorite_border</span></button>
+        </div>
+        <div class="tryon-extra">
+            <div class="tryon-families" id="families" role="group" aria-label="Color family"></div>
+            <p id="design-note" hidden>Designs use the color you picked.</p>
+            <label id="size-row" hidden>Nail size <input type="range" id="size" min="80" max="130" step="1" value="100"></label>
+        </div>
+        <div class="tryon-wheel">
+            <div class="tryon-track" id="track"><div id="rail"></div></div>
+            <span class="tryon-ring" aria-hidden="true"></span>
+        </div>
+        <div class="tryon-tabs" id="tabs" role="group" aria-label="What to change">
+            <button data-tab="color" aria-pressed="true">Colors</button>
+            <button data-tab="design" aria-pressed="false">Designs</button>
+            <button data-tab="shape" aria-pressed="false">Shapes</button>
+        </div>
+    </section>
+
+    <section class="tryon-result" id="result" role="dialog" aria-modal="true" aria-label="Your photo" hidden>
+        <img id="result-image" alt="Your hand with the polish on">
+        <div class="tryon-result-actions">
+            <button class="tryon-secondary" id="retake">Take another</button>
+            <button class="btn-primary" id="save">Save or share</button>
+        </div>
+    </section>
+
+    <!-- script.js opens the salon list from this button when someone likes a color without a salon -->
+    <button id="salon-location-button" hidden></button>
+
+     <!-- Auth Modal -->
+    <div class="auth-modal" id="auth-modal">
+        <div class="auth-modal-content">
+            <div class="auth-modal-header">
+                <h2 id="auth-title">Sign In</h2>
+                <button class="auth-modal-close" id="auth-modal-close" aria-label="Close">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="auth-info-message">
+                <p>Sign in to save the colors you love. Your likes follow you to every visit, ready to show your nail tech.</p>
+            </div>
+            <div class="auth-forms">
+                <!-- Sign In Form -->
+                <form class="auth-form" id="sign-in-form">
+                    <input type="email" id="sign-in-email" placeholder="Email" autocomplete="email" inputmode="email" required>
+                    <input type="password" id="sign-in-password" placeholder="Password" autocomplete="current-password" required>
+                    <a href="forgot-password.html" class="forgot-password-link">Forgot Password?</a>
+                    <button type="submit">Sign In</button>
+                    <p class="auth-switch">Don't have an account? <a href="#" id="show-sign-up">Sign Up</a></p>
+                </form>
+                <!-- Sign Up Form -->
+                <form class="auth-form" id="sign-up-form" style="display: none;">
+                    <input type="text" id="sign-up-name" placeholder="Full name" autocomplete="name" required>
+                    <input type="email" id="sign-up-email" placeholder="Email" autocomplete="email" inputmode="email" required>
+                    <input type="tel" id="sign-up-phone" placeholder="Phone number (optional)" autocomplete="tel">
+                    <input type="password" id="sign-up-password" placeholder="Create a password" autocomplete="new-password" minlength="6" required>
+                    
+                    <!-- Salon Selection -->
+                    <div class="signup-salon-section">
+                        <label for="signup-salon-search">Preferred Salon</label>
+                        <input type="text" id="signup-salon-search" placeholder="Search for a salon..." class="signup-salon-search">
+                        <div id="signup-salon-dropdown" class="signup-salon-dropdown" style="display: none;">
+                            <!-- Salons will be populated dynamically -->
+                        </div>
+                        <input type="hidden" id="signup-selected-salon" value="">
+                        <div id="signup-selected-salon-display" class="signup-selected-salon-display"></div>
+                    </div>
+                    
+                    <button type="submit">Sign Up</button>
+                    <p class="auth-switch">Already have an account? <a href="#" id="show-sign-in">Sign In</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Salon Search Modal -->
+    <div class="salon-modal" id="salon-modal" style="display: none;">
+        <div class="salon-modal-content">
+            <div class="salon-modal-header">
+                <h2>Find a Salon</h2>
+                <button class="salon-modal-close" id="salon-modal-close" aria-label="Close">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <div class="salon-search-container">
+                <input type="text" class="salon-search-input" id="salon-search-input" placeholder="Search by name, city or address" autocomplete="off">
+                <span class="material-icons salon-search-icon">search</span>
+            </div>
+            <div class="salon-results" id="salon-results">
+                <!-- Salon results will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script type="module" src="tryon.js"></script>
+</body>
+</html>

@@ -452,6 +452,21 @@ input, textarea {
     opacity: 0.75;
 }
 
+.expanded-tryon {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    margin-top: 6px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--brand-strong);
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
 /* Liked state */
 .scroll-item.liked {
     box-shadow: inset 0 0 0 2px #fff, 0 0 0 2.5px var(--brand);
@@ -642,6 +657,11 @@ input, textarea {
 .action-button:active {
     transform: scale(0.92);
     background: var(--brand-soft);
+}
+
+.action-button.is-current {
+    background: var(--brand-soft);
+    color: var(--brand-strong);
 }
 
 .action-button.is-active {

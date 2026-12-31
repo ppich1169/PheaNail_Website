@@ -830,6 +830,16 @@ function showHoldCompleteIcon(el, willLike = true) {
     setTimeout(() => icon.classList.remove('show'), 420);
 }
 let likedColors = [];
+
+// Brands reuse each other's numbers (DC 001, DIVA 001), so a number alone doesn't name a color.
+// Likes saved before colors had a polish_id are matched by brand, number and name.
+function sameColor(a, b) {
+    if (a.polish_id && b.polish_id) return a.polish_id === b.polish_id;
+    return a.brand === b.brand && a.id === b.id && a.name === b.name;
+}
+function colorKey(color) {
+    return color.polish_id || `${color.brand}|${color.id}|${color.name}`;
+}
 let allColors = []; // Store all colors for search functionality
 let allSalons = []; // Store all salons for search functionality
 let selectedSalon = null; // Store the currently selected salon
@@ -902,6 +912,7 @@ function registerLazyBackground(el, bgUrl, fallbackUrl = '') {
 
 // Update the salon location button to reflect the current selection
 function updateHeaderSalonDisplay() {
+    document.dispatchEvent(new Event('phea:salon')); // tryon.js follows the chosen salon
     const salonButton = document.getElementById('salon-location-button');
     if (!salonButton) return;
 
@@ -1175,7 +1186,7 @@ function getLocalGlitterThumbPath(color) {
 function createColorSquare(color, isLikedView = false) {
     const square = document.createElement('div');
     square.className = 'scroll-item';
-    square.dataset.colorId = color.id;
+    square.dataset.colorId = colorKey(color);
     
     // Store color data on the element
     square.colorData = color;
@@ -1250,7 +1261,7 @@ function createColorSquare(color, isLikedView = false) {
     square.title = `${color.name} (${color.brand})`;
     
     // Check if this color is liked
-    const isLiked = likedColors.some(c => c.id === color.id);
+    const isLiked = likedColors.some(c => sameColor(c, color));
     if (isLiked) {
         square.classList.add('liked');
         // Add heart icon only if liked
@@ -1320,8 +1331,12 @@ function createColorSquare(color, isLikedView = false) {
                     <div class="expanded-name">${color.name}</div>
                     <div class="expanded-brand">${color.brand}</div>
                     <div class="expanded-id">ID: ${color.id}</div>
+                    <a class="expanded-tryon" href="tryon.html?color=${encodeURIComponent(color.polish_id)}">Try it on</a>
                 </div>
             `;
+            // The link must not also collapse the square or start a press-and-hold like
+            const tryonLink = expandedInfo.querySelector('.expanded-tryon');
+            ['click', 'pointerdown'].forEach(type => tryonLink.addEventListener(type, (event) => event.stopPropagation()));
             square.appendChild(expandedInfo);
         });
     } else {
@@ -1386,7 +1401,7 @@ function createColorSquare(color, isLikedView = false) {
         if (shouldToggle) {
             e.preventDefault();
             e.stopPropagation();
-            const wasLiked = likedColors.some(c => c.id === color.id);
+            const wasLiked = likedColors.some(c => sameColor(c, color));
             showHoldCompleteIcon(square, !wasLiked);
             square.dataset.holdLiked = 'true';
             await toggleLikeColor(color, square, 'grid');
@@ -1426,14 +1441,14 @@ async function toggleLikeColor(color, square = null, source = 'grid') {
     // Handle case where color is just an ID (from camera screen)
     let colorObj = color;
     if (typeof color === 'string') {
-        colorObj = window.allColors.find(c => c.id === color);
+        colorObj = window.allColors.find(c => c.polish_id === color);
         if (!colorObj) {
             console.error('Color not found:', color);
             return;
         }
     }
 
-    const index = likedColors.findIndex(c => c.id === colorObj.id);
+    const index = likedColors.findIndex(c => sameColor(c, colorObj));
     
     if (index === -1) {
         // Require salon selection for likes only. Not in demo mode: likes aren't sent
@@ -1479,7 +1494,7 @@ async function toggleLikeColor(color, square = null, source = 'grid') {
         updateLikedColorsBar();
         
         // Update all squares with this color in main view
-        const allSquares = document.querySelectorAll(`[data-color-id="${colorObj.id}"]`);
+        const allSquares = document.querySelectorAll(`[data-color-id="${CSS.escape(colorKey(colorObj))}"]`);
         allSquares.forEach(sq => {
             sq.classList.add('liked');
             // Ensure heart icon exists
@@ -1523,7 +1538,7 @@ async function toggleLikeColor(color, square = null, source = 'grid') {
         updateLikedColorsBar();
         
         // Update all squares with this color in main view
-        const allSquares = document.querySelectorAll(`[data-color-id="${colorObj.id}"]`);
+        const allSquares = document.querySelectorAll(`[data-color-id="${CSS.escape(colorKey(colorObj))}"]`);
         allSquares.forEach(sq => {
             sq.classList.remove('liked');
             // Remove heart icon from all squares with this color
@@ -1553,6 +1568,7 @@ window.recordColorPick = recordColorPick;
 
 // Update the liked colors bar - show only the latest colors
 function updateLikedColorsBar() {
+    document.dispatchEvent(new Event('phea:likes')); // tryon.js follows the likes
     const slots = document.querySelectorAll('.liked-slot');
     const maxSlots = slots.length;
     
@@ -2189,7 +2205,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     
     // Populate columns with sorted colors (only on index page)
     const isIndexPageForPopulate = !window.location.pathname.includes('camera.html') && !window.location.pathname.includes('settings.html');
-    if (isIndexPageForPopulate && allColors && allColors.length > 0) {
+    if (isIndexPageForPopulate && document.getElementById('main-view') && allColors && allColors.length > 0) {
         // Use refreshMainGrid to ensure salon filtering is applied
         refreshMainGrid();
     }
@@ -2309,13 +2325,21 @@ document.addEventListener('DOMContentLoaded', async () => {
         settings: !!settingsButton
     });
     
-    // Camera button functionality
+    // Camera button functionality: the live try-on
     if (cameraButton) {
         cameraButton.addEventListener('click', () => {
-            window.location.href = 'camera.html';
+            window.location.href = 'tryon.html';
         });
     } else {
         console.warn('Camera button not found in DOM');
+    }
+    
+    // Color picker button (camera screens): match a color from a photo
+    const pickerButton = document.querySelector('[data-action="picker"]');
+    if (pickerButton) {
+        pickerButton.addEventListener('click', () => {
+            window.location.href = 'camera.html';
+        });
     }
     
     // Settings button functionality
@@ -2812,7 +2836,7 @@ document.addEventListener('DOMContentLoaded', async () => {
                 if (shouldToggle) {
                     e.preventDefault();
                     e.stopPropagation();
-                    const wasLiked = likedColors.some(c => c.id === color.id);
+                    const wasLiked = likedColors.some(c => sameColor(c, color));
                     showHoldCompleteIcon(gridItem, !wasLiked);
                     gridItem.dataset.holdLiked = 'true';
                     await toggleLikeColor(color, gridItem, 'liked_view');

@@ -432,8 +432,11 @@
                 <button class="action-button" data-action="search" aria-label="Search" style="display: none;">
                     <span class="material-icons">search</span>
                 </button>
-                <button class="action-button" data-action="camera" aria-label="New photo" title="New photo" onclick="window.location.href='camera.html'">
+                <button class="action-button" data-action="camera" aria-label="Try colors on your nails with the camera" title="Try on">
                     <span class="material-icons">photo_camera</span>
+                </button>
+                <button class="action-button is-current" data-action="picker" aria-label="Match a color from a new photo" title="Color picker" aria-current="page">
+                    <span class="material-icons">colorize</span>
                 </button>
                 <button class="action-button" data-action="settings" aria-label="Account" title="Account">
                     <span class="material-icons">account_circle</span>
@@ -687,7 +690,7 @@
                 const colorDiv = document.createElement('div');
                 colorDiv.className = 'color-item';
                 colorDiv.style.backgroundColor = color.hexcode;
-                colorDiv.dataset.colorId = color.id;
+                colorDiv.dataset.colorId = colorKey(color);
                 colorDiv.dataset.hexcode = color.hexcode;
                 colorDiv.dataset.name = color.name;
                 colorDiv.dataset.brand = color.brand;
@@ -783,7 +786,7 @@
                     if (shouldLike && window.toggleLikeColor) {
                         e.preventDefault();
                         e.stopPropagation();
-                        const wasLiked = (window.likedColors || []).some(c => c.id === color.id);
+                        const wasLiked = (window.likedColors || []).some(c => sameColor(c, color));
                         if (window.showHoldCompleteIcon) {
                             window.showHoldCompleteIcon(colorDiv, !wasLiked);
                         }
@@ -801,12 +804,12 @@
                 colorDiv.addEventListener('pointerleave', () => { clearHold(); holdStart = 0; holdTriggered = false; if (stopOverlay) { stopOverlay(); stopOverlay = null; } });
                 
                 // Add heart icon if liked - use global likedColors variable
-                if (typeof likedColors !== 'undefined' && likedColors && likedColors.find(c => c.id === color.id)) {
+                if (typeof likedColors !== 'undefined' && likedColors && likedColors.find(c => sameColor(c, color))) {
                     const heartIcon = document.createElement('span');
                     heartIcon.className = 'heart-icon';
                     heartIcon.innerHTML = '♥';
                     colorDiv.appendChild(heartIcon);
-                } else if (window.likedColors && window.likedColors.find(c => c.id === color.id)) {
+                } else if (window.likedColors && window.likedColors.find(c => sameColor(c, color))) {
                     const heartIcon = document.createElement('span');
                     heartIcon.className = 'heart-icon';
                     heartIcon.innerHTML = '♥';
