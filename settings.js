@@ -11,6 +11,7 @@
     // ------------------------------------------------
 
     async function getCurrentUser() {
+        if (!ACCOUNTS_ENABLED) return null;
         const { data: { user } } = await supabaseClient.auth.getUser();
         return user;
     }
@@ -96,7 +97,27 @@
     let allSalons = [];
     let currentProfile = null;
 
+    // Demo mode: no profile to load, just this visit's salon and likes
+    function showDemoSettings() {
+        const salon = demoStore.get('salon');
+        const likes = (demoStore.get('likedColors') || []).length;
+        document.title = 'Settings · soPhea Nails';
+        document.querySelector('.settings-title').textContent = 'Settings';
+        document.getElementById('account-salon').textContent = salon?.name || 'Not selected';
+        const salonButton = document.getElementById('salon-location-button');
+        if (salon && salonButton) {
+            salonButton.innerHTML = '<span class="material-icons location-icon">location_on</span><span></span>';
+            salonButton.lastElementChild.textContent = salon.name;
+        }
+        document.getElementById('account-liked-count').textContent = `${likes} ${likes === 1 ? 'color' : 'colors'}`;
+    }
+
     document.addEventListener('DOMContentLoaded', async () => {
+        if (!ACCOUNTS_ENABLED) {
+            showDemoSettings();
+            return;
+        }
+
         async function userHasAnyActions(userId) {
             try {
                 if (!userId) return false;

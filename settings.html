@@ -13,6 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap">
+    <script src="config.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons&display=block">
     <link rel="stylesheet" href="styles.css">
@@ -47,7 +48,7 @@
             <h1 class="settings-title">Your account</h1>
             
             <div class="account-section">
-                <div class="account-info-item">
+                <div class="account-info-item account-only">
                     <div class="account-info-label">
                         <span class="material-icons">person</span>
                         <span>Name</span>
@@ -55,7 +56,7 @@
                     <div class="account-info-value" id="account-name">User Name</div>
                 </div>
                 
-                <div class="account-info-item">
+                <div class="account-info-item account-only">
                     <div class="account-info-label">
                         <span class="material-icons">email</span>
                         <span>Email</span>
@@ -63,7 +64,7 @@
                     <div class="account-info-value" id="account-email">user@example.com</div>
                 </div>
                 
-                <div class="account-info-item">
+                <div class="account-info-item account-only">
                     <div class="account-info-label">
                         <span class="material-icons">phone</span>
                         <span>Phone</span>
@@ -88,7 +89,9 @@
                 </div>
             </div>
             
-            <div class="settings-actions">
+            <p class="demo-note">You're in demo mode. Your likes and salon clear when you close this tab.</p>
+
+            <div class="settings-actions account-only">
                 <button class="settings-action-button" id="edit-profile-button">
                     <span class="material-icons">edit</span>
                     <span>Edit Profile</span>

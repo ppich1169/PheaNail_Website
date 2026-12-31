@@ -14,6 +14,7 @@ const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 // Handle email confirmation link from confirmation email
 // ------------------------------------------------
 async function handleEmailConfirmation() {
+    if (!ACCOUNTS_ENABLED) return;
     const hash = window.location.hash.substring(1);
     const params = new URLSearchParams(hash);
 
@@ -120,6 +121,7 @@ async function signOut() {
  * @returns {Promise<object|null>} The user object or null.
  */
 async function getCurrentUser() {
+    if (!ACCOUNTS_ENABLED) return null; // ignores sessions left over from before the pause
     const { data: { user } } = await supabaseClient.auth.getUser();
     return user;
 }
@@ -519,6 +521,7 @@ function sortColorsByGradient(colors) {
  * Handles changes in authentication state (login/logout).
  */
 async function handleAuthStateChange() {
+    if (!ACCOUNTS_ENABLED) return;
     supabaseClient.auth.onAuthStateChange(async (event, session) => {
         const loginButton = document.getElementById('login-button');
         const authModal = document.getElementById('auth-modal');
@@ -1041,6 +1044,10 @@ function searchColors(searchTerm, colorsToSearch = null) {
 
 // Save liked colors to localStorage
 function saveLikedColors() {
+    if (!ACCOUNTS_ENABLED) {
+        demoStore.set('likedColors', likedColors);
+        return;
+    }
     try {
         localStorage.setItem('likedColors', JSON.stringify(likedColors));
     } catch (error) {
@@ -1407,9 +1414,9 @@ function showToast(message, duration = 3000) {
 
 // Toggle like status of a color
 async function toggleLikeColor(color, square = null, source = 'grid') {
-    // Check if user is logged in
+    // Check if user is logged in (not needed in demo mode)
     const currentUser = await getCurrentUser();
-    if (!currentUser) {
+    if (ACCOUNTS_ENABLED && !currentUser) {
         // User not logged in - show login modal
         const authModal = document.getElementById('auth-modal');
         authModal.classList.add('show');
@@ -1429,8 +1436,9 @@ async function toggleLikeColor(color, square = null, source = 'grid') {
     const index = likedColors.findIndex(c => c.id === colorObj.id);
     
     if (index === -1) {
-        // Require salon selection for likes only
-        if (!selectedSalon) {
+        // Require salon selection for likes only. Not in demo mode: likes aren't sent
+        // to a salon, and the camera page has no salon picker.
+        if (ACCOUNTS_ENABLED && !selectedSalon) {
             showToast('Pick your salon first, then like away.');
             const salonButton = document.getElementById('salon-location-button');
             if (salonButton) salonButton.click();
@@ -1457,10 +1465,10 @@ async function toggleLikeColor(color, square = null, source = 'grid') {
         saveLikedColors(); // Save to localStorage
         
         // Save liked colors to Supabase
-        const { error: profileLikeError } = await updateUserProfile({ liked_colors: likedColors });
+        const { error: profileLikeError } = ACCOUNTS_ENABLED ? await updateUserProfile({ liked_colors: likedColors }) : {};
         if (profileLikeError) {
             console.warn('Failed to persist like to profile:', profileLikeError.message);
-        } else {
+        } else if (ACCOUNTS_ENABLED) {
             console.log(`✓ Liked ${colorObj.name} (${colorObj.brand} ${colorObj.id}) - saved to profile`);
         }
 
@@ -1501,10 +1509,10 @@ async function toggleLikeColor(color, square = null, source = 'grid') {
         saveLikedColors(); // Save to localStorage
         
         // Save liked colors to Supabase
-        const { error: profileUnlikeError } = await updateUserProfile({ liked_colors: likedColors });
+        const { error: profileUnlikeError } = ACCOUNTS_ENABLED ? await updateUserProfile({ liked_colors: likedColors }) : {};
         if (profileUnlikeError) {
             console.warn('Failed to persist unlike to profile:', profileUnlikeError.message);
-        } else {
+        } else if (ACCOUNTS_ENABLED) {
             console.log(`✓ Unliked ${colorObj.name} (${colorObj.brand} ${colorObj.id}) - removed from profile`);
         }
 
@@ -2158,6 +2166,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     } else {
         // No user logged in - start with empty liked colors
         likedColors = [];
+
+        // Demo mode: pick up this visit's likes and salon from the previous page
+        if (!ACCOUNTS_ENABLED) {
+            likedColors = demoStore.get('likedColors') || [];
+            window.likedColors = likedColors;
+            selectedSalon = demoStore.get('salon');
+            updateHeaderSalonDisplay();
+        }
         
         // Clear the liked colors bar display (only on index page)
         const isIndexPageCheck = !window.location.pathname.includes('camera.html') && !window.location.pathname.includes('settings.html');
@@ -2166,7 +2182,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         
         // Show login button if not logged in (on all pages)
-        if (loginButton) {
+        if (loginButton && ACCOUNTS_ENABLED) {
             loginButton.style.display = 'flex';
         }
     }
@@ -2304,6 +2320,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     
     // Settings button functionality
     if (settingsButton) {
+        if (!ACCOUNTS_ENABLED) {
+            settingsButton.title = 'Settings';
+            settingsButton.setAttribute('aria-label', 'Settings');
+            const settingsIcon = settingsButton.querySelector('.material-icons');
+            if (settingsIcon) settingsIcon.textContent = 'settings';
+        }
         settingsButton.addEventListener('click', () => {
             window.location.href = 'settings.html';
         });
@@ -3342,6 +3364,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
     
     async function saveSalonToProfile(salon) {
+        if (!ACCOUNTS_ENABLED) {
+            demoStore.set('salon', salon);
+            return;
+        }
         const user = await getCurrentUser();
         if (user) {
             const { error } = await supabaseClient
