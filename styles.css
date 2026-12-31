@@ -1534,6 +1534,16 @@ input, textarea {
     overflow-wrap: anywhere;
 }
 
+.demo-note {
+    display: none;
+    font-size: 0.95rem;
+}
+
+/* Accounts paused (ACCOUNTS_ENABLED = false in config.js) */
+.accounts-off #login-button,
+.accounts-off .account-only { display: none !important; }
+.accounts-off .demo-note { display: block; }
+
 .settings-actions {
     display: flex;
     flex-direction: column;

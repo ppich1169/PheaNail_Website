@@ -12,6 +12,7 @@ A static site (plain HTML, CSS and JavaScript, no build step) hosted on GitHub P
 | `camera.html` | Photo color match |
 | `settings.html` | Account page |
 | `forgot-password.html`, `reset-password.html` | Password reset flow |
+| `config.js` | Site switches. `ACCOUNTS_ENABLED` is `false`: demo mode, no login. Set it to `true` to bring accounts back |
 | `styles.css` | Shared, mobile-first styles (design tokens at the top) |
 | `script.js` | App logic shared by the pages |
 | `colors.json` | Exported color catalog the site loads |
