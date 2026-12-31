@@ -1,7 +1,8 @@
 // Live camera try-on (tryon.html): camera, hand tracking and the color/design/shape wheel.
 // Runs entirely on the phone. script.js supplies sign-in, likes and the chosen salon.
-import { locateNails, measureFinger, backgroundColors, paintNail, paintNailAt, DESIGNS, SHAPES } from './nails.js';
+import { locateNails, followFinger, fitNail, measureFinger, backgroundColors, paintNail, paintNailAt, DESIGNS, SHAPES } from './nails.js';
 import { createPainter, readScene, readNail, readDirection, readSharpness } from './polish.js';
+import { loadNailModel, nailsInMap } from './nail-model.js';
 
 const VENDOR = new URL('vendor/mediapipe', import.meta.url).href;
 const STEP = 64; // width of one item on the wheel
@@ -175,6 +176,23 @@ let tracker = null, trackerLoading = null, trackerMode = 'VIDEO', lastStamp = 0;
 let scene = null, frames = 0; // the room's light, and how sharp the camera is
 const memory = new Map(); // hand -> what each finger's nail looked like in the last pictures
 
+// The nail network loads after the camera is running, because the try-on works without it.
+let nailModel = null, modelLoading = null, modelNote = 'not loaded', lastLook = 0, lookTime = 0, lookedAt = '';
+function startNailModel() {
+    modelLoading ||= (async () => {
+        const [vision, files, response] = await Promise.all([
+            import(`${VENDOR}/vision_bundle.mjs`),
+            import(`${VENDOR}/vision_bundle.mjs`).then((v) => v.FilesetResolver.forVisionTasks(VENDOR)), fetch('vendor/nail-model/nail.pack')
+        ]);
+        if (!response.ok) throw new Error(`nail model: ${response.status}`);
+        modelNote = 'starting';
+        nailModel = await loadNailModel(vision, files, await response.arrayBuffer());
+        modelNote = 'on';
+        if (still) usePhoto(still.file);
+    })().catch((error) => { modelNote = 'off'; console.warn('Nail shapes without the network:', error?.message || error); });
+    return modelLoading;
+}
+
 function loadTracker(onProgress = () => {}) {
     trackerLoading ||= (async () => {
         const [{ HandLandmarker, FilesetResolver }, model] = await Promise.all([
@@ -221,7 +239,7 @@ function smooth(state, value, dt, size) {
 }
 
 // Reads the picture in `small` and returns the nails in it, in `small`'s pixels.
-function findNails(moving, time) {
+function findNails(moving, time, source, scale) {
     const w = small.width, h = small.height;
     const found = moving ? tracker.detectForVideo(small, time) : tracker.detect(small);
     const image = smallCtx.getImageData(0, 0, w, h);
@@ -240,20 +258,64 @@ function findNails(moving, time) {
         const dt = Math.max(0.008, (time - m.time) / 1000);
         m.time = time; m.wrist = wrist;
         const points = marks.map((p) => ({ x: p.x * w, y: p.y * h, z: p.z * w }));
-        const behind = backgroundColors(points, image), mine = [];
-        locateNails(points, hand === 'Left').forEach((nail, i) => {
+        const behind = backgroundColors(points, image), mine = [], guesses = locateNails(points, hand === 'Left');
+        guesses.forEach((nail, i) => {
             const f = m.fingers[i];
-            if (nail.show > 0.05 && i > 0) { // the thumb's nail sits to one side of its outline
-                // Outlines are not clear in every picture, so remember them as shares of the nail's size.
-                const real = measureFinger(nail, image, behind), k = f.ready ? 0.4 : 1;
-                const keep = (name, value) => { if (value !== null) f[name] = f[name] === undefined ? value : f[name] + k * (value - f[name]); };
-                keep('shift', real.shift === null ? null : real.shift / nail.w);
-                keep('w', real.w === null ? null : real.w / nail.w);
-                keep('l', real.l === null ? null : real.l / nail.l);
-                f.ready = true;
-                const shift = (real.shift === null ? f.shift ?? 0 : real.shift / nail.w) * nail.w;
-                nail.x += -nail.dy * shift; nail.y += nail.dx * shift;
+            if (nail.show > 0.05) {
+                // How far off the first guess was is remembered as shares of the nail's size,
+                // because a finger is not clear in every picture.
+                const seen = followFinger(nail, image, points), k = f.ready ? 0.4 : 1, first = { ...nail };
+                const keep = (name, value) => { f[name] = f[name] === undefined ? value : f[name] + k * (value - f[name]); };
+                if (seen) {
+                    const fit = fitNail(nail, seen, i), ox = fit.x - nail.x, oy = fit.y - nail.y;
+                    keep('shift', (-nail.dy * ox + nail.dx * oy) / nail.w);
+                    keep('slide', (nail.dx * ox + nail.dy * oy) / nail.w);
+                    keep('w', fit.w / nail.w); keep('l', fit.l / nail.l);
+                    Object.assign(nail, { x: fit.x, y: fit.y, dx: fit.dx, dy: fit.dy });
+                    f.ready = true; f.missed = 0;
+                } else {
+                    const real = i > 0 ? measureFinger(nail, image, behind) : { shift: null, w: null, l: null };
+                    if (real.w !== null) keep('w', real.w / nail.w);
+                    if (real.l !== null) keep('l', real.l / nail.l);
+                    f.missed = (f.missed ?? 0) + 1;
+                    // the last clear look, for a moment, then only what this picture shows
+                    const old = f.missed < 12, side = real.shift ?? (old ? (f.shift ?? 0) * nail.w : 0), up = old ? (f.slide ?? 0) * nail.w : 0;
+                    nail.x += -first.dy * side + first.dx * up; nail.y += first.dx * side + first.dy * up;
+                }
+                nail.followed = !!seen;
                 nail.w *= f.w ?? 1; nail.l *= f.l ?? 1;
+            }
+        });
+        // The network is slower than a camera picture, so it looks a few times a second. In between, its
+        // answer moves along with the finger, as shares of the nail's size.
+        const turn = found.landmarks.length < 2 || key !== lookedAt;
+        if (nailModel && !debug?.guess && guesses.some((n) => n.show > 0.05) && (!moving || (turn && time - lastLook > Math.max(120, lookTime * 4)))) {
+            const start = performance.now();
+            let map = null;
+            try { map = nailModel.look(source, points, scale); } catch (error) { nailModel = null; modelNote = 'failed'; console.warn(error); }
+            lookTime += (lookTime ? 0.3 : 1) * (performance.now() - start - lookTime);
+            lastLook = time; lookedAt = key;
+            if (map) nailsInMap(guesses, map).forEach((real, i) => {
+                const nail = guesses[i], f = m.fingers[i];
+                if (!real) return;
+                const ox = real.x + real.dx * real.l / 2 - nail.x - nail.dx * nail.l / 2, oy = real.y + real.dy * real.l / 2 - nail.y - nail.dy * nail.l / 2;
+                const now = { across: (-nail.dy * ox + nail.dx * oy) / nail.w, along: (nail.dx * ox + nail.dy * oy) / nail.w, w: real.w / nail.w, l: real.l / nail.l, turn: nail.dx * real.dy - nail.dy * real.dx };
+                const old = f.real && time - f.real.time < 1000 ? f.real : null;
+                for (const name in now) if (old) now[name] = old[name] + 0.5 * (now[name] - old[name]);
+                f.real = { ...now, time };
+            });
+        }
+        guesses.forEach((nail, i) => {
+            const f = m.fingers[i], real = f.real, trust = real && !debug?.guess ? Math.min(1, Math.max(0, 2 - (time - real.time) / Math.max(1000, lookTime * 5))) : 0;
+            nail.traced = trust > 0;
+            if (trust) {
+                const { dx, dy } = nail, w = nail.w, side = real.across * w * trust, up = real.along * w * trust + (nail.l * (1 - (1 + (real.l - 1) * trust))) / 2;
+                const mx = nail.x - dy * side + dx * up, my = nail.y + dx * side + dy * up;
+                const size = Math.hypot(1, real.turn * trust);
+                nail.w *= 1 + (real.w - 1) * trust; nail.l *= 1 + (real.l - 1) * trust;
+                nail.dx = (dx - dy * real.turn * trust) / size; nail.dy = (dy + dx * real.turn * trust) / size;
+                // turn about the nail's middle, not its cuticle
+                nail.x = mx + (dx - nail.dx) * nail.l / 2; nail.y = my + (dy - nail.dy) * nail.l / 2;
             }
             for (const name of ['x', 'y', 'w', 'l']) nail[name] = smooth(f.filters[name] ??= {}, nail[name], dt, nail.size);
             for (const name of ['dx', 'dy', 'show']) nail[name] = smooth(f.filters[name] ??= {}, nail[name], dt, 1);
@@ -325,11 +387,11 @@ function frame() {
     const now = Math.max(performance.now(), lastStamp + 1);
     lastStamp = now;
     let nails = [];
-    try { nails = findNails(true, now); } catch (error) { failed(error); return; }
+    try { nails = findNails(true, now, video, view.width / small.width); } catch (error) { failed(error); return; }
     const measured = performance.now(), scale = view.width / small.width;
     if (nails.length) checkSharpness(video, nails, scale);
     paint(nails, scale);
-    debug?.report({ nails, scene, start: now, measured, taking, video, painter });
+    debug?.report({ nails, scene, start: now, measured, taking, model: modelNote, lookTime, video, painter });
     if (nails.some((n) => n.show > 0.3)) { lastSeen = now; shown ||= now;
         tip(now - shown < 5000 ? 'Tap the camera to take a photo' : '');
     }
@@ -404,6 +466,7 @@ async function startCamera() {
     $('shutter').setAttribute('aria-label', 'Take photo');
     running = true;
     requestAnimationFrame(frame);
+    startNailModel();
 }
 
 /* ---------- A photo in place of the camera ---------- */
@@ -426,15 +489,15 @@ async function usePhoto(file) {
         const k = Math.min(1, 1600 / Math.max(image.naturalWidth, image.naturalHeight));
         fitCanvases(Math.round(image.naturalWidth * k), Math.round(image.naturalHeight * k));
         smallCtx.drawImage(image, 0, 0, small.width, small.height);
-        const keep = nailSize;
-        nailSize = 1; // the slider is applied when painting, so it can still be moved
-        const nails = findNails(false, performance.now());
-        nailSize = keep;
         // the picture at the size it is shown, which is also what the graphics chip can take
         const picture = document.createElement('canvas');
         picture.width = view.width; picture.height = view.height;
         picture.getContext('2d').drawImage(image, 0, 0, view.width, view.height);
-        still = { image: picture, nails };
+        const keep = nailSize;
+        nailSize = 1; // the slider is applied when painting, so it can still be moved
+        const nails = findNails(false, performance.now(), picture, view.width / small.width);
+        nailSize = keep;
+        still = { image: picture, nails, file };
         checkSharpness(picture, nails, view.width / small.width);
         still.scene = scene;
     } catch (error) { failed(error); return; } finally { URL.revokeObjectURL(url); }
@@ -447,6 +510,7 @@ async function usePhoto(file) {
     tip(still.nails.some((n) => n.show > 0.3) ? '' : 'No nails found. Try a photo of the back of your hand');
     $('shutter').setAttribute('aria-label', 'Take photo');
     paintStill();
+    startNailModel();
 }
 
 function paintStill() {
@@ -503,7 +567,8 @@ const debug = new URLSearchParams(location.search).has('debug') ? (await import(
         else if (!on && view.lit) { const lit = view.lit; lit.className = view.className; view.remove(); lit.hidden = false; view = lit; painter = lit.painter; }
         if (still) { fitCanvases(still.image.width, still.image.height); paintStill(); }
     },
-    repaint: () => still && paintStill()
+    repaint: () => still && paintStill(),
+    refind: () => still && usePhoto(still.file)
 }) : null;
 
 /* ---------- Wiring ---------- */

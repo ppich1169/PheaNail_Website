@@ -13,6 +13,7 @@ A static site (plain HTML, CSS and JavaScript, no build step) hosted on GitHub P
 | `tryon.html`, `tryon.js`, `tryon.css` | Live camera try-on (the camera button): colors, designs and shapes on your own nails |
 | `nails.js` | Finds nails from hand landmarks and paints them (used by the try-on) |
 | `polish.js` | Lights the polish from the camera picture, on the graphics chip (WebGL) |
+| `nail-model.js`, `vendor/nail-model/` | Small nail-finding network for the try-on: what it is, where it comes from and its license |
 | `tryon-debug.js` | Debug view for the try-on: open `tryon.html?debug=1` for frame rate, light and shape readings, and old/new paint |
 | `vendor/mediapipe/` | Google's MediaPipe hand tracker 1.5.0 (Apache 2.0) and its model, served from the site so photos never leave the phone |
 | `settings.html` | Account page |
@@ -34,3 +35,7 @@ Then open http://localhost:8080.
 ## Deploying
 
 Every push to `main` is published by GitHub Pages (Settings → Pages → "Deploy from a branch", `main` / root). There is no custom domain: the site lives at https://ppich1169.github.io/PheaNail_Website/. To add one later, set it under Settings → Pages and update the addresses in the HTML files, `404.html`, `robots.txt` and `sitemap.xml`.
+
+## License
+
+The code is under the GNU Affero General Public License v3.0 (see `LICENSE`), because the try-on uses a YOLOv8 nail model that carries it. Brand names, polish names and product pictures belong to their owners and aren't covered.

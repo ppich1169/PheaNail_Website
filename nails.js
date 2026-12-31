@@ -52,7 +52,7 @@ export function locateNails(points, isLeft) {
             dx, dy,
             w: size * f.wid * clamp(Math.hypot(flat[0], flat[1]), 0.6, 1),
             l: length * f.len,
-            size, facing,
+            size, facing, tip, joint, before: points[f.tip - 2],
             show: clamp((facing - 0.12) / 0.2, 0, 1) * clamp((seen / (real || 1) - 0.3) / 0.2, 0, 1)
         };
     });
@@ -118,6 +118,103 @@ export function measureFinger(nail, image, behind) {
         if (c > end) { end = c; l = t; }
     }
     return { shift, w, l };
+}
+
+// Follows the finger from its last joint out to its end, row by row, by color: this finger's own
+// skin against what is around it. Because it starts on the finger and never jumps, it can't end up
+// on the keyboard next to it. Returns null when skin and background look too much alike.
+export function followFinger(nail, image, points) {
+    const { data, width, height } = image;
+    // color as [brightness, two shares of color], so shadows on the finger count less than a change of color
+    const look = (x, y) => {
+        const xi = Math.round(x), yi = Math.round(y);
+        if (xi < 0 || yi < 0 || xi >= width || yi >= height) return null;
+        const p = (yi * width + xi) * 4, r = data[p], g = data[p + 1], b = data[p + 2], v = r * 0.3 + g * 0.59 + b * 0.11;
+        return [v * 0.5, (110 * (r - g)) / (v + 25), (110 * (g - b)) / (v + 25)];
+    };
+    const { joint, tip, before } = nail, dx = nail.dx, dy = nail.dy, nx = -dy, ny = dx;
+    const wide = nail.w / NAIL_TO_FINGER, long = (tip.x - joint.x) * dx + (tip.y - joint.y) * dy;
+    if (long < wide * 0.5) return null;
+    const skin = [], around = [];
+    for (const t of [0.15, 0.35, 0.55, 0.75, 0.95]) for (const u of [-0.22, 0.22]) {
+        const c = look(before.x + (joint.x - before.x) * t + nx * u * wide, before.y + (joint.y - before.y) * t + ny * u * wide);
+        if (c) skin.push(c);
+    }
+    // around the fingertip, but not on another finger
+    const bones = [];
+    for (let i = 1; i < 21; i++) { const a = points[i], b = points[i % 4 === 1 ? 0 : i - 1]; bones.push([a, b]); }
+    const onHand = (x, y) => bones.some(([a, b]) => {
+        const lx = b.x - a.x, ly = b.y - a.y, k = clamp(((x - a.x) * lx + (y - a.y) * ly) / (lx * lx + ly * ly || 1), 0, 1);
+        return Math.hypot(x - a.x - lx * k, y - a.y - ly * k) < wide * 0.85;
+    });
+    for (let t = 0.1; t < 2.3; t += 0.22) for (const u of [-1.7, -1.35, -1, 1, 1.35, 1.7, -0.5, 0, 0.5]) {
+        if (Math.abs(u) < 1 && t * long < long + wide * 0.8) continue;
+        const x = joint.x + dx * long * t + nx * u * wide, y = joint.y + dy * long * t + ny * u * wide;
+        if (onHand(x, y)) continue;
+        const c = look(x, y);
+        if (c) around.push(c);
+    }
+    const near = (c, list) => { let best = 1e9; for (const o of list) { const d = Math.abs(c[0] - o[0]) + Math.abs(c[1] - o[1]) + Math.abs(c[2] - o[2]); if (d < best) best = d; } return best; };
+    // a landmark that is off can put these samples on the finger itself
+    const behind = around.filter((c) => near(c, skin) > 14);
+    if (skin.length < 6 || behind.length < 6 || behind.length < around.length * 0.4) return null;
+
+    const cell = Math.max(1, wide / 24), half = Math.ceil((wide * 1.25) / cell), n = half * 2 + 1, rowStep = Math.max(1.5, wide / 14);
+    const rows = [], last = long + wide * 0.75;
+    let middle = 0, slack = 0.6, gone = 0, end = null;
+    const sum = new Float32Array(n + 1);
+    const bx = joint.x - before.x, by = joint.y - before.y, below = Math.min(Math.hypot(bx, by) * 0.6, wide * 1.2);
+    for (let t = -below; t < last; t += rowStep) {
+        // before the joint, rows sit on the bone leading to it
+        const k = t < 0 ? t / (Math.hypot(bx, by) || 1) : 0, ox = t < 0 ? joint.x + bx * k : joint.x + dx * t, oy = t < 0 ? joint.y + by * k : joint.y + dy * t;
+        for (let i = 0; i < n; i++) {
+            const u = (i - half) * cell, c = look(ox + nx * u, oy + ny * u);
+            sum[i + 1] = sum[i] + (c ? clamp((near(c, behind) - near(c, skin)) / 14, -1, 1) : -1);
+        }
+        const total = (a, b) => sum[clamp(b, 0, n)] - sum[clamp(a, 0, n)];
+        let best = -1e9, from = 0, to = 0;
+        const rim = Math.round((wide * 0.2) / cell);
+        for (let size = Math.round((wide * 0.7) / cell); size <= (wide * 1.35) / cell; size++) {
+            const c0 = middle / cell + half;
+            for (let a = Math.max(0, Math.round(c0 - size / 2 - (wide * slack) / cell)); a <= c0 - size / 2 + (wide * slack) / cell && a + size <= n; a++) {
+                const score = total(a, a + size) - 1.3 * (total(a - rim, a) + total(a + size, a + size + rim)) - Math.abs(size * cell / wide - 1) * 3;
+                if (score > best) { best = score; from = a; to = a + size; }
+            }
+        }
+        const core = Math.round((wide * 0.14) / cell), c1 = Math.round(middle / cell) + half;
+        const solid = total(c1 - core, c1 + core + 1) / (2 * core + 1);
+        if (solid < 0) { if (++gone * rowStep >= wide * 0.14 && t > long * 0.7) { end = t - gone * rowStep; break; } continue; }
+        gone = 0; slack = Math.max(0.14, slack - 0.15);
+        const fill = total(from, to) / (to - from), m = ((from + to) / 2 - half) * cell;
+        if (t < long + wide * 0.05) middle += 0.6 * (m - middle);
+        if (t > 0) rows.push({ t, m, w: (to - from) * cell, fill, edge: -(total(from - rim, from) + total(to, to + rim)) / (2 * rim) });
+    }
+    const stop = (end ?? long + wide * 0.3) - wide * 0.4, good = rows.filter((q) => q.t < stop && q.fill > 0.35 && q.edge > 0.15);
+    if (good.length < 4 || good.length < rows.filter((q) => q.t < stop).length * 0.55) return null;
+    // straight line through the middles
+    const mt = good.reduce((v, q) => v + q.t, 0) / good.length, mm = good.reduce((v, q) => v + q.m, 0) / good.length;
+    let st = 0, sm = 0;
+    for (const q of good) { st += (q.t - mt) ** 2; sm += (q.t - mt) * (q.m - mm); }
+    const lean = clamp(sm / (st + wide * wide * 0.15), -0.25, 0.25);
+    const top = good.slice(-Math.max(3, good.length >> 1)).map((q) => q.w).sort((a, b) => a - b);
+    return { at: (t) => mm + lean * (t - mt), lean, finger: top[top.length >> 1], end, long, wide };
+}
+
+// Moves a located nail onto the finger that is really in the picture. Changes only what was clearly seen.
+export function fitNail(nail, seen, i) {
+    const { joint, dx, dy } = nail, nx = -dy, ny = dx;
+    let t = (nail.x - joint.x) * dx + (nail.y - joint.y) * dy;
+    const fit = { l: nail.l, w: nail.w };
+    if (seen.end !== null && i > 0) {
+        const end = seen.end + seen.wide * 0.05;
+        fit.l = clamp(end - t, nail.l * 0.88, nail.l * 1.15); t = end - fit.l;
+    }
+    if (i > 0) fit.w = clamp(seen.finger * 0.78, nail.w * 0.75, nail.w * 1.25);
+    // The thumb's nail sits to one side of its outline, so its middle is moved only when it is far off.
+    const middle = seen.at(t), m = i > 0 ? middle : middle - clamp(middle, -seen.wide * 0.25, seen.wide * 0.25), k = Math.hypot(1, seen.lean);
+    fit.x = joint.x + dx * t + nx * m; fit.y = joint.y + dy * t + ny * m;
+    fit.dx = (dx + nx * seen.lean) / k; fit.dy = (dy + ny * seen.lean) / k;
+    return fit;
 }
 
 /* ---------- Looks ---------- */
