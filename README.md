@@ -12,6 +12,8 @@ A static site (plain HTML, CSS and JavaScript, no build step) hosted on GitHub P
 | `camera.html` | Photo color match (the color picker button on the camera screens) |
 | `tryon.html`, `tryon.js`, `tryon.css` | Live camera try-on (the camera button): colors, designs and shapes on your own nails |
 | `nails.js` | Finds nails from hand landmarks and paints them (used by the try-on) |
+| `polish.js` | Lights the polish from the camera picture, on the graphics chip (WebGL) |
+| `tryon-debug.js` | Debug view for the try-on: open `tryon.html?debug=1` for frame rate, light and shape readings, and old/new paint |
 | `vendor/mediapipe/` | Google's MediaPipe hand tracker 1.5.0 (Apache 2.0) and its model, served from the site so photos never leave the phone |
 | `settings.html` | Account page |
 | `forgot-password.html`, `reset-password.html` | Password reset flow |

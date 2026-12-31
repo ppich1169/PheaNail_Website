@@ -1,13 +1,17 @@
 // Live camera try-on (tryon.html): camera, hand tracking and the color/design/shape wheel.
 // Runs entirely on the phone. script.js supplies sign-in, likes and the chosen salon.
-import { locateNails, measureFinger, skinColor, backgroundColors, paintNail, paintNailAt, DESIGNS, SHAPES } from './nails.js';
+import { locateNails, measureFinger, backgroundColors, paintNail, paintNailAt, DESIGNS, SHAPES } from './nails.js';
+import { createPainter, readScene, readNail, readDirection, readSharpness } from './polish.js';
 
 const VENDOR = new URL('vendor/mediapipe', import.meta.url).href;
 const STEP = 64; // width of one item on the wheel
 const SMALL = 480; // the picture is analysed at this size
 const $ = (id) => document.getElementById(id);
-const video = $('video'), view = $('view'), track = $('track'), rail = $('rail');
-const ctx = view.getContext('2d');
+const video = $('video'), track = $('track'), rail = $('rail');
+// Polish lit by the picture when the browser can (WebGL), drawn flat when it can't.
+let view = $('view'), painter = null, ctx = null;
+try { painter = createPainter(view); } catch (error) { console.warn('Painting flat:', error?.message || error); }
+if (!painter) { view.replaceWith(view = view.cloneNode()); ctx = view.getContext('2d'); }
 const small = document.createElement('canvas');
 const smallCtx = small.getContext('2d', { willReadFrequently: true });
 
@@ -64,7 +68,7 @@ function textureFor(c) {
     return image.complete && image.naturalWidth ? image : null;
 }
 
-const lookFor = (c, d, s) => ({ color: c.hexcode, glitter: c.glitter === true, texture: textureFor(c), design: d.id, shape: s.id });
+const lookFor = (c, d, s) => ({ color: c.hexcode, glitter: c.glitter === true, texture: textureFor(c), design: d.id, shape: s.id, name: c.polish_id, reach: s.reach });
 
 function buildList() {
     const brands = shared.salon()?.brands;
@@ -168,6 +172,7 @@ function refreshList() {
 
 /* ---------- Finding and following nails ---------- */
 let tracker = null, trackerLoading = null, trackerMode = 'VIDEO', lastStamp = 0;
+let scene = null, frames = 0; // the room's light, and how sharp the camera is
 const memory = new Map(); // hand -> what each finger's nail looked like in the last pictures
 
 function loadTracker(onProgress = () => {}) {
@@ -219,8 +224,8 @@ function smooth(state, value, dt, size) {
 function findNails(moving, time) {
     const w = small.width, h = small.height;
     const found = moving ? tracker.detectForVideo(small, time) : tracker.detect(small);
-    if (!found.landmarks.length) { memory.clear(); return []; }
     const image = smallCtx.getImageData(0, 0, w, h);
+    if (!found.landmarks.length) { memory.clear(); scene = readScene(image, [], moving ? scene : null); return []; }
     const seen = new Set(), nails = [];
     found.landmarks.forEach((marks, n) => {
         const hand = found.handedness[n][0].categoryName, key = seen.has(hand) ? `${hand}2` : hand;
@@ -235,8 +240,7 @@ function findNails(moving, time) {
         const dt = Math.max(0.008, (time - m.time) / 1000);
         m.time = time; m.wrist = wrist;
         const points = marks.map((p) => ({ x: p.x * w, y: p.y * h, z: p.z * w }));
-        const behind = backgroundColors(points, image), skin = skinColor(points, image), bright = skin[0] * 0.3 + skin[1] * 0.59 + skin[2] * 0.11;
-        m.light = (m.light ?? bright) + 0.1 * (bright - (m.light ?? bright));
+        const behind = backgroundColors(points, image), mine = [];
         locateNails(points, hand === 'Left').forEach((nail, i) => {
             const f = m.fingers[i];
             if (nail.show > 0.05 && i > 0) { // the thumb's nail sits to one side of its outline
@@ -254,20 +258,40 @@ function findNails(moving, time) {
             for (const name of ['x', 'y', 'w', 'l']) nail[name] = smooth(f.filters[name] ??= {}, nail[name], dt, nail.size);
             for (const name of ['dx', 'dy', 'show']) nail[name] = smooth(f.filters[name] ??= {}, nail[name], dt, 1);
             nail.w *= nailSize; nail.l *= nailSize;
-            nail.light = Math.min(1, Math.max(0.55, 0.55 + m.light / 220));
-            nails.push(nail);
+            nail.speed = Math.hypot(f.filters.x.d, f.filters.y.d);
+            const light = nail.show > 0.02 ? readNail(nail, image) : null;
+            if (light) f.light = f.light ? Object.fromEntries(Object.keys(light).map((name) => [name, f.light[name] + 0.25 * (light[name] - f.light[name])])) : light;
+            nail.light = f.light;
+            mine.push(nail);
         });
+        m.from = readDirection(mine, m.from);
+        for (const nail of mine) { nail.from = m.from; nails.push(nail); }
     });
     for (const key of memory.keys()) if (!seen.has(key)) memory.delete(key);
+    scene = { ...readScene(image, nails, moving ? scene : null), edge: moving ? scene?.edge : undefined };
     return nails;
 }
 
-function paintNails(nails, scale) {
-    if (!color) return;
-    const look = lookFor(color, design, shape);
+// Checks now and then how sharp the picture is, so the polish can have the same edges.
+function checkSharpness(source, nails, scale) {
+    const nail = nails.find((n) => n.show > 0.6);
+    if (!nail || (scene.edge && frames++ % 15)) return;
+    const edge = readSharpness(source, nail, scale);
+    if (edge) scene.edge = scene.edge ? scene.edge + 0.3 * (edge - scene.edge) : edge;
+}
+
+// Takes the picture that the polish goes on.
+function takePicture(source) {
+    if (painter) painter.load(source); else ctx.drawImage(source, 0, 0, view.width, view.height);
+}
+
+function paint(nails, scale) {
+    const look = color && lookFor(color, design, shape);
+    if (painter) { painter.draw(nails, look, scene, scale, debug?.view); return; }
+    if (!look) return;
     ctx.save();
     ctx.scale(scale, scale);
-    for (const nail of nails) paintNailAt(ctx, look, nail, nail.light);
+    for (const nail of nails) paintNailAt(ctx, look, nail, scene.exposure);
     ctx.restore();
 }
 
@@ -293,14 +317,19 @@ function frame() {
     if (video.readyState < 2 || !video.videoWidth || video.currentTime === lastFrame) return;
     lastFrame = video.currentTime;
     fitCanvases(video.videoWidth, video.videoHeight);
-    // The polish goes on the same frame it was measured from, so it never trails behind the hand.
-    ctx.drawImage(video, 0, 0, view.width, view.height);
+    // The polish goes on the same picture it was measured from, so it never trails behind the hand.
+    const began = performance.now();
+    takePicture(video);
+    const taking = performance.now() - began;
     smallCtx.drawImage(video, 0, 0, small.width, small.height);
     const now = Math.max(performance.now(), lastStamp + 1);
     lastStamp = now;
     let nails = [];
     try { nails = findNails(true, now); } catch (error) { failed(error); return; }
-    paintNails(nails, view.width / small.width);
+    const measured = performance.now(), scale = view.width / small.width;
+    if (nails.length) checkSharpness(video, nails, scale);
+    paint(nails, scale);
+    debug?.report({ nails, scene, start: now, measured, taking, video, painter });
     if (nails.some((n) => n.show > 0.3)) { lastSeen = now; shown ||= now;
         tip(now - shown < 5000 ? 'Tap the camera to take a photo' : '');
     }
@@ -401,7 +430,13 @@ async function usePhoto(file) {
         nailSize = 1; // the slider is applied when painting, so it can still be moved
         const nails = findNails(false, performance.now());
         nailSize = keep;
-        still = { image, nails };
+        // the picture at the size it is shown, which is also what the graphics chip can take
+        const picture = document.createElement('canvas');
+        picture.width = view.width; picture.height = view.height;
+        picture.getContext('2d').drawImage(image, 0, 0, view.width, view.height);
+        still = { image: picture, nails };
+        checkSharpness(picture, nails, view.width / small.width);
+        still.scene = scene;
     } catch (error) { failed(error); return; } finally { URL.revokeObjectURL(url); }
     view.classList.add('is-still');
     view.classList.remove('is-mirrored');
@@ -415,8 +450,9 @@ async function usePhoto(file) {
 }
 
 function paintStill() {
-    ctx.drawImage(still.image, 0, 0, view.width, view.height);
-    paintNails(still.nails.map((n) => ({ ...n, w: n.w * nailSize, l: n.l * nailSize })), view.width / small.width);
+    scene = still.scene;
+    takePicture(still.image);
+    paint(still.nails.map((n) => ({ ...n, w: n.w * nailSize, l: n.l * nailSize })), view.width / small.width);
 }
 
 /* ---------- Taking and saving the picture ---------- */
@@ -424,6 +460,7 @@ let picture = null;
 
 function takePhoto() {
     if (!running && !still) return;
+    painter?.redraw(); // the graphics chip only keeps its picture until the end of this step
     const out = document.createElement('canvas'), x = out.getContext('2d');
     // save what is on screen: the live picture is cropped to fill the space above the controls
     const box = view.getBoundingClientRect(), k = still ? 0 : Math.max(box.width / view.width, box.height / view.height);
@@ -458,6 +495,16 @@ function closeResult() {
     URL.revokeObjectURL($('result-image').src);
     $('result-image').removeAttribute('src');
 }
+
+/* ---------- Debug view: tryon.html?debug=1 ---------- */
+const debug = new URLSearchParams(location.search).has('debug') ? (await import('./tryon-debug.js')).start({
+    old: (on) => { // the flat painting, to compare looks and speed
+        if (on && painter) { view.painter = painter; painter = null; view.hidden = true; const flat = view.cloneNode(); flat.hidden = false; flat.lit = view; view.after(flat); view = flat; ctx = view.getContext('2d'); }
+        else if (!on && view.lit) { const lit = view.lit; lit.className = view.className; view.remove(); lit.hidden = false; view = lit; painter = lit.painter; }
+        if (still) { fitCanvases(still.image.width, still.image.height); paintStill(); }
+    },
+    repaint: () => still && paintStill()
+}) : null;
 
 /* ---------- Wiring ---------- */
 $('start-camera').onclick = startCamera;
