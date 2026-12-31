@@ -69,6 +69,6 @@
 
 /* debug view, only with ?debug=1 */
 .tryon-debug { position: absolute; z-index: 3; left: 10px; top: calc(66px + var(--safe-top)); padding: 8px 10px; border-radius: 12px; background: rgba(34, 25, 28, 0.8); color: #fff; font: 500 12px/1.45 ui-monospace, Menlo, monospace; white-space: pre; }
-.tryon-debug div { display: flex; gap: 6px; margin-top: 6px; }
+.tryon-debug div { display: flex; flex-wrap: wrap; max-width: 260px; gap: 6px; margin-top: 6px; }
 .tryon-debug button { min-height: 44px; padding: 0 10px; border: 0; border-radius: 10px; background: #fff; color: var(--ink); font: 600 13px var(--font); }
 .tryon-debug div[hidden] { display: none; }
