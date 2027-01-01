@@ -13,9 +13,10 @@ A static site (plain HTML, CSS and JavaScript, no build step) hosted on GitHub P
 | `tryon.html`, `tryon.js`, `tryon.css` | Live camera try-on (the camera button): colors, designs and shapes on your own nails |
 | `nails.js` | Finds nails from hand landmarks and paints them (used by the try-on) |
 | `polish.js` | Lights the polish from the camera picture, on the graphics chip (WebGL) |
-| `nail-model.js` | Runs a small nail-finding network for the try-on. Off until the site has a model of its own (`NAIL_MODEL` in `tryon.js`) |
+| `nail-model.js` | Runs a small nail-finding network for the try-on (`NAIL_MODEL` in `tryon.js`; leave it empty to switch the network off) |
 | `tryon-debug.js` | Debug view for the try-on: open `tryon.html?debug=1` for frame rate, light and shape readings, and old/new paint |
 | `vendor/mediapipe/` | Google's MediaPipe hand tracker 1.5.0 (Apache 2.0) and its model, served from the site so photos never leave the phone |
+| `vendor/nail-model/nail.pack` | The nail-finding network (0.5 MB), trained for this site. Training photos: [nails_segmentation](https://universe.roboflow.com/personal-projects-jfbag/nails_segmentation) by Personal Projects on Roboflow Universe, labeled [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), filtered. Starting weights: MobileNetV2 from Keras Applications |
 | `settings.html` | Account page |
 | `forgot-password.html`, `reset-password.html` | Password reset flow |
 | `config.js` | Site switches. `ACCOUNTS_ENABLED` is `false`: demo mode, no login. Set it to `true` to bring accounts back |

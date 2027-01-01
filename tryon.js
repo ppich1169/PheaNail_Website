@@ -177,7 +177,7 @@ let scene = null, frames = 0; // the room's light, and how sharp the camera is
 const memory = new Map(); // hand -> what each finger's nail looked like in the last pictures
 
 // The nail network loads after the camera is running, because the try-on works without it.
-const NAIL_MODEL = ''; // address of the model file; empty: nails come from the hand landmarks and finger outlines
+const NAIL_MODEL = 'vendor/nail-model/nail.pack'; // empty: nails come from the hand landmarks and finger outlines
 let nailModel = null, modelLoading = null, modelNote = 'none', lastLook = 0, lookTime = 0, lookedAt = '';
 function startNailModel() {
     if (!NAIL_MODEL) return null;
