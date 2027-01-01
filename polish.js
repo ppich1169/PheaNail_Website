@@ -123,9 +123,9 @@ void main() {
 }`;
 const NAIL_FRAGMENT = `
 precision highp float; varying vec2 at;
-uniform sampler2D picture, pattern, mask;
+uniform sampler2D picture, pattern, mask, cover;
 uniform vec2 size, base, along, nail, light, tone;
-uniform float bed, usual, trust, exposure, warm, soft, show, sparkle, plain, chrome, view;
+uniform float bed, usual, trust, exposure, warm, soft, show, sparkle, plain, chrome, view, covered;
 
 vec3 toLinear(vec3 c) { return mix(c / 12.92, pow((c + .055) / 1.055, vec3(2.4)), step(.04045, c)); }
 vec3 toScreen(vec3 c) { return mix(c * 12.92, 1.055 * pow(max(c, 0.), vec3(1. / 2.4)) - .055, step(.0031308, c)); }
@@ -142,6 +142,8 @@ void main() {
     // edge, as soft as the camera's own edges
     float edge = texture2D(mask, onPattern(at)).a * .25;
     for (int i = 0; i < 8; i++) { float t = float(i) * .7854; edge += texture2D(mask, onPattern(at + soft * vec2(cos(t), sin(t)))).a * .09375; }
+    // where something lies over the nail; a longer tip goes with the nail's own end
+    if (covered > .5) edge *= smoothstep(.2, .45, texture2D(cover, vec2(at.x / nail.x + .5, clamp(at.y / bed, 0., 1.))).r);
     if (edge < .004) discard;
 
     // Read light from inside the real nail only: not from the skin beside it, nor from what is behind a longer tip.
@@ -215,7 +217,7 @@ export function createPainter(canvas) {
         gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), gl.STATIC_DRAW);
         gl.enableVertexAttribArray(0);
         gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-        textures = [0, 1, 2].map((unit) => {
+        textures = [0, 1, 2, 3].map((unit) => {
             const t = gl.createTexture();
             gl.activeTexture(gl.TEXTURE0 + unit);
             gl.bindTexture(gl.TEXTURE_2D, t);
@@ -264,7 +266,7 @@ export function createPainter(canvas) {
         const { p, at } = nailProgram;
         gl.useProgram(p);
         gl.enable(gl.BLEND);
-        gl.uniform1i(at('picture'), 0); gl.uniform1i(at('pattern'), 1); gl.uniform1i(at('mask'), 2);
+        gl.uniform1i(at('picture'), 0); gl.uniform1i(at('pattern'), 1); gl.uniform1i(at('mask'), 2); gl.uniform1i(at('cover'), 3);
         gl.uniform2f(at('size'), w, h);
         gl.uniform1f(at('exposure'), scene.exposure); gl.uniform1f(at('warm'), scene.warm);
         gl.uniform1f(at('sparkle'), look.glitter && look.design !== 'french' ? 1 : 0);
@@ -283,6 +285,11 @@ export function createPainter(canvas) {
             gl.uniform1f(at('bed'), bed); gl.uniform1f(at('pad'), width * 0.12);
             gl.uniform1f(at('usual'), nail.light.usual); gl.uniform1f(at('trust'), nail.light.trust);
             gl.uniform2f(at('tone'), nail.light.r, nail.light.g);
+            gl.uniform1f(at('covered'), nail.cover ? 1 : 0);
+            if (nail.cover) {
+                gl.activeTexture(gl.TEXTURE3);
+                gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, 8, 8, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, nail.cover);
+            }
             gl.uniform1f(at('soft'), soft); gl.uniform1f(at('show'), nail.show);
             gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
         }
