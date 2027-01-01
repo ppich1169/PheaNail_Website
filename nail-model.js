@@ -1,5 +1,5 @@
 // Finds the real nails in the picture with a small neural network (used by tryon.js).
-// The network is a YOLOv8 nail model; see vendor/nail-model/README.md for where it comes from and its license.
+// The model file is set by NAIL_MODEL in tryon.js.
 
 const SIZE = 320; // the network's picture is SIZE x SIZE
 const SURE = 0.25;
