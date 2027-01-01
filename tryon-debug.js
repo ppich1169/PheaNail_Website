@@ -31,12 +31,13 @@ export function start({ old, repaint, refind }) {
         shown = now;
         const fps = times.length > 1 ? ((times.length - 1) * 1000) / (now - times[0]) : 0;
         const from = nails.find((n) => n.from)?.from;
-        debug.stats = { model, lookTime, traced: nails.filter((n) => n.traced).length, fps, track, paint, nails: nails.filter((n) => n.show > 0.3).length, ...scene, from };
+        debug.stats = { model, lookTime, traced: nails.filter((n) => n.traced).length, why: nails.map((n) => n.why).join(), fps, track, paint, nails: nails.filter((n) => n.show > 0.3).length, ...scene, from };
         text.textContent = row.hidden ? `${fps.toFixed(1)} fps` : [
             `${fps.toFixed(1)} fps  ${video.videoWidth}x${video.videoHeight}`,
             `find ${track.toFixed(0)} ms  paint ${paint.toFixed(1)} ms`,
             `nails ${debug.stats.nails}  room ${(scene.exposure * 100).toFixed(0)}%  warm ${(scene.warm * 100).toFixed(0)}`,
             `model ${model}${model === 'on' ? ` ${lookTime.toFixed(0)} ms` : ''}  traced ${nails.filter((n) => n.show > 0.3 && n.traced).length}  finger ${nails.filter((n) => n.show > 0.3 && n.followed).length}`,
+            ...[0, 1].filter((k) => nails[k * 5]).map((k) => nails.slice(k * 5, k * 5 + 5).map((n, i) => `${'TIMRL'[i]} ${n.why}${n.cover ? ' in part' : ''}`).join(', ')),
             `edge ${(scene.edge ?? 0).toFixed(1)} px  light ${from ? `${from.x.toFixed(2)}, ${from.y.toFixed(2)}` : 'none'}`
         ].join('\n');
     }
